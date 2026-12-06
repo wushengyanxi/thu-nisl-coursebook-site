@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="七道密码学练习：古典密码分析，CBC、CFB 与 CTR 加解密，以及 CBC、CFB 的单比特错误传播。">
+  <title>Crypto Lab · THU@NISL</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./crypto.css">
+<link rel="stylesheet" href="../chapter-nav.css">
+<link rel="stylesheet" href="../../assets/navigation.css"></head>
+<body>
+  <header class="crypto-topbar">
+    <div class="crypto-topbar-inner">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="../../index.html">THU@NISL</a>
+        <span aria-hidden="true">/</span>
+        <a href="./index.html">Crypto</a>
+        <span aria-hidden="true">/</span>
+        <span class="current" id="breadcrumb-current">练习 01</span>
+      </nav>
+      <span class="local-badge">7 道练习</span>
+    </div>
+  </header>
+
+  <main class="crypto-shell">
+    <aside class="exercise-sidebar" aria-label="密码学练习列表"><nav class="chapter-nav" data-chapter-navigation aria-label="实验章节"></nav>
+      <div class="sidebar-heading">
+        <p class="sidebar-kicker">Crypto exercises</p>
+        <div class="sidebar-title-row">
+          <h1>密码学练习</h1>
+          <span class="progress-count" aria-label="本组练习完成进度" id="progress-count">0 / 7</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+      <ol class="exercise-list" id="exercise-list"></ol>
+    </aside>
+
+    <section class="crypto-content">
+      <header class="challenge-header">
+        <div>
+          <p class="challenge-kicker" id="challenge-kicker">EXERCISE 01 · CLASSICAL</p>
+          <h2 id="challenge-title">凯撒密码</h2>
+        </div>
+        <span class="difficulty" id="challenge-difficulty">入门</span>
+      </header>
+
+      <div class="workspace-grid">
+        <div class="main-column">
+          <article class="crypto-card question-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Challenge</p>
+                <h3>题目</h3>
+              </div>
+              <span class="topic-chip" id="topic-chip"></span>
+            </div>
+            <p class="objective" id="challenge-objective"></p>
+            <div class="data-list" id="data-list"></div>
+            <div class="exercise-notes" id="exercise-notes"></div>
+          </article>
+
+          <article class="crypto-card submission-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Answer</p>
+                <h3>提交答案</h3>
+              </div>
+            </div>
+            <div class="submit-contract">
+              <span>提交内容</span>
+              <strong id="submission-target"></strong>
+            </div>
+            <form id="answer-form" novalidate>
+              <div id="answer-fields"></div>
+              <div class="submit-actions">
+                <button class="primary-button" type="submit">检查答案</button>
+                <button class="text-button" type="button" id="clear-answer">清空输入</button>
+              </div>
+            </form>
+            <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
+            <button class="next-button" id="next-exercise" type="button" hidden>进入下一题 <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+
+        <aside class="learning-column">
+          <article class="crypto-card help-card">
+            <div class="card-heading compact">
+              <div>
+                <p class="card-kicker">Hints</p>
+                <h3>卡住时再看</h3>
+              </div>
+            </div>
+            <button class="disclosure-button" type="button" data-panel="principle-panel" aria-expanded="false">
+              <span><small>提示 1</small>查看原理提示</span><b aria-hidden="true">＋</b>
+            </button>
+            <div class="disclosure-panel" id="principle-panel" hidden></div>
+            <button class="disclosure-button" type="button" data-panel="implementation-panel" aria-expanded="false">
+              <span><small>提示 2</small>查看实现提示</span><b aria-hidden="true">＋</b>
+            </button>
+            <div class="disclosure-panel" id="implementation-panel" hidden></div>
+          </article>
+
+          <article class="crypto-card solution-card">
+            <div class="card-heading compact">
+              <div>
+                <p class="card-kicker">Solution</p>
+                <h3>答案与解析</h3>
+              </div>
+            </div>
+            <button class="solution-button" type="button" id="show-solution" aria-expanded="false">查看答案与解析</button>
+            <div class="solution-content" id="solution-content" hidden></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="crypto-footer">
+    <a href="../../index.html">← 返回课程首页</a>
+    <span>THU@NISL · Crypto Lab</span>
+  </footer>
+
+  <script src="./lab.js"></script>
+<script src="../chapter-nav.js"></script>
+<script src="../../assets/navigation.js"></script></body>
+</html>

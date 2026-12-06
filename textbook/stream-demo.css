@@ -1,0 +1,29 @@
+.stream-demo{width:min(1040px,calc(100vw - 32px))}
+.stream-figure{margin:16px 0 0;padding:16px 18px 10px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;background:#fff}
+.stream-figure figcaption{display:flex;justify-content:space-between;gap:12px;color:#222;font:700 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.stream-figure figcaption span{color:#666;font-size:12px;font-weight:500}
+.stream-figure svg{display:block;width:100%;height:auto;margin:auto}
+.stream-figure svg text{fill:#222;text-anchor:middle;font:17px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.stream-figure .stream-box-label{font-size:17px}
+.stream-figure .stream-equation-label{font-size:14px}
+.stream-figure .stream-generator,.stream-figure .stream-xor{fill:#fff;stroke:#222;stroke-width:2}
+.stream-figure .stream-generator.is-active{fill:#eaf4ff;stroke:#0878d8}
+.stream-figure .stream-xor-mark{fill:none;stroke:#222;stroke-width:3}
+.stream-figure .stream-wire path{fill:none;stroke:#555;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stream-figure .stream-wire .stream-arrowhead{fill:#555;stroke:none}
+.stream-figure marker path{fill:#555}
+.stream-figure .stream-token{visibility:hidden}
+.stream-figure .stream-token.is-visible{visibility:visible}
+.stream-figure .stream-token circle{fill:#eaf4ff;stroke:#0878d8;stroke-width:2}
+.stream-figure .stream-token text{fill:#0868bf;font:700 23px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.stream-figure .stream-result-token circle{fill:#0878d8}
+.stream-figure .stream-result-token text{fill:#fff}
+.stream-figure .stream-accumulated{fill:#0868bf;font:700 18px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
+.stream-figure .stream-xor.is-pulsing{animation:stream-breathe 1.2s ease-in-out both}
+.stream-figure .stream-xor-mark.is-pulsing{stroke:#0868bf;animation:stream-mark-breathe 1.2s ease-in-out both}
+.stream-demo .stream-equation{min-height:1.7em;margin-top:7px;color:#0868bf;font:700 14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+@keyframes stream-breathe{0%,100%{fill:#fff;stroke:#222;stroke-width:2;filter:drop-shadow(0 0 0 transparent)}50%{fill:#d8ecff;stroke:#0878d8;stroke-width:4;filter:drop-shadow(0 0 10px #60aefa)}}
+@keyframes stream-mark-breathe{0%,100%{stroke:#222}50%{stroke:#0878d8}}
+.stream-demo:not(.is-playing) .stream-figure .is-pulsing{animation-play-state:paused}
+@media(max-width:680px){.stream-figure{padding:12px 0 8px;overflow-x:auto}.stream-figure svg{min-width:580px}.stream-figure figcaption{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.stream-figure .stream-xor.is-pulsing,.stream-figure .stream-xor-mark.is-pulsing{animation:none;stroke:#0878d8}}

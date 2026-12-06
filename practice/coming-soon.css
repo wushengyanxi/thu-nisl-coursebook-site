@@ -1,0 +1,5 @@
+.practice-unavailable body{background:#fff}
+.practice-unavailable body>:not(.global-nav):not([data-practice-placeholder]):not(script){display:none!important}
+[data-practice-placeholder][hidden]{display:none!important}
+[data-practice-placeholder] .practice-web-links{margin:3px 0 8px 18px;padding-left:10px;border-left:2px solid #d9e4ef}
+[data-practice-placeholder] .practice-web-links a{padding:7px 9px;font-size:12.5px}

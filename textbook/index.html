@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《网络协议安全分析》教材目录、章节正文与参考文献。">
+  <title>教材阅读 · 网络协议安全分析</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/navigation.css">
+  <link rel="stylesheet" href="../assets/catalog.css">
+</head>
+<body class="catalog-page">
+  <main class="catalog-shell">
+    <header class="catalog-header">
+      <p class="catalog-eyebrow">网络协议安全分析</p>
+      <h1>教材阅读</h1>
+      <p class="catalog-description">全书从互联网体系结构与密码学基础出发，讨论 TCP/IP、路由、域名、公钥基础设施、TLS、Web 与 CDN 的安全问题，以及网络入侵检测。</p>
+      <p class="catalog-meta catalog-authors">段海新、刘保君、陈建军、张一铭、万涛 编著</p>
+      <div class="catalog-links">
+        <a href="front.html">内容提要、序与前言 <span aria-hidden="true">→</span></a>
+        <a href="references.html">推荐阅读文献 <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <ol class="catalog-list" aria-label="全书目录" role="list">
+      <li class="catalog-row" id="chapter-1">
+        <span class="catalog-meta">第 1 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/01.html">互联网体系结构和网络安全设计原则</a></h2>
+          <p>本章介绍互联网体系结构与标准制定机制，阐述端到端、鲁棒性、开放设计和最小权限等原则。结合协议实现与部署案例，分析这些原则的适用条件及其安全影响，并讨论威胁建模方法与零信任架构。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">已开放阅读</span>
+          <a href="chapters/01.html">阅读本章 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-2">
+        <span class="catalog-meta">第 2 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/02.html">网络协议安全中的密码学基础</a></h2>
+          <p>本章介绍网络通信中的安全目标与攻击模型，阐述加密、认证和数字签名的基本原理及作用。在此基础上，讨论密码机制的组合使用与密钥管理，分析组合方式或密钥管理不当可能导致的协议安全问题。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">已开放阅读</span>
+          <a href="chapters/02.html">阅读本章 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-3">
+        <span class="catalog-meta">第 3 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/03.html">TCP/IP基础协议安全</a></h2>
+          <p>本章介绍 TCP/IP 基础协议的报文结构、地址解析与分配、IP 分片及 TCP 连接管理机制。分析地址欺骗、分片攻击、会话劫持与拒绝服务的形成条件和防护方法，并讨论 IPv6 引入的安全问题。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/03.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-4">
+        <span class="catalog-meta">第 4 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/04.html">路由系统安全</a></h2>
+          <p>本章介绍自治系统与 BGP 的路由通告、传播和选择机制，分析前缀劫持与路由泄露等安全威胁。在此基础上，讨论 RPKI、路由起源验证与路径验证的基本原理，说明各类机制的保护范围及部署限制。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/04.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-5">
+        <span class="catalog-meta">第 5 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/05.html">域名系统安全</a></h2>
+          <p>本章介绍 DNS 的层次结构、解析流程与缓存机制，分析缓存投毒、解析欺骗、拒绝服务及侧信道攻击。结合 DNSSEC 与加密 DNS，讨论解析数据真实性、完整性和查询隐私的保护原理及适用范围。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/05.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-6">
+        <span class="catalog-meta">第 6 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/06.html">公钥基础设施安全</a></h2>
+          <p>本章介绍公钥基础设施的信任模型、数字证书与证书链验证机制。围绕未授权签发、身份验证缺陷和证书撤销难题，分析信任建立与维护中的安全风险，并介绍证书透明度等增强机制的原理与作用。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/06.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-7">
+        <span class="catalog-meta">第 7 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/07.html">TLS协议安全</a></h2>
+          <p>本章介绍 TLS 的握手与记录协议，阐述身份认证、密钥协商和加密传输之间的关系。结合降级攻击、填充预言机和 Heartbleed 等案例，从协议设计、实现与部署三个层面分析安全问题，并讨论 TLS 的版本演进与安全机制改进。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/07.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-8">
+        <span class="catalog-meta">第 8 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/08.html">Web与CDN安全</a></h2>
+          <p>本章介绍 HTTP 通信、浏览器安全机制、服务端访问控制及 CDN 的基本原理，分析请求走私、跨站攻击、注入和缓存攻击等安全问题。结合不同组件对协议和数据的处理方式，讨论解析一致性、身份与会话管理、隔离及缓存策略对 Web 安全的影响。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">已开放阅读</span>
+          <a href="chapters/08.html">阅读本章 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="catalog-row" id="chapter-9">
+        <span class="catalog-meta">第 9 章</span>
+        <div class="catalog-row-content">
+          <h2><a href="chapters/09.html">网络入侵检测</a></h2>
+          <p>本章介绍网络入侵检测的基本概念、系统架构与评估指标，阐述基于规则和基于异常的检测方法。在此基础上，讨论机器学习与大模型在入侵检测中的应用，分析误报与漏报、数据分布变化及加密流量对检测效果的影响。</p>
+        </div>
+        <div class="catalog-row-action">
+          <span class="catalog-meta">暂未开放</span>
+          <a href="chapters/09.html">查看章节页 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+    </ol>
+  </main>
+  <footer class="catalog-footer">
+    <div class="catalog-shell">
+      <span>《网络协议安全分析》· 高等教育出版社</span>
+      <a href="../index.html">首页</a>
+    </div>
+  </footer>
+  <script src="../assets/navigation.js"></script>
+</body>
+</html>

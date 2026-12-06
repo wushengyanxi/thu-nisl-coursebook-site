@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="十道本地 SQL 注入教学练习，从查询上下文到盲注与二次注入。">
+  <title>SQL Injection Lab · THU@NISL</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/lab-ui.css">
+<link rel="stylesheet" href="../../chapter-nav.css">
+<link rel="stylesheet" href="../../../assets/navigation.css"><link rel="stylesheet" href="../lab-sidebar.css?v=3"><link rel="stylesheet" href="./portal.css?v=3"></head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-topbar-inner">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="../../../index.html">THU@NISL</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html">Web</a>
+        <span aria-hidden="true">/</span>
+        <span class="current" id="breadcrumb-current">SQL Injection Lab</span>
+      </nav>
+      <span class="simulator-badge">静态 SQL 模拟器</span>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <aside class="stage-sidebar web-lab-sidebar" aria-label="SQL 注入练习列表">
+      <a class="web-lab-back" href="../index.html"><span aria-hidden="true">←</span> 返回 Web 实验</a>
+      <div class="sidebar-heading">
+        <p class="sidebar-kicker">SQL injection</p>
+        <div class="sidebar-title-row">
+          <h1>查询实验室</h1>
+          <span class="progress-count" aria-label="本组练习完成进度" id="progress-count">0 / 10</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+      <div class="web-lab-list-title"><span>练习关卡</span><small>选择题目开始</small></div>
+      <ol class="stage-list" id="stage-list"></ol>
+      <p class="sidebar-note">模拟器只支持本课程约定的有限语法；不会连接服务器或操作真实数据库。</p>
+    </aside>
+
+    <section class="lab-content">
+      <header class="challenge-header">
+        <div>
+          <p class="challenge-kicker" id="challenge-kicker">STAGE 01 · QUERY CONTEXT</p>
+          <h2 id="challenge-title">数值上下文</h2>
+          <p class="challenge-description" id="challenge-description"></p>
+        </div>
+        <span class="difficulty" id="challenge-difficulty">入门</span>
+      </header>
+
+      <div class="workspace-grid">
+        <div class="work-column">
+          <article class="panel query-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Course platform</p>
+                <h3>模拟网站与输入</h3>
+              </div>
+              <span class="dialect-chip">教学模拟语法</span>
+            </div>
+
+            <div class="goal-box"><span>本题目标</span><strong id="stage-goal"></strong></div>
+
+            <div class="sql-portal">
+              <div class="sql-portal-browser"><span class="sql-portal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="portal-address">course.example.test / courses</span></div>
+              <div class="sql-portal-bar"><b><span class="sql-portal-logo">N</span>网络安全课程平台</b><span>课程资源　　学习中心</span></div>
+              <div class="sql-portal-main">
+                <div class="sql-portal-breadcrumb" id="portal-breadcrumb">课程资源 / 课程查询</div>
+                <h4 id="portal-title">课程查询</h4>
+                <p class="sql-portal-intro" id="portal-intro">输入课程编号，查看课程信息。</p>
+                <label class="payload-label" for="payload-input" id="payload-label">课程编号</label>
+                <textarea id="payload-input" spellcheck="false" autocomplete="off" placeholder="输入课程编号"></textarea>
+                <div id="portal-extra" class="sql-portal-extra" hidden></div>
+                <div id="secondary-actions" class="secondary-actions" hidden><button class="clear-button" type="button" id="save-course-label">保存标签</button><span id="saved-course-label" role="status">尚未保存标签</span></div>
+                <div id="query-method" hidden><label for="query-method-select">查询方式</label> <select id="query-method-select"><option value="unsafe">不安全拼接</option><option value="bound">参数绑定</option></select></div>
+                <div class="run-row"><button class="run-button" id="run-query" type="button">查询课程</button><button class="clear-button" id="clear-query" type="button">清空</button><span class="run-state" id="run-state" aria-live="polite">尚未运行</span></div>
+                <div class="sql-portal-result"><div class="sql-portal-result-head"><strong id="portal-result-title">查询结果</strong><span id="portal-result-count">等待查询</span></div><div id="portal-result" class="sql-portal-result-body" aria-live="polite">输入课程信息后，结果会显示在这里。</div></div>
+              </div>
+            </div>
+            <p class="input-help" id="input-help"></p>
+          </article>
+
+          <article class="panel result-panel">
+            <div class="result-toolbar">
+              <div>
+                <span class="result-light" id="result-light"></span>
+                <strong>数据库响应</strong>
+              </div>
+              <span id="response-time">— ms</span>
+            </div>
+            <div class="result-empty" id="result-empty">
+              <div class="database-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg>
+              </div>
+              <p>暂无查询结果</p>
+            </div>
+            <div class="result-message" id="result-message" hidden></div>
+            <div class="table-wrap" id="table-wrap" hidden><table id="result-table"></table></div>
+          </article>
+
+          <article class="panel answer-panel" id="answer-panel" hidden>
+            <div class="panel-heading compact">
+              <div>
+                <p class="panel-kicker">Recovered value</p>
+                <h3>提交推断结果</h3>
+              </div>
+            </div>
+            <p class="answer-instruction" id="answer-instruction"></p>
+            <form id="answer-form">
+              <label id="answer-label" for="answer-input"></label>
+              <input id="answer-input" type="text" autocomplete="off" spellcheck="false">
+              <button class="answer-button" type="submit">检查结果</button>
+            </form>
+            <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
+          </article>
+
+          <button class="next-button" id="next-stage" type="button" hidden>进入下一题 <span aria-hidden="true">→</span></button>
+        </div>
+
+        <aside class="learn-column" aria-label="查询过程与学习提示">
+          <section class="panel sql-code-card">
+            <div class="sql-code-header"><h3><span aria-hidden="true">&lt;/&gt;</span> 应用查询代码</h3><button type="button" class="sql-copy" id="copy-query-code">复制代码</button></div>
+            <div class="sql-code-toolbar"><span>JAVASCRIPT</span><span>输入处理示意</span></div>
+            <pre class="sql-code-view"><code id="application-code"></code></pre>
+          </section>
+          <section class="panel sql-code-card">
+            <div class="sql-code-header"><h3><span aria-hidden="true">▤</span> 生成的 SQL</h3><button type="button" class="sql-copy" id="copy-query">复制结果</button></div>
+            <div class="sql-code-toolbar"><span>SQL</span><span>本地教学模拟</span></div>
+            <pre id="query-preview" aria-live="polite"></pre>
+          </section>
+          <section class="panel sql-learning-card">
+            <details class="sql-learning-disclosure"><summary><span class="sql-disclosure-step">01</span><span><strong>查看原理提示</strong><small>先理解输入位置与查询变化</small></span></summary><div class="sql-learning-content"><h4>交互约定</h4><dl class="contract-list" id="contract-list"></dl><h4>本关原理</h4><div id="principle-hint"></div><h4>构造提示</h4><div id="payload-hint"></div></div></details>
+            <details class="sql-learning-disclosure sql-answer-disclosure"><summary><span class="sql-disclosure-step">02</span><span><strong>答案与解析</strong><small>查看参考输入和防御方法</small></span></summary><div class="sql-learning-content" id="solution-content"></div></details>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <a href="../index.html">← 返回 Web 学习路径</a>
+    <span>所有查询结果均为浏览器中的课程模拟数据</span>
+  </footer>
+
+  <script src="./course-query.js?v=20261201-1"></script><script src="./course-stages.js?v=20261201-1"></script><script src="./lab.js?v=20261201-6"></script>
+<script src="../../../assets/navigation.js"></script></body>
+</html>

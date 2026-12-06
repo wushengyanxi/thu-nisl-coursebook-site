@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个在浏览器沙箱中运行的 XSS 上下文练习实验室。">
+  <title>XSS Lab · THU@NISL</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="./xss.css?v=20261201-7">
+<link rel="stylesheet" href="../../chapter-nav.css">
+<link rel="stylesheet" href="../../../assets/navigation.css"><link rel="stylesheet" href="../lab-sidebar.css?v=3"></head>
+<body class="xss-lab-page">
+  <header class="lab-topbar">
+    <div class="lab-topbar-inner">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../index.html">THU@NISL</a>
+        <span class="crumb-separator">/</span>
+        <a href="../index.html">Web</a>
+        <span class="crumb-separator">/</span>
+        <span class="current">XSS Lab</span>
+      </nav>
+      <span class="safe-badge">沙箱运行 · 网络隔离</span>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <aside class="stage-sidebar web-lab-sidebar" aria-label="关卡列表">
+      <a class="web-lab-back" href="../index.html"><span aria-hidden="true">←</span> 返回 Web 实验</a>
+      <div class="sidebar-heading">
+        <p class="sidebar-kicker">Practice set</p>
+        <div class="sidebar-title-row">
+          <h1>XSS Lab</h1>
+          <span class="progress-count" aria-label="本组练习完成进度" id="progress-count">0 / 22</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+      <div class="web-lab-list-title"><span>练习关卡</span><small>选择题目开始</small></div>
+      <ol class="stage-list" id="stage-list"></ol>
+      <p class="sidebar-note">先观察输入如何影响页面，再学习对应的防御方式。</p>
+    </aside>
+
+    <section class="lab-content">
+      <header class="challenge-header">
+        <div>
+          <p class="challenge-kicker" id="challenge-kicker">XSS 实验 · 第 01 关</p>
+          <h2 id="challenge-title">反射型 XSS</h2>
+          <p class="challenge-description" id="challenge-description"></p>
+        </div>
+        <span class="difficulty" id="challenge-difficulty">入门</span>
+      </header>
+
+      <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+        <div>
+          <strong id="success-title">已触发 alert(1)</strong>
+          <span id="success-description">观察输入如何改变页面，再继续下一关。</span>
+        </div>
+        <button class="lab-button next-button" id="next-stage" type="button">下一关</button>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="workspace-column">
+          <section class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+                <h3>浏览器预览</h3>
+              </div>
+              <span class="panel-meta" id="preview-status">已隔离</span>
+            </div>
+            <div class="browser-frame">
+              <div class="browser-frame-top" aria-hidden="true">
+                <span class="frame-lights"><i></i><i></i><i></i></span>
+                <span class="address-bar"><i class="address-lock"></i><span id="address-text">https://xss.local/?input=</span></span>
+                <svg class="frame-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 10-2.34 5.66M20 12v-5m0 5h-5"/></svg>
+              </div>
+              <iframe class="preview-frame" id="preview-frame" title="XSS 练习预览" sandbox="allow-scripts"></iframe>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9l2.5 3L8 15M13 15h3"/></svg>
+                <h3>输入 Payload</h3>
+              </div>
+              <span class="panel-meta"><span id="char-count">0</span> 字符</span>
+            </div>
+            <div class="editor-wrap">
+              <label for="payload-input" class="sr-only" hidden>输入 XSS 测试代码</label>
+              <textarea class="input-editor" id="payload-input" spellcheck="false" autocomplete="off" placeholder="XSS payload"></textarea>
+              <div id="stored-actions" hidden><p id="stored-status">尚未提交简介；保存后可切换到访问者视角。</p><button class="lab-button" type="button" id="save-profile">保存简介</button> <button class="lab-button ghost" type="button" id="visit-profile">访问者查看</button></div>
+              <div id="defense-actions" class="defense-actions" hidden><label for="defense-mode">处理方式</label><select id="defense-mode"><option value="unsafe">不安全处理</option><option value="safe">安全处理</option></select><p id="defense-status" role="status">先在不安全处理下观察风险，再切换安全处理并使用相同输入。</p></div>
+              <div class="editor-actions">
+                <div class="action-group">
+                  <button class="lab-button ghost" id="reset-input" type="button">重置</button>
+                  <button class="lab-button" id="run-preview" type="button">运行代码</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="workspace-column">
+          <section class="panel code-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                <h3 id="code-heading">服务端 render(input)</h3>
+              </div>
+              <button class="text-button" id="copy-code" type="button">复制代码</button>
+            </div>
+            <div class="code-toolbar"><span>JAVASCRIPT</span><span>核心处理逻辑</span></div>
+            <div class="code-scroll"><pre class="code-view"><code id="server-code"></code></pre></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
+                <h3 id="output-heading">生成的 HTML</h3>
+              </div>
+              <button class="text-button" id="copy-output" type="button">复制结果</button>
+            </div>
+            <div class="code-toolbar"><span>HTML</span><span>格式化展示 · 复制为原始内容</span></div>
+            <pre class="raw-output" id="raw-output"></pre>
+          </section>
+
+          <section class="panel">
+            <div class="learning-panel">
+              <details class="learning-disclosure" id="principle-details">
+                <summary>
+                  <span class="disclosure-step">01</span>
+                  <span><strong>查看原理提示</strong><small>先理解这一关利用了浏览器的什么行为</small></span>
+                </summary>
+                <div class="learning-content">
+                  <h4>本关原理</h4>
+                  <p id="principle-text"></p>
+                  <h4>观察方向</h4>
+                  <p id="hint-text"></p>
+                </div>
+              </details>
+
+              <details class="learning-disclosure answer-disclosure" id="answer-details">
+                <summary>
+                  <span class="disclosure-step">02</span>
+                  <span><strong>答案与解析</strong></span>
+                </summary>
+                <div class="learning-content">
+                  <div class="answer-heading">
+                    <h4>参考 Payload</h4>
+                    <button class="text-button" id="copy-answer" type="button">复制答案</button>
+                  </div>
+                  <pre class="answer-code"><code id="answer-payload"></code></pre>
+                  <h4>为什么能够弹出 alert(1)？</h4>
+                  <p id="answer-explanation"></p>
+                  <button class="lab-button answer-run" id="use-answer" type="button">填入答案并运行</button>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./course-stages.js?v=20261201-4"></script><script src="./lab.js?v=20261201-10"></script>
+<script src="../../../assets/navigation.js"></script></body>
+</html>

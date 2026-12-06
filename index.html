@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《网络协议安全分析》在线交互教材：段海新、刘保君、陈建军、张一铭、万涛编著，高等教育出版社。沿“设计—攻击—演化”脉络自底向上剖析协议安全，配套交互动画与在线实验。">
+  <title>网络协议安全分析 · 在线教材与实践</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/navigation.css">
+  <link rel="stylesheet" href="./assets/home.css">
+</head>
+<body class="home-page">
+  <main>
+    <section class="home-hero">
+      <div class="home-shell home-hero-grid">
+        <div class="home-hero-copy">
+          <p class="home-pub" data-intro="0">高等教育出版社 · 在线教材</p>
+          <h1 class="home-title"><span class="home-title-text">网络协议安全分析</span></h1>
+          <p class="home-authors" data-intro="1040">
+            <strong>段海新、刘保君、陈建军、张一铭、万涛</strong> 编著
+          </p>
+          <p class="home-lead" data-intro="1120">
+            本书立足多年研究与教学实践，从互联网的设计原则与信任假设出发，分析协议在真实部署中如何形成攻击面，以及防御如何随技术与标准共同演进。通过经典攻防案例，帮助读者理解从规范、实现到部署的安全边界。
+          </p>
+          <p class="home-lead" data-intro="1200">
+            全书九章以互联网体系结构和密码学为基础，沿协议栈剖析 TCP/IP、路由、域名、公钥基础设施、TLS、Web 与 CDN 的安全问题，并延伸至网络入侵检测。兼顾经典积淀与后量子密码、QUIC 等前沿进展，适合相关专业高年级本科生、研究生及安全研发与运营人员阅读。
+          </p>
+          <div class="home-actions" data-intro="1300">
+            <a class="home-btn-primary" href="./textbook/index.html">
+              <span>开始阅读教材</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="计算与安全">
+          <button class="hero-particle-stage" type="button" aria-label="系统 · 悬浮计算内核" aria-keyshortcuts="P ArrowLeft ArrowRight R">
+            <canvas class="hero-particles" aria-hidden="true"></canvas>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="home-thesis" id="thesis">
+      <div class="home-shell">
+        <div class="thesis-head">
+          <div data-enter="0">
+            <p class="thesis-kicker">本书分析脉络</p>
+            <h2>不止于罗列漏洞细节，<br>更关注协议背后的信任边界</h2>
+          </div>
+          <blockquote class="thesis-quote" data-enter="100">
+            “互联网赖以成功的设计哲学，与今天日益严峻的安全诉求之间，存在着一种与生俱来的张力。理解这种张力，正是理解网络安全的起点。”
+            <cite>—— 摘自《网络协议安全分析 · 序》</cite>
+          </blockquote>
+        </div>
+
+        <div class="thesis-pillars">
+          <article class="thesis-pillar" data-enter="200">
+            <span class="thesis-step">设计</span>
+            <h3>追问默认信任假设</h3>
+            <p>许多奠基性协议诞生于强调互联与协作的早期网络。端到端、鲁棒性与宽容设计带来了连通性，也隐含了对网络参与方的善意前提。</p>
+          </article>
+
+          <article class="thesis-pillar" data-enter="280">
+            <span class="thesis-step">攻击</span>
+            <h3>剖析跨层失效路径</h3>
+            <p>当规范落到代码、缓存、证书链与运维策略中，协议状态机与语义解析的微小偏差会被放大为劫持、降级、走私与侧信道风险。</p>
+          </article>
+
+          <article class="thesis-pillar" data-enter="360">
+            <span class="thesis-step">演化</span>
+            <h3>理解防御与标准演进</h3>
+            <p>从 Saltzer–Schroeder 原则到 RPKI、DNSSEC、证书透明度、TLS 1.3、后量子密码与加密流量检测，在对抗中重新划定安全边界。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-gallery" id="chapters" aria-labelledby="gallery-heading">
+      <div class="gallery-sticky home-shell">
+        <header class="gallery-header" data-enter="0">
+          <div>
+            <h2 id="gallery-heading">章节目录</h2>
+          </div>
+        </header>
+        <div class="gallery-content" data-enter="120">
+        <div class="gallery-strip" aria-label="章节浏览">
+          <button class="gallery-panel is-active" type="button" id="ch-01" data-chapter="0" aria-label="第 1 章：互联网体系结构和网络安全设计原则" aria-pressed="true">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">01</span>
+            <span class="gallery-panel-title">互联网体系结构和网络安全设计原则</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-02" data-chapter="1" aria-label="第 2 章：网络协议安全中的密码学基础" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">02</span>
+            <span class="gallery-panel-title">网络协议安全中的密码学基础</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-03" data-chapter="2" aria-label="第 3 章：TCP/IP 基础协议安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">03</span>
+            <span class="gallery-panel-title">TCP/IP 基础协议安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-04" data-chapter="3" aria-label="第 4 章：路由系统安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">04</span>
+            <span class="gallery-panel-title">路由系统安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-05" data-chapter="4" aria-label="第 5 章：域名系统安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">05</span>
+            <span class="gallery-panel-title">域名系统安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-06" data-chapter="5" aria-label="第 6 章：公钥基础设施安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">06</span>
+            <span class="gallery-panel-title">公钥基础设施安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-07" data-chapter="6" aria-label="第 7 章：TLS 协议安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">07</span>
+            <span class="gallery-panel-title">TLS 协议安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-08" data-chapter="7" aria-label="第 8 章：Web 与 CDN 安全" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">08</span>
+            <span class="gallery-panel-title">Web 与 CDN 安全</span>
+          </button>
+          <button class="gallery-panel" type="button" id="ch-09" data-chapter="8" aria-label="第 9 章：网络入侵检测" aria-pressed="false">
+            <span class="gallery-panel-image" aria-hidden="true"></span>
+            <span class="gallery-panel-number">09</span>
+            <span class="gallery-panel-title">网络入侵检测</span>
+          </button>
+        </div>
+        <div class="gallery-details" aria-live="polite">
+          <article class="gallery-detail is-active" data-detail="0">
+            <span class="gallery-detail-index">第 1 章 · 已开放阅读</span>
+            <h3>互联网体系结构和网络安全设计原则</h3>
+            <p>本章介绍互联网体系结构与标准制定机制，阐述端到端、鲁棒性、开放设计和最小权限等原则。结合协议实现与部署案例，分析这些原则的适用条件及其安全影响，并讨论威胁建模方法与零信任架构。</p>
+            <a href="./textbook/chapters/01.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="1" hidden>
+            <span class="gallery-detail-index">第 2 章 · 已开放阅读</span>
+            <h3>网络协议安全中的密码学基础</h3>
+            <p>本章介绍网络通信中的安全目标与攻击模型，阐述加密、认证和数字签名的基本原理及作用。在此基础上，讨论密码机制的组合使用与密钥管理，分析组合方式或密钥管理不当可能导致的协议安全问题。</p>
+            <a href="./textbook/chapters/02.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="2" hidden>
+            <span class="gallery-detail-index">第 3 章 · 章节预览</span>
+            <h3>TCP/IP 基础协议安全</h3>
+            <p>本章介绍 TCP/IP 基础协议的报文结构、地址解析与分配、IP 分片及 TCP 连接管理机制。分析地址欺骗、分片攻击、会话劫持与拒绝服务的形成条件和防护方法，并讨论 IPv6 引入的安全问题。</p>
+            <a href="./textbook/chapters/03.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="3" hidden>
+            <span class="gallery-detail-index">第 4 章 · 章节预览</span>
+            <h3>路由系统安全</h3>
+            <p>本章介绍自治系统与 BGP 的路由通告、传播和选择机制，分析前缀劫持与路由泄露等安全威胁。在此基础上，讨论 RPKI、路由起源验证与路径验证的基本原理，说明各类机制的保护范围及部署限制。</p>
+            <a href="./textbook/chapters/04.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="4" hidden>
+            <span class="gallery-detail-index">第 5 章 · 章节预览</span>
+            <h3>域名系统安全</h3>
+            <p>本章介绍 DNS 的层次结构、解析流程与缓存机制，分析缓存投毒、解析欺骗、拒绝服务及侧信道攻击。结合 DNSSEC 与加密 DNS，讨论解析数据真实性、完整性和查询隐私的保护原理及适用范围。</p>
+            <a href="./textbook/chapters/05.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="5" hidden>
+            <span class="gallery-detail-index">第 6 章 · 章节预览</span>
+            <h3>公钥基础设施安全</h3>
+            <p>本章介绍公钥基础设施的信任模型、数字证书与证书链验证机制。围绕未授权签发、身份验证缺陷和证书撤销难题，分析信任建立与维护中的安全风险，并介绍证书透明度等增强机制的原理与作用。</p>
+            <a href="./textbook/chapters/06.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="6" hidden>
+            <span class="gallery-detail-index">第 7 章 · 章节预览</span>
+            <h3>TLS 协议安全</h3>
+            <p>本章介绍 TLS 的握手与记录协议，阐述身份认证、密钥协商和加密传输之间的关系。结合降级攻击、填充预言机和 Heartbleed 等案例，从协议设计、实现与部署三个层面分析安全问题，并讨论 TLS 的版本演进与安全机制改进。</p>
+            <a href="./textbook/chapters/07.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="7" hidden>
+            <span class="gallery-detail-index">第 8 章 · 已开放阅读</span>
+            <h3>Web 与 CDN 安全</h3>
+            <p>本章介绍 HTTP 通信、浏览器安全机制、服务端访问控制及 CDN 的基本原理，分析请求走私、跨站攻击、注入和缓存攻击等安全问题。结合不同组件对协议和数据的处理方式，讨论解析一致性、身份与会话管理、隔离及缓存策略对 Web 安全的影响。</p>
+            <a href="./textbook/chapters/08.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="gallery-detail" data-detail="8" hidden>
+            <span class="gallery-detail-index">第 9 章 · 章节预览</span>
+            <h3>网络入侵检测</h3>
+            <p>本章介绍网络入侵检测的基本概念、系统架构与评估指标，阐述基于规则和基于异常的检测方法。在此基础上，讨论机器学习与大模型在入侵检测中的应用，分析误报与漏报、数据分布变化及加密流量对检测效果的影响。</p>
+            <a href="./textbook/chapters/09.html">进入章节 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-closing">
+      <div class="home-shell">
+        <header class="closing-header" data-enter="0">
+          <p class="part-label">延伸阅读与实践</p>
+          <h2>从密码机制到协议攻防</h2>
+        </header>
+
+        <div class="closing-grid">
+          <article class="closing-col" data-enter="100">
+            <span class="closing-num">密码与 Web 安全</span>
+            <h3>分步拆解算法与攻防过程</h3>
+            <p>密码算法与密钥协商建立通信的信任基础；浏览器隔离、身份凭据和缓存规则决定这份信任如何延伸到 Web，又如何在跨越边界时失效。</p>
+            <div class="closing-links">
+              <a href="./textbook/chapters/02.html">第 2 章正文 →</a>
+              <a href="./textbook/chapters/08.html">第 8 章正文 →</a>
+            </div>
+          </article>
+
+          <article class="closing-col" data-enter="180">
+            <span class="closing-num">本地实验沙箱</span>
+            <h3>动手构造输入并观察反馈</h3>
+            <p>包含协议解析冲突边界实验、7 道密码学实战练习，以及无需外部后端的 XSS 与 SQL 注入本地实验室。</p>
+            <div class="closing-links">
+              <a href="./practice/crypto/index.html">密码学练习 →</a>
+              <a href="./practice/web/xss/index.html">XSS 实验 →</a>
+              <a href="./practice/web/sqli/index.html">SQL 注入实验 →</a>
+            </div>
+          </article>
+
+          <article class="closing-col" data-enter="260">
+            <span class="closing-num">序言与参考文献</span>
+            <h3>了解写作初衷与溯源文献</h3>
+            <p>完整收录《内容提要》《序》《前言》与全书精选推荐阅读文献，便于课程备课与进一步研读 RFC 标准及安全论文。</p>
+            <div class="closing-links">
+              <a href="./textbook/front.html">内容提要与前言 →</a>
+              <a href="./textbook/references.html">推荐阅读文献 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="home-shell home-footer-inner" data-enter="0">
+      <span>《网络协议安全分析》· 段海新、刘保君、陈建军、张一铭、万涛 编著 · 高等教育出版社</span>
+      <span class="home-footer-links">
+        <a href="./textbook/front.html">前言与致谢</a>
+        <a href="./textbook/references.html">推荐阅读文献</a>
+        <a href="./textbook/index.html">教材阅读</a>
+        <a href="./slides/index.html">教学课件</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./assets/navigation.js"></script>
+  <script src="./assets/home.js"></script>
+  <script src="./assets/hero-particles.js"></script>
+</body>
+</html>

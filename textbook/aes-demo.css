@@ -1,0 +1,42 @@
+.aes-demo .des-ledger dd{font-size:10px;line-height:1.5;word-break:break-all}
+.aes-board{min-height:515px}
+.aes-formula{display:grid;gap:5px;margin:13px 0;padding:9px 0;border-bottom:1px solid #e8e8e8}
+.aes-formula span{color:#666;font-size:12px}
+.aes-formula strong{font:600 clamp(12px,1.35vw,17px)/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.aes-small{margin:17px 0 8px;color:#555;font-size:12px;line-height:1.5}
+.aes-matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:min(100%,204px);font:600 clamp(13px,1.5vw,18px)/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.aes-cell{display:grid;place-items:center;aspect-ratio:1/1;border:1px solid #d8d8d8;border-radius:4px;background:#fff;color:#222}
+.aes-cell.is-source{border-color:#555;font-weight:800}
+.aes-cell.is-current{border-color:#111;background:#f0f0f0;color:#111;animation:aes-cell-arrive .34s ease-out both}
+.aes-matrix-pair{display:flex;align-items:center;gap:14px;margin:18px 0 20px}
+.aes-matrix-pair>div{flex:1;min-width:0}
+.aes-matrix-pair .aes-matrix{width:100%}
+.aes-matrix-triplet{display:flex;align-items:center;gap:9px;margin:18px 0 20px}
+.aes-matrix-triplet>div{flex:1;min-width:0}
+.aes-matrix-triplet .aes-matrix{width:100%}
+.aes-arrow{flex:none;color:#777;font-size:24px}
+.aes-derivation{display:grid;gap:0;margin:14px 0}
+.aes-derive-line{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid #ececec;color:#aaa;font-size:12px;line-height:1.45}
+.aes-derive-line strong{font:600 13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.aes-derive-line.is-done{color:#444}
+.aes-derive-line.is-current{color:#111;border-bottom-color:#222;animation:aes-cell-arrive .35s ease-out both}
+.aes-round-track{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:27px}
+.aes-round-track span{padding:5px 0;border-top:2px solid #ddd;color:#888;text-align:center;font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+.aes-round-track .is-done,.aes-round-track .is-current{border-color:#555;color:#333}
+.aes-round-track .is-current{border-color:#111;color:#111}
+.aes-flow-diagram{display:block;width:100%;height:auto;margin:10px 0 12px}
+.aes-flow-diagram text{fill:#444;text-anchor:middle;font:11px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.aes-flow-diagram .aes-flow-round-label{fill:#555;text-anchor:start;font-size:10px;font-weight:700}
+.aes-flow-diagram .aes-flow-state-label{fill:#666;font-size:10px}
+.aes-flow-node rect{fill:#fff;stroke:#aaa;stroke-width:1.2}
+.aes-flow-node.is-complete rect{stroke:#555}
+.aes-flow-node.is-active rect{fill:#f1f1f1;stroke:#111;stroke-width:2}
+.aes-flow-node.is-active text{fill:#111;font-weight:750}
+.aes-flow-key rect{stroke-dasharray:3 2}
+.aes-flow-state rect{fill:#fafafa}
+.aes-flow-repeat rect{stroke-width:1.5}
+.aes-flow-wires path{fill:none;stroke:#aaa;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#aes-flow-arrow)}
+.aes-flow-wires path.is-complete{stroke:#555}
+.aes-flow-wires path.is-active{stroke:#111;stroke-width:2.2}
+@keyframes aes-cell-arrive{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.aes-matrix-pair,.aes-matrix-triplet{gap:6px}.aes-arrow{font-size:16px}.aes-matrix{font-size:12px}.aes-matrix-pair .aes-cell,.aes-matrix-triplet .aes-cell{border-radius:2px}.aes-flow-diagram{max-width:320px;margin-inline:auto}}

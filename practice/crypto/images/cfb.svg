@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title description">
+  <title id="title">CFB 模式的加密与解密</title>
+  <desc id="description">按题目所附教材示意图绘制。左侧发送方与右侧接收方都用 E 处理八位反馈寄存器，再与明文或密文异或。反馈路径保存密文。</desc>
+  <defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#222"/></marker></defs>
+  <style>
+    text { font-family: 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif; font-size: 26px; fill: #222; }
+    .symbol { font-family: 'Times New Roman', serif; font-style: italic; font-size: 30px; }
+    .wire, .register, .xor { stroke: #222; stroke-width: 2.3; fill: none; stroke-linejoin: round; }
+    .transmission { stroke-dasharray: 7 5; }
+    .gate rect, .xor circle { fill: #fff; stroke: #222; stroke-width: 2.3; }
+    .gate text { font-family: Arial, sans-serif; font-size: 30px; }
+  </style>
+  <rect width="1120" height="640" fill="#fff"/>
+  <g class="register"><rect x="152" y="110" width="256" height="44" fill="#fff"/><path d="M184 110v44"/><path d="M216 110v44"/><path d="M248 110v44"/><path d="M280 110v44"/><path d="M312 110v44"/><path d="M344 110v44"/><path d="M376 110v44"/></g>
+  <g class="gate"><rect x="250" y="230" width="60" height="60"/><text x="280" y="270" text-anchor="middle">E</text></g>
+  <g class="register"><rect x="152" y="360" width="256" height="44" fill="#686868"/><path d="M184 360v44"/><path d="M216 360v44"/><path d="M248 360v44"/><path d="M280 360v44"/><path d="M312 360v44"/><path d="M344 360v44"/><path d="M376 360v44"/></g>
+  <g class="xor"><circle cx="280" cy="520" r="16"/><path d="M270 520h20M280 510v20"/></g>
+  <path d="M280 154V230" class="wire" marker-end="url(#arrow)"/>
+  <path d="M90 260H250" class="wire" marker-end="url(#arrow)"/>
+  <text x="65" y="270" text-anchor="middle" class="symbol">K</text>
+  <path d="M280 290V360" class="wire" marker-end="url(#arrow)"/>
+  <path d="M280 404V504" class="wire" marker-end="url(#arrow)"/>
+  <path d="M75 520H264" class="wire" marker-end="url(#arrow)"/>
+  <text x="50" y="530" text-anchor="middle" class="symbol">P</text>
+  <path d="M296 520H460V132H408" class="wire" marker-end="url(#arrow)"/>
+  <g class="register"><rect x="752" y="110" width="256" height="44" fill="#fff"/><path d="M784 110v44"/><path d="M816 110v44"/><path d="M848 110v44"/><path d="M880 110v44"/><path d="M912 110v44"/><path d="M944 110v44"/><path d="M976 110v44"/></g>
+  <g class="gate"><rect x="850" y="230" width="60" height="60"/><text x="880" y="270" text-anchor="middle">E</text></g>
+  <g class="register"><rect x="752" y="360" width="256" height="44" fill="#686868"/><path d="M784 360v44"/><path d="M816 360v44"/><path d="M848 360v44"/><path d="M880 360v44"/><path d="M912 360v44"/><path d="M944 360v44"/><path d="M976 360v44"/></g>
+  <g class="xor"><circle cx="880" cy="520" r="16"/><path d="M870 520h20M880 510v20"/></g>
+  <path d="M670 520H864" class="wire" marker-end="url(#arrow)"/>
+  <path d="M670 520V30H1060V132H1008" class="wire" marker-end="url(#arrow)"/>
+  <path d="M880 154V230" class="wire" marker-end="url(#arrow)"/>
+  <path d="M1040 260H910" class="wire" marker-end="url(#arrow)"/>
+  <text x="1065" y="270" text-anchor="middle" class="symbol">K</text>
+  <path d="M880 290V360" class="wire" marker-end="url(#arrow)"/>
+  <path d="M880 404V504" class="wire" marker-end="url(#arrow)"/>
+  <path d="M896 520H1045" class="wire" marker-end="url(#arrow)"/>
+  <text x="1070" y="530" text-anchor="middle" class="symbol">P</text>
+  <path d="M460 520H670" class="wire transmission" marker-end="url(#arrow)"/>
+  <text x="490" y="555" text-anchor="middle" class="symbol">C</text>
+  <text x="655" y="555" text-anchor="middle" class="symbol">C</text>
+  <text x="280" y="600" text-anchor="middle">发送方</text>
+  <text x="880" y="600" text-anchor="middle">接收方</text>
+</svg>

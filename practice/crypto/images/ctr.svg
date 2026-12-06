@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="title description">
+  <title id="title">CTR 模式的加密与解密</title>
+  <desc id="description">按题目所附教材示意图绘制。左侧发送方、右侧接收方的计数器都经过 E，输出八位密钥流后与明文或密文异或。中央方框表示增加双方计数器的值。</desc>
+  <defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#222"/></marker></defs>
+  <style>
+    text { font-family: 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif; font-size: 26px; fill: #222; }
+    .symbol { font-family: 'Times New Roman', serif; font-style: italic; font-size: 30px; }
+    .wire, .register, .xor { stroke: #222; stroke-width: 2.3; fill: none; stroke-linejoin: round; }
+    .register text { stroke: none; }
+    .transmission { stroke-dasharray: 7 5; }
+    .gate rect, .xor circle { fill: #fff; stroke: #222; stroke-width: 2.3; }
+    .gate text { font-family: Arial, sans-serif; font-size: 30px; }
+  </style>
+  <rect width="1120" height="660" fill="#fff"/>
+  <g class="register"><rect x="152" y="130" width="256" height="44" fill="#fff"/><text x="280" y="161" text-anchor="middle">计数器</text></g>
+  <g class="register"><rect x="752" y="130" width="256" height="44" fill="#fff"/><text x="880" y="161" text-anchor="middle">计数器</text></g>
+  <rect x="475" y="200" width="210" height="142" fill="#c7c7c7"/>
+  <text x="580" y="259" text-anchor="middle">增加计数器</text>
+  <text x="580" y="302" text-anchor="middle">的值</text>
+  <path d="M500 200C440 70 415 25 370 130" class="wire" marker-end="url(#arrow)"/>
+  <path d="M660 200C735 25 775 55 800 130" class="wire" marker-end="url(#arrow)"/>
+  <g class="gate"><rect x="250" y="280" width="60" height="60"/><text x="280" y="320" text-anchor="middle">E</text></g>
+  <g class="gate"><rect x="850" y="280" width="60" height="60"/><text x="880" y="320" text-anchor="middle">E</text></g>
+  <path d="M280 174V280" class="wire" marker-end="url(#arrow)"/>
+  <path d="M880 174V280" class="wire" marker-end="url(#arrow)"/>
+  <path d="M90 310H250" class="wire" marker-end="url(#arrow)"/>
+  <text x="65" y="320" text-anchor="middle" class="symbol">K</text>
+  <path d="M1040 310H910" class="wire" marker-end="url(#arrow)"/>
+  <text x="1065" y="320" text-anchor="middle" class="symbol">K</text>
+  <g class="register"><rect x="152" y="410" width="256" height="44" fill="#686868"/><path d="M184 410v44"/><path d="M216 410v44"/><path d="M248 410v44"/><path d="M280 410v44"/><path d="M312 410v44"/><path d="M344 410v44"/><path d="M376 410v44"/></g>
+  <g class="register"><rect x="752" y="410" width="256" height="44" fill="#686868"/><path d="M784 410v44"/><path d="M816 410v44"/><path d="M848 410v44"/><path d="M880 410v44"/><path d="M912 410v44"/><path d="M944 410v44"/><path d="M976 410v44"/></g>
+  <path d="M280 340V410" class="wire" marker-end="url(#arrow)"/>
+  <path d="M880 340V410" class="wire" marker-end="url(#arrow)"/>
+  <g class="xor"><circle cx="280" cy="540" r="16"/><path d="M270 540h20M280 530v20"/></g>
+  <g class="xor"><circle cx="880" cy="540" r="16"/><path d="M870 540h20M880 530v20"/></g>
+  <path d="M280 454V524" class="wire" marker-end="url(#arrow)"/>
+  <path d="M880 454V524" class="wire" marker-end="url(#arrow)"/>
+  <path d="M75 540H264" class="wire" marker-end="url(#arrow)"/>
+  <text x="50" y="550" text-anchor="middle" class="symbol">P</text>
+  <path class="wire" d="M296 540H460"/>
+  <path d="M670 540H864" class="wire" marker-end="url(#arrow)"/>
+  <path d="M896 540H1045" class="wire" marker-end="url(#arrow)"/>
+  <text x="1070" y="550" text-anchor="middle" class="symbol">P</text>
+  <path d="M460 540H670" class="wire transmission" marker-end="url(#arrow)"/>
+  <text x="490" y="575" text-anchor="middle" class="symbol">C</text>
+  <text x="655" y="575" text-anchor="middle" class="symbol">C</text>
+  <text x="280" y="620" text-anchor="middle">发送方</text>
+  <text x="880" y="620" text-anchor="middle">接收方</text>
+</svg>

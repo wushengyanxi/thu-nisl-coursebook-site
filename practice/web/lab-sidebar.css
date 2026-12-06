@@ -1,0 +1,48 @@
+.web-lab-sidebar .web-lab-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin: 0 8px 20px;
+  color: #668099;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.web-lab-sidebar .web-lab-back:hover { color: #0071e3; }
+.web-lab-sidebar .web-lab-back span { font-size: 15px; line-height: 1; }
+.web-lab-sidebar .sidebar-heading { padding-bottom: 18px; }
+.web-lab-sidebar .progress-track { margin-top: 14px; }
+.web-lab-sidebar .web-lab-list-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 17px 8px 3px;
+  color: #475c6f;
+  font-size: 12px;
+  font-weight: 700;
+}
+.web-lab-sidebar .web-lab-list-title small { color: #9aa8b5; font-size: 10px; font-weight: 400; }
+.web-lab-sidebar { overflow: hidden !important; }
+.web-lab-sidebar .stage-list { flex: 1 1 auto; min-height: 0; max-height: none; margin: 8px 0 12px; }
+.web-lab-sidebar .stage-button { min-height: 45px; }
+.web-lab-sidebar .stage-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.4; }
+.web-lab-sidebar .sidebar-note { flex: none; }
+.secondary-actions[hidden], #query-method[hidden] { display: none; }
+.secondary-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; color: #708599; font-size: 12px; }
+.secondary-actions button { padding: 7px 12px; border: 1px solid #bfd6e7; border-radius: 8px; background: #f3f9fe; color: #176eaa; font-weight: 650; }
+#query-method { margin-top: 12px; color: #536e82; font-size: 12px; }
+#query-method select { padding: 6px 9px; border: 1px solid #cbdbe8; border-radius: 7px; background: #fff; color: #315d80; font: inherit; }
+@media (min-width: 1101px) {
+  .xss-lab-page .lab-shell { grid-template-columns: 300px minmax(0, 1fr); }
+}
+@media (min-width: 781px) and (max-width: 1100px) {
+  .xss-lab-page .lab-shell { grid-template-columns: 265px minmax(0, 1fr); }
+}
+@media (max-width: 780px) {
+  .web-lab-sidebar .web-lab-back { margin-bottom: 14px; }
+  .web-lab-sidebar .stage-list { flex: none; min-height: auto; max-height: 320px; }
+  .web-lab-sidebar .stage-name { display: block; }
+  .web-lab-sidebar .stage-button { min-width: 175px; grid-template-columns: 34px minmax(0, 1fr) 18px; }
+}

@@ -1,0 +1,73 @@
+.proxy-demo-trigger{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin:0 0 3px 16px;padding:6px 12px 6px 9px;border:1px solid #a8c8e8;border-radius:999px;background:#edf5fd;color:#0868bf;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.proxy-demo-trigger::before{content:"";width:0;height:0;margin-left:3px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor}
+.proxy-demo-trigger:hover{background:#deedfc;border-color:#68a6df;transform:translateY(-1px)}
+body.proxy-demo-open{overflow:hidden}
+.proxy-demo{width:min(1240px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #d6e1ec;border-radius:20px;background:#fff;color:#23313f;box-shadow:0 30px 100px #12263a4d;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.proxy-demo[open]{display:flex;animation:proxy-dialog-in .3s cubic-bezier(.2,.7,.2,1) both}
+.proxy-demo::backdrop{background:#10243c88;backdrop-filter:blur(5px);animation:proxy-backdrop-in .3s ease-out both}
+.proxy-demo.is-closing{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .2s ease,transform .2s ease}
+.proxy-demo-shell{display:flex;flex-direction:column;width:100%;min-height:0}
+.proxy-demo-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 28px 17px;border-bottom:1px solid #e7edf3}
+.proxy-demo-eyebrow{color:#1570bb;font-size:11px;font-weight:700;letter-spacing:.07em}
+.proxy-demo-header h2{margin:5px 0 3px;font-size:clamp(19px,2.1vw,25px);line-height:1.35}
+.proxy-demo-header p{margin:0;color:#657483;font-size:12px;line-height:1.5}
+.proxy-demo-close{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#f0f3f7;color:#536475;font-size:24px;line-height:1;cursor:pointer}
+.proxy-demo-close:hover{background:#e4ebf2;color:#263849}
+.proxy-demo-body{min-height:0;overflow-y:auto;padding:16px 28px 17px}
+.proxy-demo-step{min-height:76px;padding-bottom:12px}
+.proxy-demo-step>span{color:#0872be;font-size:11px;font-weight:700;letter-spacing:.08em}
+.proxy-demo-step h3{margin:4px 0;font-size:19px;line-height:1.35}
+.proxy-demo-step p{margin:0;color:#5e6d7c;font-size:12px;line-height:1.5}
+.proxy-demo-scene{border:1px solid #d9e5f0;border-radius:15px;background:linear-gradient(145deg,#f4f9fe,#fff 50%,#f5f9fd);overflow:hidden}
+.proxy-demo-route-scroll{overflow-x:auto}
+.proxy-demo-route{position:relative;height:173px;border-bottom:1px solid #dce7f0;background:radial-gradient(circle at 50% 65%,#e4f2fd 0,transparent 37%)}
+.proxy-demo-rail{position:absolute;top:119px;left:12%;width:76%;height:2px;background:repeating-linear-gradient(to right,#a9cce6 0 14px,transparent 14px 24px)}
+.proxy-demo-node{position:absolute;top:17px;display:grid;align-content:start;justify-items:center;gap:4px;width:210px;min-height:77px;padding:11px 10px;border:1px solid #d9e7f2;border-radius:12px;background:#fff;box-shadow:0 5px 16px #27597810;transform:translateX(-50%);text-align:center;transition:border-color .35s,background .35s,box-shadow .35s,transform .35s}
+.proxy-demo-node span{color:#4381b0;font-size:10px;font-weight:750;letter-spacing:.04em}
+.proxy-demo-node strong{color:#294b67;font-size:16px;line-height:1.3}
+.proxy-demo-node small{color:#718899;font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.proxy-demo-node.is-active{border-color:#67aee1;background:#edf7ff;box-shadow:0 0 0 4px #dcefff,0 9px 25px #2a83c72c;transform:translateX(-50%) translateY(-3px)}
+.proxy-demo-browser{left:12%}.proxy-demo-squid{left:50%}.proxy-demo-origin{left:88%}
+.proxy-demo-packet{position:absolute;z-index:2;top:118px;left:12%;max-width:150px;padding:7px 11px;border:1px solid #7cb9e4;border-radius:8px;background:#fff;color:#1a6ea9;font:750 11px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;white-space:nowrap;box-shadow:0 7px 19px #2482c43b;transform:translate(-50%,-50%);opacity:0;will-change:left,opacity}
+.proxy-demo-workspace{display:grid;grid-template-columns:minmax(210px,.86fr) minmax(290px,1.18fr) minmax(215px,.88fr);gap:12px;padding:13px}
+.proxy-demo-workspace>section{min-width:0;min-height:310px;padding:15px;border:1px solid #dce6ef;border-radius:11px;background:#fff;box-shadow:0 4px 18px #245b8410}
+.proxy-demo-workspace h4{margin:0 0 12px;color:#315572;font-size:13px;line-height:1.45}
+.proxy-demo-process h4 small{display:block;color:#8393a1;font-size:10px;font-weight:500}
+.proxy-demo-process ol{display:grid;gap:7px;margin:0;padding:0;list-style:none;counter-reset:proxy-events}
+.proxy-demo-process li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid transparent;border-radius:7px;color:#9aabba;font-size:11px;line-height:1.5;transition:background .25s,color .25s,border-color .25s}
+.proxy-demo-process li::before{counter-increment:proxy-events;content:counter(proxy-events,decimal-leading-zero);flex:none;color:#adbdc9;font:750 10px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.proxy-demo-process li.is-active{border-color:#b8dcf3;background:#ebf6fd;color:#245f8e;font-weight:700}
+.proxy-demo-process li.is-active::before{color:#1979bd}
+.proxy-demo-process li.is-complete:not(.is-active){color:#506e82}
+.proxy-demo-process li.is-complete:not(.is-active)::before{color:#278052}
+.proxy-demo-current{display:flex;flex-direction:column}
+.proxy-demo-panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+.proxy-demo-panel-heading span{color:#2376b5;font-size:11px;font-weight:750}
+.proxy-demo-panel-heading strong{color:#5d7184;font-size:11px;text-align:right}
+.proxy-demo-current pre{flex:1;min-height:155px;max-height:235px;overflow:auto;margin:0;padding:16px;border:1px solid #e0e8ef;border-radius:9px;background:#f5f8fb;color:#24445f;font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.proxy-demo-current p{min-height:56px;margin:11px 0 0;padding:9px 11px;border-left:3px solid #7ab8e4;border-radius:0 7px 7px 0;background:#eef7fd;color:#496c84;font-size:11px;line-height:1.55}
+.proxy-demo-observation{margin:9px 0;padding:11px;border:1px solid #e2e9ef;border-radius:9px;background:#f8fafc;opacity:.55;transition:opacity .3s,background .3s,border-color .3s}
+.proxy-demo-observation.is-ready{opacity:1}
+.proxy-demo-observation span{display:inline-block;margin-bottom:5px;color:#217ab4;font-size:11px;font-weight:750}
+.proxy-demo-observation p{margin:0;color:#516e81;font-size:11px;line-height:1.6}
+.proxy-demo-observation#proxy-hidden span{color:#9a6d35}
+.proxy-demo-observation#proxy-hidden.is-ready{border-color:#f0e1c8;background:#fffaf1}
+.proxy-demo-note,.proxy-demo-source{margin:10px 0 0;color:#687786;font-size:11px;line-height:1.55}
+.proxy-demo-source a{color:#176fae;text-decoration:underline;text-underline-offset:2px}
+.proxy-demo-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 28px;border-top:1px solid #e7edf3;background:#fff}
+.proxy-demo-timeline{display:flex;align-items:center;gap:9px;flex:1;min-width:140px}
+.proxy-demo-timeline span{color:#657483;font:650 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.proxy-demo-timeline input{flex:1;min-width:70px;accent-color:#147ac4;cursor:pointer}
+.proxy-demo-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.proxy-demo-controls button{padding:7px 11px;border:1px solid #d6e1eb;border-radius:7px;background:#fff;color:#456175;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.proxy-demo-controls button:hover:not(:disabled){border-color:#8bbbe1;background:#f1f8fe}
+.proxy-demo-controls button:disabled{opacity:.45;cursor:default}
+.proxy-demo-controls .proxy-demo-mode{border-color:#0b70bb;background:#0b70bb;color:#fff}
+.proxy-demo-controls label{display:flex;align-items:center;gap:5px;color:#557083;font-size:12px;font-weight:650;white-space:nowrap}
+.proxy-demo-controls select{padding:6px 8px;border:1px solid #d6e1eb;border-radius:7px;background:#fff;color:#31556f;font-family:inherit;font-size:12px;font-weight:650;line-height:1.4;cursor:pointer}
+@keyframes proxy-dialog-in{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes proxy-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(max-width:1050px){.proxy-demo-workspace{grid-template-columns:minmax(250px,.9fr) minmax(300px,1.2fr)}.proxy-demo-visibility{grid-column:1/-1}.proxy-demo-workspace>.proxy-demo-visibility{min-height:0}.proxy-demo-visibility{display:grid;grid-template-columns:1fr 1fr;gap:8px}.proxy-demo-visibility h4{grid-column:1/-1;margin:0}.proxy-demo-observation{margin:0}.proxy-demo-node{width:175px}}
+@media(max-width:760px){.proxy-demo-header{padding:16px 18px 13px}.proxy-demo-body{padding:13px 18px}.proxy-demo-footer{padding:11px 18px;flex-direction:column;align-items:stretch}.proxy-demo-workspace{grid-template-columns:1fr}.proxy-demo-workspace>section{min-height:0}.proxy-demo-process ol{grid-template-columns:repeat(2,minmax(0,1fr))}.proxy-demo-current pre{min-height:125px}.proxy-demo-node{width:145px}.proxy-demo-node strong{font-size:13px}.proxy-demo-node small{font-size:9px}}
+@media(max-width:500px){.proxy-demo{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}.proxy-demo-header h2{font-size:18px}.proxy-demo-step h3{font-size:17px}.proxy-demo-route{min-width:360px;height:158px}.proxy-demo-rail,.proxy-demo-packet{top:113px}.proxy-demo-node{top:13px;width:84px;min-height:85px;padding:7px 4px}.proxy-demo-node span{font-size:8px}.proxy-demo-node strong{font-size:11px}.proxy-demo-node small{font-size:8px}.proxy-demo-packet{max-width:90px;padding:5px;font-size:9px}.proxy-demo-process ol{grid-template-columns:1fr}.proxy-demo-visibility{grid-template-columns:1fr}.proxy-demo-visibility h4{grid-column:auto}.proxy-demo-controls button{padding:6px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.proxy-demo,.proxy-demo::backdrop,.proxy-demo *{animation-duration:.01ms!important;transition-duration:.01ms!important}}

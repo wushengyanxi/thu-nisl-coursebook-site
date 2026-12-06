@@ -1,0 +1,55 @@
+.mode-demo-launcher{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 24px;padding:13px 16px;border:1px solid #e1e7ed;border-radius:10px;background:#f8fafc;text-indent:0}
+.mode-demo-launcher>span{width:100%;color:#536679;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.mode-demo-launcher .des-demo-trigger{margin:0}
+.modes-demo{width:min(1430px,calc(100vw - 32px))}
+.modes-fixed-rule{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:10px 0 14px;padding:9px 12px;border:1px solid #dedede;background:#fafafa;color:#222;font:500 12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.modes-fixed-rule strong{font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.modes-fixed-rule small{flex-basis:100%;color:#666;font-size:11px}
+.modes-fixed-rule span{max-width:100%;overflow-wrap:anywhere}
+#modes-fixed-initial{font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+#modes-formula{margin-top:6px;color:#222;font-weight:600}
+.modes-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;min-height:610px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:18px 0}
+.modes-diagrams{min-width:0;display:grid;gap:0}
+.modes-diagram{min-width:0;margin:0;padding:8px 8px 6px;background:#fff}
+.modes-diagram+.modes-diagram{border-top:1px solid #dedede;padding-top:14px}
+.modes-diagram figcaption{display:flex;justify-content:space-between;gap:12px;color:#777;font:650 14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.modes-diagram.is-active figcaption{color:#111}
+.modes-diagram figcaption span{color:#777;font-size:11px;font-weight:500}
+.modes-diagram svg{display:block;width:100%;height:270px;margin:4px auto 0}
+.modes-diagram svg text{fill:#333;text-anchor:middle;font:12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.modes-diagram svg .modes-reg-label{font-size:11px}
+.modes-diagram svg .modes-bit{font:14px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.modes-diagram svg .modes-label-left{text-anchor:end}
+.modes-diagram svg .modes-label-right{text-anchor:start}
+.modes-diagram svg .modes-side-label{fill:#666;font-size:11px}
+.modes-diagram svg rect,.modes-diagram svg circle{fill:#fff;stroke:#555;stroke-width:1.2}
+.modes-diagram svg .modes-junction{fill:#555;stroke:none}
+.modes-diagram svg .modes-junction.is-active{fill:#111}
+.modes-diagram svg .modes-register.modes-cipher rect{fill:#d8d8d8}
+.modes-diagram svg .modes-register.modes-dark rect{fill:#bcbcbc}
+.modes-diagram svg .modes-step-mark text{font-size:10px}
+.modes-diagram svg path{fill:none;stroke:#666;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.modes-diagram svg marker path{fill:#666;stroke:none}
+.modes-diagram svg .is-active rect,.modes-diagram svg .is-active circle{fill:#e8e8e8;stroke:#111;stroke-width:2}
+.modes-diagram svg .modes-register.modes-cipher.is-active rect{fill:#bdbdbd}
+.modes-diagram svg .modes-register.modes-dark.is-active rect{fill:#999}
+.modes-diagram svg .is-active path,.modes-diagram svg path.is-active{stroke:#111;stroke-width:2}
+.modes-diagram svg path.is-active{stroke-dasharray:5 4;animation:modes-flow .65s linear infinite}
+.modes-demo:not(.is-playing) .modes-diagram svg path.is-active{animation-play-state:paused}
+.modes-diagram svg .is-active text{fill:#111;font-weight:750}
+.modes-calculation{min-width:0;padding:7px 0 0 22px;border-left:1px solid #e2e2e2}
+.modes-calc-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.modes-calc-head h4{margin:0;font-size:17px}
+.modes-calc-head span{color:#666;font-size:12px}
+.modes-calc-intro{margin:10px 0 16px;color:#555;font-size:13px;line-height:1.6}
+.modes-calc-row{display:grid;gap:4px;min-height:47px;padding:9px 0;border-bottom:1px solid #ececec;color:#999}
+.modes-calc-row span{font-size:12px;line-height:1.4}
+.modes-calc-row strong{font:600 clamp(14px,1.15vw,17px)/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.modes-calc-row.is-visible{color:#333}
+.modes-calc-row.is-current{color:#111;border-bottom-color:#333;animation:modes-row-arrive .35s ease-out both}
+.modes-calc-note{margin:16px 0 0;color:#555;font-size:12px;line-height:1.6}
+@keyframes modes-row-arrive{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modes-flow{to{stroke-dashoffset:-9}}
+@media(prefers-reduced-motion:reduce){.modes-diagram svg path.is-active,.modes-calc-row.is-current{animation:none}}
+@media(max-width:900px){.modes-workspace{grid-template-columns:1fr}.modes-diagrams{grid-template-columns:1fr 1fr}.modes-diagram+.modes-diagram{border-top:0;border-left:1px solid #dedede;padding-top:8px}.modes-diagram svg{height:190px}.modes-calculation{padding:18px 0 0;border-left:0;border-top:1px solid #e2e2e2}}
+@media(max-width:650px){.modes-demo{width:calc(100vw - 12px)}.modes-diagrams{grid-template-columns:1fr}.modes-diagram+.modes-diagram{border-left:0;border-top:1px solid #dedede;padding-top:14px}.modes-diagram svg{height:230px}.modes-calculation{padding-top:15px}.modes-calc-head{flex-wrap:wrap}}

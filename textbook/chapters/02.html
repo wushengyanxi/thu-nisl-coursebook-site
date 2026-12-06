@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="网络协议安全分析教材电子版">
+<title>第 2 章 网络协议安全中的密码学基础 · 网络协议安全分析</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../textbook.css">
+<link rel="stylesheet" href="../step-explanation.css?v=1">
+<link rel="stylesheet" href="../des-demo.css"><link rel="stylesheet" href="../aes-demo.css?v=1d306f76b9ae"><link rel="stylesheet" href="../modes-demo.css?v=4af88d3f36dd"><link rel="stylesheet" href="../rsa-demo.css?v=f175becfd3aa"><link rel="stylesheet" href="../dh-demo.css?v=46d3a8bbcb5b"><link rel="stylesheet" href="../dsa-demo.css?v=ab1b4e183d34"><link rel="stylesheet" href="../dsa-hash-detail.css?v=e9eda5bafd5f"><link rel="stylesheet" href="../signature-flow.css?v=9726bb7af41d"><link rel="stylesheet" href="../ecc-curve.css?v=f4c0cb1444c3"><link rel="stylesheet" href="../sm2-demo.css?v=9b60648b9f1c"><link rel="stylesheet" href="../hash-demo.css?v=8b41284d1889">
+<link rel="stylesheet" href="../stream-demo.css?v=38d47875a3b5"><link rel="stylesheet" href="../coa-demo.css?v=510956d5aa5f"><link rel="stylesheet" href="../kpa-demo.css?v=96b816ab11da"><link rel="stylesheet" href="../cpa-demo.css?v=4d84777ff54c"><link rel="stylesheet" href="../cca-demo.css?v=665beb1ec213">
+<link rel="stylesheet" href="../../assets/navigation.css">
+</head>
+<body>
+<main class="book-shell">
+<header class="book-header"><p class="eyebrow">第 2 章</p><a href="../index.html">← 教材目录</a></header>
+<div class="book-layout"><aside class="book-sidebar" aria-label="教材目录"><button class="book-sidebar-toggle" type="button" aria-expanded="false" aria-controls="book-sidebar-nav">第 2 章 · 目录</button><nav id="book-sidebar-nav"><a href="../index.html">教材目录</a><a href="../front.html">内容提要与前言</a><a href="../chapters/01.html" title="第 1 章 互联网体系结构和网络安全设计原则">第 1 章　互联网体系结构和网络安全设计原则</a><div class="book-chapter-item"><a href="../chapters/02.html" aria-current="page" title="第 2 章 网络协议安全中的密码学基础">第 2 章　网络协议安全中的密码学基础</a><div class="book-chapter-sections" role="group" aria-label="第 2 章小节"><a href="#安全通信基本目标">2.1 安全通信基本目标</a><a href="#密码技术基础">2.2 密码技术基础</a><div class="book-chapter-subsections" role="group" aria-label="2.2 密码技术基础的小节"><a href="#对称密钥算法">2.2.1 对称密钥算法</a><a href="#非对称密钥算法">2.2.2 非对称密钥算法</a><a href="#单向散列函数">2.2.3 单向散列函数</a><a href="#消息验证码">2.2.4 消息验证码</a><a href="#数字签名">2.2.5 数字签名</a><a href="#认证加密aead">2.2.6 认证加密（AEAD）</a><a href="#密钥管理">2.2.7 密钥管理</a></div><a href="#密码学典型攻击">2.3 密码学典型攻击</a><a href="#密码学在网络安全协议中的应用">2.4 密码学在网络安全协议中的应用</a><div class="book-chapter-subsections" role="group" aria-label="2.4 密码学在网络安全协议中的应用的小节"><a href="#从密码算法到安全目标">2.4.1 从密码算法到安全目标</a><a href="#密码学在网络协议中的典型应用">2.4.2 密码学在网络协议中的典型应用</a><a href="#密码应用的新趋势">2.4.3 密码应用的新趋势</a></div><a href="#本章小结-1">2.5 本章小结</a><a href="#思考题-1">2.6 思考题</a></div></div><a href="../chapters/03.html" title="第 3 章 TCP/IP基础协议安全">第 3 章　TCP/IP基础协议安全</a><a href="../chapters/04.html" title="第 4 章 路由系统安全">第 4 章　路由系统安全</a><a href="../chapters/05.html" title="第 5 章 域名系统安全">第 5 章　域名系统安全</a><a href="../chapters/06.html" title="第 6 章 公钥基础设施安全">第 6 章　公钥基础设施安全</a><a href="../chapters/07.html" title="第 7 章 TLS协议安全">第 7 章　TLS协议安全</a><a href="../chapters/08.html" title="第 8 章 Web与CDN安全">第 8 章　Web与CDN安全</a><a href="../chapters/09.html" title="第 9 章 网络入侵检测">第 9 章　网络入侵检测</a><a href="../references.html">推荐阅读文献</a></nav></aside>
+<article class="book-content"><section id="chapter-2" class="level1 book-chapter">
+<h1><strong>第2章 网络协议安全中的密码学基础</strong></h1>
+<p>密码学是研究安全通信的科学，也是网络安全协议的基石。密码学历史悠久，大致经历了从古典密码到现代密码学的演变。早期的密码技术主要服务于军事与外交：约公元前
+1
+世纪，古罗马统帅凯撒在军事通信中使用了一种字母替换密码，后人称之为“凯撒密码”；二战时期，德军又用恩尼格玛机（Enigma）加密军事通信。20
+世纪中叶以后，随着信息论与公钥密码等理论的奠基，密码学逐渐从依赖保密与技巧的“手艺”发展为一门严谨的科学，并从军事专用走向大众应用。如今，它已深入日常生活的方方面面—从保护数字通信到保障个人数据隐私，都离不开密码学；与此同时，为应对不断增长的安全与隐私需求，密码学自身也在持续演进。</p>
+<p>本章主要介绍网络协议安全领域涉及的密码学原理、应用以及典型攻击，为后续章节理解网络协议安全机制提供参考。需要说明的是，本章的重点并不是掌握密码算法内部的每一轮变换，而是理解在不可信的网络通信中，需要哪些密码机制来提供保密性、完整性、身份认证等安全属性。</p>
+<section id="安全通信基本目标" class="level2">
+<h2>2.1 安全通信基本目标</h2>
+<p>网络通信的本质是在两个或多个实体之间传递信息。以Alice和Bob之间的通信为例（图2.1），他们的消息需要经过互联网这一公共信道传输。与面对面交谈不同，这一过程中存在一个潜在的攻击者Eve，可能对通信实施多种恶意操作：窃听消息内容、篡改传输中的数据、重放之前截获的消息、或伪造消息来源。密码学的核心任务，就是在这样的威胁环境下，仍然保障通信的安全性。</p>
+<figure class="book-figure"><img src="../media/image6.png" alt="图2.1 网络通信安全威胁模型" width="743" height="450" loading="lazy"><figcaption>图2.1 网络通信安全威胁模型</figcaption></figure><p>在分析网络安全协议时，通常采用以下威胁模型假设：</p>
+<h4 class="book-minor-heading">(1) <strong>网络是不可信的</strong></h4><p>攻击者可以监听、截获、修改和伪造网络上传输的任意数据包。1983年姚期智等提出的密码协议分析基础框架—Dolev-Yao模型对此有形式化的描述：攻击者完全控制网络信道，所有通信都经过攻击者。攻击者可以分成<strong>被动攻击者（Passive
+Attacker）和主动攻击者(Active
+Attacker)</strong>，前者只监听和记录通信内容，而后者还可以插入、删除、重放和修改报文，实现中间人攻击。现代网络协议通常必须按照主动攻击者来设计，因为开放互联网中的攻击者可能来自运营商、政府等，可以完全控制网络。</p>
+<h4 class="book-minor-heading">(2) <strong>终端不完全可控</strong></h4><p>终端设备可能存在漏洞、被植入恶意软件，或被物理接触（比如被更换硬件或固件），这是Dolev-Yao模型中的第二条假设。比如，不能把共享密钥写在客户端IoT设备的代码或者固件中，因为攻击者可能逆向分析或者提取设备固件获得密钥。</p>
+<p>面对上述威胁，一个直觉上的应对思路是对加密算法本身保密，使攻击者因不了解算法而无法破解。然而，这种思路存在根本性的缺陷，引出了现代密码学的基本准则—柯克霍夫原则，即前一章所说的开放性原则。</p>
+<p>19世纪密码学家奥古斯特·柯克霍夫（Auguste
+Kerckhoffs）指出，加密系统的安全性应完全依赖于密钥的保密，而非加密算法的保密，这一原则被称为柯克霍夫原则（Kerckhoffs's
+Principle）。其意义在于：算法可以公开接受学术界和工业界的审查，从而发现并修补潜在的弱点；而密钥则由通信方妥善保管，一旦泄露只需更换密钥，无需替换整个系统。与之相对的“通过隐蔽实现安全”（Security
+through
+Obscurity）的思路，由于依赖算法保密，一旦算法被逆向或泄露，整个系统的安全性将完全崩溃。</p>
+<p>柯克霍夫原则在协议安全中的直接推论是：不要把“算法不公开”、“报文格式复杂”或“实现细节难以逆向”当作安全边界。真正可依赖的秘密应当尽量缩小为密钥、令牌或私钥等可更新对象；算法、协议状态机、错误处理和证书验证逻辑则应接受公开审查。许多历史失败都说明，自创不公开的加密算法和通信协议，往往会被破解或泄露而导致整个系统的崩溃。</p>
+<p>明确了安全性的依赖基础之后，下一个问题是：安全通信究竟需要达到哪些具体目标？如图2.2所示，在上述威胁模型下，安全通信协议通常需要满足以下核心目标：</p>
+<h4 class="book-minor-heading">(1) <strong>机密性（Confidentiality）</strong></h4><p>保证消息内容只能被授权方读取，防止攻击者通过窃听获取有效信息。加密是实现机密性的主要手段。注意，机密性不等于隐私性（Privacy），机密性只保护通信的内容，但谁和谁在通信、何时何地、流量多大这类信息仍然可能暴露。例如TLS早期版本不保护通信元数据，比如客户和服务器的公钥证书等。抗流量分析和匿名性是一类独立的安全目标，将在后续匿名通信协议一章专门讨论。</p>
+<h4 class="book-minor-heading">(2) <strong>完整性（Integrity）</strong></h4><p>保证消息在传输或存储过程中未被非法修改。即使攻击者无法读取消息内容，也可能对密文进行篡改，完整性机制可以检测此类操作。</p>
+<h4 class="book-minor-heading">(3) <strong>认证（Authentication）</strong></h4><p>一般分为<strong>实体认证</strong>（Entity
+Authentication）和<strong>数据来源认证</strong>(Data-Origin
+Authentication)。实体认证，也称为身份认证，是确认通信方的身份确实是其所声称的实体，比如TLS等许多协议的握手过程都必须提供实体认证。数据来源认证确认某条具体消息确实由声称的发送方产生，防止攻击者伪造消息来源或篡改数据。数据源发认证天然蕴含着完整性，通常由数字签名或MAC机制一起提供。</p>
+<h4 class="book-minor-heading">(4) <strong>不可否认性（Non-repudiation）</strong></h4><p>确保消息的发送方事后无法否认其发送行为。这一目标在电子合同、交易记录等场景中尤为重要，通常通过数字签名来实现。</p>
+<h4 class="book-minor-heading">(5) <strong>新鲜性与抗重放(Freshness/Anti-replay)</strong></h4><p>保证接收方能区分“新消息”与“被重放的旧消息”，防止攻击者录制一条合法消息后重复发送(造成重复转账、重复认证等)。它无法由加密或完整性单独提供，通常依靠一次性随机数(nonce)、时间戳或单调递增的序列号实现。</p>
+<h4 class="book-minor-heading">(6) <strong>可用性（Availability）</strong></h4><p>此外，可用性（Availability）也是信息安全的重要目标之一，即确保合法用户能够正常访问系统服务和数据。可用性主要依赖系统层面的机制（如冗余设计、流量控制）来保障，也与协议设计相关（如用Cookie抵御源地址伪造的握手洪泛攻击），将在后续章节专门讨论，不在本章讨论范围之内。</p>
+<figure class="book-figure"><img src="../media/image7.png" alt="图2.2 安全通信协议的基本目标" width="1008" height="443" loading="lazy"><figcaption>图2.2 安全通信协议的基本目标</figcaption></figure><p>除上述核心安全目标外，实际部署的安全通信协议还需满足一些工程层面的附加需求：</p>
+<h4 class="book-minor-heading">(1) <strong>效率</strong></h4><p>密码运算不应成为通信系统的性能瓶颈。这一需求直接影响算法的选择—例如，非对称加密运算代价较高，实际协议中通常仅用其协商密钥，而将大量数据的加密交给更高效的对称密钥算法完成。</p>
+<h4 class="book-minor-heading">(2) <strong>互操作性</strong></h4><p>不同厂商、不同平台的实现应能相互通信，这要求协议遵循公开的标准规范。</p>
+<h4 class="book-minor-heading">(3) <strong>密码敏捷性</strong></h4><p>密码敏捷性(Cryptographic Agility)
+也可称为协议的算法可扩展性，指协议应能适应算法的演进和安全需求的变化，例如在发现某算法存在漏洞时能够平滑替换
+(这对后量子密码迁移尤为关键，详见2.4.3节)。但需要注意，<strong>支持多算法、多版本的“可协商”能力本身会成为新的攻击面</strong>：攻击者可能在协商阶段强迫双方退回到最弱的算法或最旧的版本，即降级攻击(如FREAK、Logjam、POODLE)。因此现代协议必须对协商过程本身加以保护，这一议题将在第7章详细讨论。</p>
+<h4 class="book-minor-heading">(4) <strong>可部署性(Deployability)</strong></h4><p>安全机制必须能在庞大、异构、由不同主体自治运营的现网中<strong>渐进部署</strong>，而非要求所有参与方同时升级。这通常要求新机制与既有协议<strong>向后兼容</strong>，允许新旧实现共存、逐步迁移。RPKI、DNSSEC、TLS
+1.3等的推广速度，很大程度上取决于其部署路径是否平滑，而非其密码设计是否先进。</p>
+<p>需要强调的是，上述工程需求与前述安全目标之间常常存在张力：为追求<strong>互操作与向后兼容</strong>，协议往往不得不长期保留已知偏弱的旧算法，从而为降级攻击留出空间；为追求<strong>效率</strong>，协议可能引入像0-RTT早期数据这样的优化，却以削弱抗重放为代价。如何在安全、性能与可部署性之间取得平衡，正是网络安全协议设计与分析的核心难题，也是本书后续各章反复出现的主线。</p>
+</section>
+<section id="密码技术基础" class="level2">
+<h2>2.2 密码技术基础</h2>
+<p>在确立了安全通信的核心目标(机密性、完整性、认证与不可否认性)以及“安全只应依赖密钥保密”的柯克霍夫原则之后，本节介绍实现这些目标的工具—密码技术。从工具视角看，密码技术主要解决三类基础需求：<strong>机密性</strong>(数据不被未授权方读取)、<strong>完整性</strong>(数据未被非法修改)与<strong>真实性</strong>(Authenticity，即数据确实来自其所声称的实体)。其中真实性正是上述节“认证”与“不可否认性”两项目标的共同密码学基础。</p>
+<p>在密码技术中，<strong>明文</strong>(plaintext)、<strong>密文</strong>(ciphertext)和<strong>密钥</strong>(key)是三个最基本的术语：明文是未加密的原始信息，密文是加密后不可读的信息，密钥则是控制加解密过程的秘密参数。加密用加密密钥将明文转为密文，解密用解密密钥将密文还原为明文—在对称密码中二者是同一个密钥，在非对称密码中二者是一对不同的密钥。如2.1节所述，按柯克霍夫原则，系统安全性只应依赖密钥的保密，而非算法的保密。</p>
+<p>安全通信协议所用的密码算法可大致分为几类：</p>
+<h4 class="book-minor-heading">(1) <strong>对称密钥算法</strong></h4><p>对称密钥算法(单钥)用同一密钥加解密，擅长高速保护大量数据。</p>
+<h4 class="book-minor-heading">(2) <strong>非对称密钥算法</strong></h4><p>非对称密钥算法(双钥)使用一对公私钥，可用于加密、数字签名与密钥协商。</p>
+<h4 class="book-minor-heading">(3) <strong>单向散列函数</strong></h4><p>单向散列函数把任意长度输入压缩为固定长度的摘要(指纹)。</p>
+<p>在这三类基础原语之上，还有以密钥增强散列的消息验证码(MAC)、基于公钥的数字签名，以及把加密与完整性合二为一的“认证加密(AEAD)”等组合机制。</p>
+<p>下面各小节将依次介绍对称密码、非对称密码、散列函数、消息验证码、数字签名、认证加密与密钥管理。</p>
+<section id="对称密钥算法" class="level3">
+<h3>2.2.1 对称密钥算法</h3>
+<p>对称密钥算法是一种加密和解密过程共用同一个密钥的加密方法，这一特点要求密钥的安全保管变得至关重要。对称密钥算法通常速度较快，适用于加密大量数据的场景。</p>
+<p>根据加解密运算方式的不同，对称密钥算法可分为<strong>分组密码</strong>（Block
+Cipher）和<strong>流密码</strong>（Stream Cipher）。</p>
+<h4 class="book-minor-heading des-demo-heading">1. <strong>分组密码</strong><button class="des-demo-trigger" type="button" data-des-open="" aria-haspopup="dialog" aria-controls="des-demo" aria-label="播放 DES 从明文到密文的逐段演示">播放 DES 演示</button><button class="des-demo-trigger aes-demo-trigger" type="button" data-aes-open="" aria-haspopup="dialog" aria-controls="aes-demo" aria-label="播放 AES-128 从明文到密文的逐段演示">播放 AES 演示</button></h4><p>分组密码是一类重要的密码算法，它将明文划分成多个等长的数据块（Block），在同一密钥的控制之下对每个数据块进行加密变化，每个明文块被转换成等长的密文块。<strong>数据加密标准（DES）算法</strong>和<strong>高级加密标准（AES）算法</strong>是分组密码中最著名的两个例子。DES由于其56位的密钥长度，对抗现代计算能力已不再安全。作为过渡，曾用三重DES
+(3DES)延长DES寿命，但因效率低、分组仅64位，
+NIST自2023年起禁止新系统使用3DES，并计划于2030年底前全面停用。AES设计用来提供更高的安全性，它支持多种长度的密钥（128位、192位、256位），对128位的数据块进行加密，因其高效和安全成为了当前最广泛采用的加密算法之一。表2.1列出了DES与AES的主要参数对比。其中，加密轮数指算法对数据块进行重复变换的次数，轮数越多安全性通常越高，但计算开销也相应增加。AES的轮数由密钥长度决定：128位密钥对应10轮，192位对应12轮，256位对应14轮。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.1 DES与AES算法参数对比</caption><colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>密码算法</strong></th>
+<th style="text-align: center;"><strong>DES</strong></th>
+<th style="text-align: center;"><strong>AES</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">分组长度</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">128</td>
+</tr>
+<tr>
+<td style="text-align: center;">密钥长度</td>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">128， 192， 256</td>
+</tr>
+<tr>
+<td style="text-align: center;">加密轮数</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">10， 12， 14</td>
+</tr>
+</tbody>
+</table>
+</div><p>我国国密体系中的分组密码标准是SM4(GB/T
+32907-2016)，分组长度与密钥长度均为128位，采用32轮非平衡Feistel结构。SM4最初用于无线局域网WAPI，现已广泛用于SSL/TLS国密改造、VPN与金融加密等场景，与SM2、SM3共同构成国密算法套件。</p>
+<h4 class="book-minor-heading">2. <strong>分组密码模式</strong></h4><p>然而，直接对数据块逐一加密并不总是安全的。如何将分组密码应用于任意长度的数据，需要借助不同的“分组密码模式”（Block
+Cipher
+Mode）来定义块与块之间的组织方式。分组密码模式是对称密码算法中使用的一种操作方式，用来处理超过一个分组长度的明文数据。它定义了如何将一个个固定长度的“分组块”（block）进行加密和连接，以增强安全性和适应不同场景需求。</p>
+<div class="mode-demo-launcher"><span>单行 8 格，只用一块 8 位二进制明文，逐步观看四种模式的加密与解密。</span><button class="des-demo-trigger mode-demo-trigger" type="button" data-modes-open="ecb" aria-haspopup="dialog" aria-controls="modes-demo" aria-label="播放 ECB 加密与解密演示">播放 ECB</button><button class="des-demo-trigger mode-demo-trigger" type="button" data-modes-open="cbc" aria-haspopup="dialog" aria-controls="modes-demo" aria-label="播放 CBC 加密与解密演示">播放 CBC</button><button class="des-demo-trigger mode-demo-trigger" type="button" data-modes-open="cfb" aria-haspopup="dialog" aria-controls="modes-demo" aria-label="播放 CFB 加密与解密演示">播放 CFB</button><button class="des-demo-trigger mode-demo-trigger" type="button" data-modes-open="ctr" aria-haspopup="dialog" aria-controls="modes-demo" aria-label="播放 CTR 加密与解密演示">播放 CTR</button></div>
+<p>最简单的分组密码模式为电子密码本模式（Electronic
+Codebook，ECB），每个数据块都是独立加密的，即C1=E(P1)，C2=E(P2)，C3=E(P3)，....。ECB模式下相同的明文块总是产生相同的密文块(P1=P2
+=&gt;
+C1=C2)，因此容易泄露明文的结构或模式。ECB的这种缺陷用图2.3可以形象地展示，一张企鹅图片（左）经过加密之后的图像数据（中）中，企鹅的轮廓仍然明显可见，而使用下文CBC模式的密文图像（右）就变成了随机噪声。</p>
+<figure class="book-figure"><img src="../media/image8.png" width="2060" height="642" loading="lazy" alt="图2.3 ECB和CBC模式加密得到的密文图像数据结构"><figcaption>图2.3 ECB和CBC模式加密得到的密文图像数据结构</figcaption></figure><p>为克服ECB模式的上述缺陷，密码分组链（Cipher Block
+Chaining，CBC）模式引入了分组间的依赖关系。密码分组链模式在加密每一数据分组之前，首先将明文分组与前一个密文分组执行一次异或操作，
+即C1=E(P1⊕C0)，C2=E(P2⊕C1)，...C0=IV，其中IV是初始化向量，须满足不可预测性要求。每个明文分组在加密前都与前一个密文分组异或，因此相同明文分组不再必然产生相同密文分组；结果还取决于前一密文分组，第一块则取决于IV。ECB与CBC模式的加密过程及其结构差异如图2.4所示。</p>
+<figure class="book-figure"><img src="../media/image9.png" alt="图2.4 ECB模式与CBC模式对比" width="1130" height="674" loading="lazy"><figcaption>图2.4 ECB模式与CBC模式对比</figcaption></figure><p>计数器模式(Counter，CTR)则换一种思路：它不直接加密明文，而是用分组密码加密一串递增的计数器值(通常由nonce拼接计数器构成)，生成伪随机密钥流，再与明文异或。这使分组密码“变身”为流密码，可并行加密、支持随机访问，且无需填充。CTR是现代认证加密AES-GCM的基础，但其安全前提与流密码相同—同一密钥下，跨所有消息的完整计数器块绝不能重复；使用nonce与块计数器拼接时，应保证该组合唯一(参见下文)。</p>
+<p>由于IV与nonce无需保密，它们通常直接以明文与密文一同传输：最常见的做法是把IV
+前置在密文之前（作为"第0个分组"），接收方先取出IV，再解密后续密文；协议中也常把它放在报文头部的专用字段里。另一种做法是不显式传输，而由收发双方从同步的状态（如记录序列号）各自推导出nonce，从而节省带宽并天然保证唯一性—TLS
+1.3即采用后者。但需注意，IV与nonce虽不必保密，却必须防篡改：攻击者一旦改动明文传输的IV，会影响解密结果（如CBC中篡改IV会翻转第一分组的对应比特）。因此在AEAD中IV/nonce会被纳入认证计算，在"加密+MAC"方案中也应纳入MAC的保护范围。</p>
+<h4 class="book-minor-heading des-demo-heading">3. <strong>流密码</strong><button class="des-demo-trigger" type="button" data-stream-open="" aria-haspopup="dialog" aria-controls="stream-demo" aria-label="播放流密码逐位加密与解密演示">播放流密码演示</button></h4><p>流密码在密码体制中也扮演着重要角色。在加密时由密钥和初始向量等参数生成伪随机密钥流，并将其与明文的相应位或字节进行异或等可逆运算，从而得到密文。与分组密码不同，流密码无需将数据分成固定长度的分组来处理，而是以流的形式连续加密数据，使其适用于实时通信系统和硬件实现。流密码的安全性依赖于伪随机密钥流的不可预测性，若密钥流能被预测，则算法的安全性将无法保证。RC4是最知名的流密码算法，其设计简单且执行速度快，但由于其存在的安全缺陷而逐渐被淘汰。其现代替代者是源自ECRYPT的eSTREAM项目的ChaCha20(及其前身Salsa20)：它软件实现高效、无定时侧信道，已成为TLS
+1.3、WireGuard等协议中与AES并列的主流选择，尤其适合缺乏AES硬件加速的移动设备。</p>
+<p>流密码的安全前提是“一次一密”。理论上的一次性密码本要求密钥流真正随机、长度不短于明文且永不重复，在这些条件同时满足时，密文除了长度之外不泄露任何信息。但工程系统通常使用伪随机生成器从短密钥和nonce产生密钥流，因此绝不能在同一密钥下重复使用相同nonce。一旦两段明文使用了同一密钥流，就会出现所谓two-time
+pad：攻击者把两段密文异或即可消去密钥流，得到两段明文的异或关系，借助文本冗余或已知格式往往可以恢复大量内容。WEP和许多错误使用CTR/GCM的系统，正是因为违反了这一前提而失效。</p>
+</section>
+<section id="非对称密钥算法" class="level3">
+<h3>2.2.2 非对称密钥算法</h3>
+<p>对称密钥算法虽然在高速处理大量数据方面表现出色，但随着用户群体的扩大，它的局限性也逐渐显现。</p>
+<p>在一个开放的互联网环境下，两个素未谋面的人如何在不安全的信道上安全地协商一个对称密钥呢？</p>
+<p>对称加密要求同一群体内的所有成员共享相同密钥，导致随着群体成员数量增加，密钥管理的复杂性和安全风险同步上升。若要实现更好的安全性，可以在每两人之间使用不同的密钥，但该方法不可扩展。例如，3个人只需要3个密钥，但10个人就需要45个密钥，而1000个人则需要高达499500个密钥，这显著增加了密钥管理的难度。</p>
+<p>如本章开始的威胁模型假设，终端设备是不可控的。如果把对称密钥写入终端设备而导致密钥泄露，可能导致系统中存储的所有数据暴露，从而降低了数据安全性。</p>
+<p>对称密钥算法无法提供不可否认性—密钥双方共享，任一方都能生成消息，无法对外证明“是谁发的”；这恰是公钥签名的独有价值。</p>
+<p>非对称密钥算法又称双钥密码算法，其最大特点是采用两个密钥将加解密能力分隔独立。一个密钥是私密的，仅用于私人操作；另一个密钥是公开的，可以被所有人共享。这两个密钥之间存在特殊的数学关系，使得通信双方无须事先交换密钥即可进行保密通信。</p>
+<h4 class="book-minor-heading book-group-heading">非对称密钥算法的用途</h4><p>非对称密钥算法的主要用途有3种：</p>
+<h5 class="book-minor-heading">(1) <strong>密钥协商</strong></h5><p>密钥协商(Key Agreement)
+主要解决两个通信实体如何在不可信的网络中协商共享密钥问题，如后面介绍的DH算法。</p>
+<h5 class="book-minor-heading">(2) <strong>数据加密</strong></h5><p>通过使用接收者的公钥进行加密，可以实现由多个用户加密的消息只有相应私钥拥有者能够解密的功能。不过，由于非对称密钥算法通常运算缓慢，不适用于大量数据加密的场景。</p>
+<h5 class="book-minor-heading">(3) <strong>数字签名</strong></h5><p>签名方用私钥对消息(的摘要)生成签名，任何人用对应公钥验证签名，保护数据的源发认证、完整性和不可否认性。需要提醒的是，“私钥加密、公钥解密”只是针对教科书RSA的一种粗略类比，对DSA、ECDSA、EdDSA等主流签名方案并不成立—它们的签名与验证是专门设计的算法，并非加解密的逆运算(详见2.2.5节)。因此，非对称密码通常与对称密码组合使用：前者用于身份认证和密钥协商，后者用于高效保护后续数据。</p>
+<p>非对称密钥算法的安全性主要依赖于构造双钥算法的数学困难问题，比如单向陷门函数/计算困难问题(大整数分解、离散对数、椭圆曲线离散对数等)。下面介绍几种常见的非对称密码算法及其用途。</p>
+<h4 class="book-minor-heading dh-demo-heading">1. <strong>DH（Diffie-Hellman）算法</strong><button class="rsa-demo-trigger dh-demo-trigger" type="button" data-dh-open="" aria-haspopup="dialog" aria-controls="dh-demo" aria-label="播放 DH 密钥协商演示">播放演示</button></h4><p>DH（Diffie-Hellman）算法源于Whitfield Diffie和Martin Hellman
+1976年发表的经典论文“New Directions in
+Cryptography”，它第一次公开展示了通信双方如何在没有预先共享秘密的情况下，通过公开信道协商出共同密钥，是公钥密码学诞生的标志性成果之一。</p>
+<p>传统DH算法建立在有限域离散对数难题之上：给定素数p、生成元g和公开值g^a
+mod
+p，攻击者要反推出私有指数a在计算上不可行；而通信双方分别持有私有指数a、b，通过交换公开值g^a和g^b，却都能计算出相同的共享秘密g^(ab)。需要注意，DH本身既不加密数据，也不提供数字签名，它的核心用途是“密钥协商”：先生成会话密钥，再用AES、ChaCha20等对称算法保护后续通信。</p>
+<p>在现实世界中，DH及其椭圆曲线版本ECDH/ECDHE极为流行，是现代安全通信协议的基础构件。TLS
+1.3移除静态RSA密钥交换，主要依赖临时DH/ECDH类机制提供前向安全性；SSH、IPsec/IKE、WireGuard、Signal等协议也广泛使用DH思想或其现代曲线实现，如X25519。传统有限域DH由于密钥和计算开销较大，实际部署中越来越多被ECDH取代。</p>
+<p>DH的局限同样重要。首先，单纯DH不能认证通信对端的身份，容易受到中间人攻击，必须结合证书、数字签名或预共享密钥。其次，参数选择不当会导致小子群攻击、弱素数群或降级攻击，Logjam攻击（ACM
+CCS
+2015）表明，弱DH参数和降级协商会显著削弱TLS中前向安全性的实际保障。最后，DH会受到未来大规模量子计算的威胁，因此长期系统需要考虑后量子迁移。</p>
+<h4 class="book-minor-heading rsa-demo-heading">2. <strong>RSA算法</strong><button class="rsa-demo-trigger" type="button" data-rsa-open="" aria-haspopup="dialog" aria-controls="rsa-demo" aria-label="播放 RSA 加密与解密演示">播放演示</button></h4><p>RSA是最经典、部署最广泛的非对称密钥算法之一，可用于密钥协商、数据加密和数字签名。它的安全性基于大整数分解难题：把两个大质数相乘很容易，但仅凭乘积反推出这两个质数在计算上极其困难。由于算法公开、实现成熟、兼容性好，RSA长期用于TLS/HTTPS证书、代码签名、电子邮件加密、软件更新签名和身份认证等场景。在Web
+PKI中，RSA证书至今仍很常见，CA/Browser
+Forum要求公开信任证书的RSA模数至少为2048位。NIST将RSA-2048约等价为112位对称安全强度。</p>
+<p>但RSA也有明显局限。第一，密钥和签名长度较大，运算速度通常慢于椭圆曲线密码，移动端和高并发服务器更倾向使用ECDSA、EdDSA或ECDHE。第二，RSA不适合直接加密大量数据，实际系统通常只用它加密会话密钥或做数字签名，真正的数据传输仍由AES、ChaCha20等对称算法完成。第三，TLS
+1.3已移除静态RSA密钥交换，因为它缺少前向安全性。最后，未来大规模量子计算可用Shor算法威胁RSA，因此长期系统需要考虑向后量子密码迁移。</p>
+<h4 class="book-minor-heading dsa-demo-heading">3. <strong>DSA（Digital Signature Algorithm）</strong><button class="rsa-demo-trigger dsa-demo-trigger" type="button" data-dsa-open aria-haspopup="dialog" aria-controls="dsa-demo">播放演示</button></h4><p>DSA（Digital Signature
+Algorithm，数字签名算法）是美国NIST在1991年提出、并在1994年作为FIPS
+186数字签名标准正式采用的算法。它的设计目标不是加密数据，而是为电子文档、软件、证书和协议报文提供完整性、来源认证和不可否认性。与RSA既可用于加密又可用于签名不同，DSA只用于数字签名：签名者使用私钥生成签名，验证者使用公钥验证签名是否由该私钥持有者产生，以及消息是否被篡改。</p>
+<p>DSA的安全性同样建立在离散对数难题之上。简单说，在有限域中计算g^x mod
+p很容易，但给定g、p和g^x mod
+p，要反推出私有指数x在计算上极其困难。DSA的签名过程还依赖每次签名时生成的一次性随机数k，这一点既是它的核心机制，也是它的重要风险来源：如果k重复、偏弱或可预测，攻击者可能从签名中恢复私钥。历史上多起签名密钥泄露事件都与此类随机数失败有关。</p>
+<p>DSA曾在美国政府系统、早期安全产品、Java加密库、OpenSSL、SSH等环境中出现过，具有一定历史影响力。但在现实互联网中，它的流行度远不如RSA，也逐渐被ECDSA、Ed25519/EdDSA等更高效、更易部署的签名算法取代。其局限主要包括：只能签名不能加密；传统有限域参数较大、性能和带宽效率不如椭圆曲线算法；对随机数质量高度敏感；工程实现复杂度较高。NIST在FIPS
+186-5（2023）中已不再批准DSA用于生成新数字签名，仅允许验证既有旧签名，现行推荐转向ECDSA、EdDSA以及面向后量子时代的签名算法。</p>
+<h4 class="book-minor-heading">4. <strong>椭圆曲线密码（Elliptic Curve Cryptography，ECC）</strong><button class="rsa-demo-trigger" type="button" data-ecc-open>播放演示</button></h4><p>ECC（Elliptic Curve Cryptography，椭圆曲线密码）是在1980年代由Neal
+Koblitz 和Victor
+Miller分别提出的一类公钥密码体制。它把公钥密码所依赖的数学困难问题从“大整数分解”或“有限域离散对数”转移到椭圆曲线群上的离散对数难题：给定曲线上的基点P和点kP，计算kP很容易，但仅凭P和kP反推出整数k在计算上不可行。这里的k就相当于私钥，kP则可作为公钥。基于这一结构，ECC可以构造密钥交换算法ECDH/ECDHE，也可以构造数字签名算法ECDSA；更现代的EdDSA、X25519等方案也属于椭圆曲线密码的重要发展方向。</p>
+<p>ECC的最大优势是“短密钥、高安全强度”。在相同安全级别下，ECC所需密钥长度远短于RSA和传统有限域DH。例如，约256位ECC密钥通常可提供接近128位安全强度，大体相当于3072位RSA。这意味着ECC的公钥、签名和握手报文更短，计算和带宽开销更低，因此特别适合移动设备、嵌入式系统、物联网终端、浏览器、VPN、即时通信和高并发Web服务。现实世界中，ECC已非常流行：TLS
+1.3广泛使用ECDHE或X25519做密钥交换，证书体系中大量使用
+ECDSA，SSH、Signal、WireGuard、区块链系统也普遍采用椭圆曲线方案。</p>
+<p>但ECC也有局限。首先，它对曲线参数选择和实现正确性要求很高，弱曲线、错误点验证、小子群问题或随机数缺陷都可能导致私钥泄露。其次，ECDSA对每次签名随机数非常敏感，随机数重复或可预测会直接破坏私钥安全。再次，不同曲线和实现之间存在兼容性与信任争议，因此现代系统更倾向选择经过充分分析、接口更安全的曲线和算法，如P-256、X25519、Ed25519。最后，与
+RSA、DH一样，ECC也会受到未来大规模量子计算中Shor算法的威胁，因此长期安全系统需要规划后量子密码迁移。</p>
+<h4 class="book-minor-heading">5. <strong>SM2算法</strong></h4><p>SM2是中国商用密码体系中的核心公钥算法，最早以GM/T
+0003系列形式发布，后来上升为国家标准GB/T
+32918-2016。与一般椭圆曲线算法相比，SM2的特点不只是“使用256位椭圆曲线”，而是形成了一套完整的国密公钥算法族—GB/T
+32918.1定义总体框架，32918.2定义数字签名，32918.3定义密钥交换，32918.4定义公钥加密，32918.5定义推荐曲线参数。在工程使用中，SM2通常与SM3散列函数、SM4分组密码配套，构成国内TLS、证书、电子签章、金融安全模块和政务系统中的“国密套件”。</p>
+<p>SM2的安全基础仍是椭圆曲线离散对数难题，但它在签名机制中引入了用户身份标识参与摘要计算，即签名前先把用户ID、公钥和曲线参数等信息生成ZA值，再与消息一起计算摘要。这一点使签名与用户身份绑定得更紧密，也体现了SM2与ECDSA的重要差异。SM2的现实流行度具有明显地域和行业特征：在中国电子政务、银行、证券、税务、CA证书、VPN、SSL/TLS国密改造、移动App安全SDK和硬件密码模块中非常常见；但在全球互联网生态中，它的普及度仍明显低于RSA、ECDSA、Ed25519和X25519。RFC
+8998已规定SM2/SM3/SM4如何用于TLS
+1.3，但也说明该方案主要服务于需要国密互通的实现。</p>
+<p>SM2的局限主要在于生态兼容性和实现复杂度。国际浏览器、操作系统、CA体系和开源库对SM2的支持并不总是一致，跨境业务常需同时维护国际密码套件和国密套件。SM2签名还要求正确处理用户ID、ZA计算、曲线参数、编码格式以及证书扩展，否则容易出现互操作失败。最后，SM2与其它椭圆曲线公钥算法一样，未来也会受到大规模量子计算威胁，需要与后量子密码迁移规划结合考虑。</p>
+<h4 class="book-minor-heading book-group-heading">算法比较与说明</h4><p>表2.2从数学难题、主要用途、推荐密钥长度与现状四个维度，对本节介绍的几种主流非对称算法做对比。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.2常见非对称（公钥）密码算法对比</caption><colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 6%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>算法</strong></th>
+<th><strong>数学难题</strong></th>
+<th><strong>主要用途</strong></th>
+<th><strong>推荐密钥长度（≈对称强度）</strong></th>
+<th><strong>抗量子</strong></th>
+<th><strong>现状与说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSA</td>
+<td>大整数分解</td>
+<td>加密、数字签名</td>
+<td>2048位（≈112位）；新部署建议3072位（≈128位）</td>
+<td>否</td>
+<td>最经典；须用OAEP/PSS填充</td>
+</tr>
+<tr>
+<td>Diffie-Hellman（DH）</td>
+<td>有限域离散对数</td>
+<td>仅密钥协商（不加密、不签名）</td>
+<td>2048～3072位（≈112～128位）</td>
+<td>否</td>
+<td>公钥密码开山之作（1976）；须配身份认证以防中间人；现多由ECDHE取代</td>
+</tr>
+<tr>
+<td>DSA</td>
+<td>有限域离散对数</td>
+<td>仅数字签名</td>
+<td>≥2048位</td>
+<td>否</td>
+<td>已退役：FIPS 186-5（2023）不再批准生成新签名；</td>
+</tr>
+<tr>
+<td>ECC（ECDH / ECDSA）</td>
+<td>椭圆曲线离散对数</td>
+<td>密钥交换、数字签名</td>
+<td>256位（≈128位，≈RSA 3072位）</td>
+<td>否</td>
+<td>RSA的高效替代，密钥短、速度快；</td>
+</tr>
+<tr>
+<td>SM2（国密）</td>
+<td>椭圆曲线离散对数</td>
+<td>签名、密钥交换、加密</td>
+<td>256位（≈128位，≈RSA 3072位）</td>
+<td>否</td>
+<td>国密标准GB/T 32918；国内替代RSA；</td>
+</tr>
+</tbody>
+</table>
+</div><p>对表2.2的说明如下：</p>
+<h5 class="book-minor-heading">(1) <strong>关于“密钥长度≈对称强度”</strong></h5><p>表中等效对称强度参考NIST SP
+800-57：2048位RSA/DH约相当于112位对称密钥，3072位约相当于128位；而256位的椭圆曲线（ECC/SM2/Curve25519）即可达到约128位强度、约等于3072位RSA。这正是椭圆曲线“密钥更短、运算更快”的根源，使其在移动端与嵌入式设备中广受青睐。</p>
+<h5 class="book-minor-heading">(2) <strong>关于“抗量子”一列</strong></h5><p>表中所有算法的安全性都建立在大整数分解或（椭圆曲线）离散对数之上，而这两类问题都能被量子计算机上的Shor算法在多项式时间内求解。因此一旦大规模量子计算机出现，RSA、DH、DSA、ECC、SM2将<strong>全部失效</strong>—这也是后量子密码（PQC）迁移的根本动因，详见2.4.3。需要区分的是：对称密码与散列函数仅受Grover算法的平方级影响，通过加倍密钥长度即可缓解，并不会被彻底攻破。</p>
+<h5 class="book-minor-heading">(3) <strong>“数字签名”并非“用私钥加密”</strong></h5><p>把签名理解为“私钥加密、公钥解密”只是针对教科书RSA的粗略类比，对DSA、ECDSA、EdDSA、SM2并不成立—它们的签名与验证是专门设计的算法，而非加解密的逆运算。表中“用途”含“签名”者，均指“私钥签名、公钥验证”。</p>
+<h5 class="book-minor-heading">(4) <strong>密钥协商须配认证</strong></h5><p>DH与ECDH单独使用只能抵抗被动窃听，无法抵抗主动中间人攻击，必须与数字签名或证书结合构成“认证密钥交换”（如TLS用证书对DH公开值签名）。详见2.2.7节。</p>
+<h5 class="book-minor-heading">(5) <strong>对随机数的敏感性</strong></h5><p>DSA与ECDSA每次签名都需要一个一次性随机数k，一旦k重复或可预测，攻击者仅凭少量签名即可反解出私钥（索尼PS3即因固定k而泄露代码签名私钥）。EdDSA改用确定性方式生成k，从设计上消除了这一风险，这也是其被现代协议优先采用的重要原因。</p>
+</section>
+<section id="单向散列函数" class="level3">
+<h3>2.2.3 单向散列函数</h3>
+<p>单向散列函数（Hash
+Function）将任意长度的输入数据转化为固定长度的输出（称为散列值、摘要或指纹）。一个密码学意义上的散列函数应具有“雪崩效应”—输入的任何微小变化都会导致输出发生不可预测的剧烈改变；同时它是确定性的：相同输入永远产生相同输出。需要强调，密码学散列函数与普通哈希（如用于哈希表的散列）的根本区别不在于“是否定长输出”，而在于它必须满足下述抗攻击的安全性质。</p>
+<p>在密码学中，理想的散列函数应满足以下三条安全性质（强度依次递增）：</p>
+<h4 class="book-minor-heading">(1) <strong>抗原像性（单向性）</strong></h4><p>给定散列值h，计算上无法找到任意满足H(m)=h的消息m；</p>
+<h4 class="book-minor-heading">(2) <strong>抗第二原像性（弱抗碰撞性）</strong></h4><p>给定消息m₁，计算上无法找到另一条不同的消息m₂ 使H(m₁)=H(m₂)；</p>
+<h4 class="book-minor-heading">(3) <strong>抗碰撞性（强抗碰撞性）</strong></h4><p>计算上无法找到任意两条不同的消息m₁≠m₂使H(m₁)=H(m₂)。</p>
+<p>其中抗碰撞性最强—它蕴含抗第二原像性，也是最难达到、在历史上最先被攻破的性质。</p>
+<p>散列函数是现代密码体系的“地基”：除了像指纹一样高效地标识和比对数据、校验文件完整性之外，它还是数字签名（先散列后签名，见2.2.5节）、消息认证码（HMAC，见2.2.4节）、口令存储、区块链与Merkle树、内容寻址（如Git，以内容散列值标识文件、目录和提交对象）以及承诺方案等机制的共同底层构件。正因为它被如此广泛地信任，一旦某个散列函数的安全性质被攻破，影响往往是系统性的。</p>
+<p>评估散列函数的安全强度时，必须区分两类攻击的代价。寻找原像或第二原像大约需要2ⁿ次尝试（n为摘要位数），而寻找一对碰撞由于“生日悖论”只需约2(n/2)次。这意味着：一个128位的散列输出看似很长，却只能提供约64位的抗碰撞强度（其抗原像强度仍约为128位）。因此现代应用普遍要求至少256位输出，以获得约128位的抗碰撞安全。</p>
+<p>最早广泛使用的散列函数是MD5（128位）与SHA-1（160位）：二者设计简洁、计算高效，曾被大量用于证书、软件签名与版本控制；它们内部都将输入填充并分割为512位的块，经多轮非线性运算迭代生成摘要。但它们的抗碰撞性已被彻底攻破。MD5的抗碰撞性自2004年起被王小云等人攻破，并曾在现实攻击中被利用：2012年的Flame恶意软件利用MD5的选择前缀碰撞伪造出微软的代码签名证书；SHA-1则在2017年被Google与CWI公布首个实际碰撞（代号SHATTERED，两份散列相同的PDF），2019年Leurent与Peyrin进一步实现了选择前缀碰撞，使其在证书与PGP等场景中彻底退役。</p>
+<p>这里需区分两类碰撞：普通碰撞只是找到任意一对散列相同的消息，而选择前缀碰撞允许攻击者分别指定两段有意义的前缀，从而构造“内容不同却散列相同”的两份合同、证书或程序—后者才是真正具有现实破坏力的武器。</p>
+<p>作为替代，目前推荐使用SHA-2与SHA-3两个家族。SHA-2包括SHA-256、SHA-384、SHA-512等版本，采用与MD5/SHA-1相同的Merkle-Damgård构造，但输出更长、设计更稳健，至今仍然安全，是事实上的主流。SHA-3（基于Keccak）则采用全新的海绵（sponge）结构，由NIST通过公开竞赛（2007—2015）选出。需要说明的是，选择SHA-3并非因为SHA-2被攻破，而是为整个体系提供“结构多样性”的对冲：万一Merkle-Damgård构造将来出现系统性弱点，基于完全不同原理的SHA-3可作为备份。</p>
+<p>这种结构差异还带来一个直接的安全后果，即长度扩展攻击（length-extension
+attack）。对于采用Merkle-Damgård构造的散列函数（如
+MD5、SHA-1、SHA-256/512），最终输出的散列值本质上就是内部链式状态的最后结果。因此，攻击者即使不知道原始消息m的具体内容，只要知道H(m)和m的长度，就可以把
+H(m)
+当作继续计算的初始状态，构造出一个追加了新内容m′的更长消息，并计算出：H(m
+|| padding ||
+m′)。其中padding是散列函数在处理m时按规则自动加入的填充内容。也就是说，攻击者不能得到m本身，却可以伪造“在原消息后追加内容”的散列值。</p>
+<p>这使得“H(密钥‖消息)”这种朴素写法不能安全地用作消息认证码，也正是2.2.4节HMAC采用嵌套散列设计的根本原因。而SHA-3的海绵结构以及SHA-512/256等截断变体，则天然不受长度扩展攻击影响。</p>
+<p>SM3（GB/T
+32905-2016）是我国国家密码管理局发布的商用散列函数标准，输出长度为256位。其整体结构与SHA-256相近，同样采用Merkle-Damgård构造，分组长度为512位；但SM3在压缩函数与消息扩展算法上进行了独立设计，引入了更多的非线性运算，在算法层面与SHA系列保持独立。目前针对SM3尚未发现有效的碰撞攻击，其安全性被认为与SHA-256相当。SM3已被ISO/IEC收录为国际标准（ISO/IEC
+10118-3：2018），并与SM2配合用于数字签名、消息认证与证书完整性验证，是国密体系中不可或缺的基础组件。</p>
+<p>表2.3从输出长度、内部构造、抗碰撞强度、是否易受长度扩展攻击以及现状几个维度，对上述常见散列函数做对比。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.3 常见散列函数对比</caption><colgroup>
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 19%">
+<col style="width: 8%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>算法</strong></th>
+<th><strong>输出长度（位）</strong></th>
+<th><strong>内部构造</strong></th>
+<th><strong>抗碰撞强度（约）</strong></th>
+<th><strong>长度扩展攻击</strong></th>
+<th><strong>现状与建议</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD5</td>
+<td>128</td>
+<td>Merkle-Damgård</td>
+<td>理论64，已实际攻破</td>
+<td>易受</td>
+<td>已破解，禁用</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>160</td>
+<td>Merkle-Damgård</td>
+<td>理论80，已实际攻破</td>
+<td>易受</td>
+<td>已退役，禁用于签名/证书</td>
+</tr>
+<tr>
+<td>SHA-256（SHA-2）</td>
+<td>256</td>
+<td>Merkle-Damgård</td>
+<td>128</td>
+<td>易受</td>
+<td>安全，通用主流</td>
+</tr>
+<tr>
+<td>SHA-512（SHA-2）</td>
+<td>512</td>
+<td>Merkle-Damgård</td>
+<td>256</td>
+<td>易受</td>
+<td>安全，高强度/长期签名</td>
+</tr>
+<tr>
+<td>SHA-3-256（Keccak）</td>
+<td>256</td>
+<td>海绵（sponge）</td>
+<td>128</td>
+<td>免疫</td>
+<td>安全，结构多样性备份</td>
+</tr>
+<tr>
+<td>SM3（国密）</td>
+<td>256</td>
+<td>Merkle-Damgård</td>
+<td>128</td>
+<td>易受</td>
+<td>安全，国密体系主流</td>
+</tr>
+</tbody>
+</table>
+</div><p>最后需要厘清三类容易混淆的“散列”。其一是普通校验码（如CRC）：它能发现随机的传输错误，却无法抵抗有意篡改，不具备密码学安全性。其二是密码学散列（如SHA-256、SM3）：适合做指纹、完整性校验、签名与HMAC，其设计目标是“快且抗攻击”。其三是口令哈希：由于用户口令的取值空间通常远小于密钥空间，攻击者可离线高速枚举，因此存储口令绝不能直接使用快速散列，而应采用带盐的慢速口令哈希或基于口令的密钥派生函数，如Argon2id、scrypt、bcrypt或PBKDF2—它们被刻意设计得“慢”以抬高枚举成本。盐值（salt）无需保密，但必须足够随机且每个用户不同，以挫败彩虹表；高安全场景还可引入服务器端密钥pepper，进一步降低数据库泄露后的离线破解风险。需要区分的是，这类基于口令的慢速密钥派生函数（Key
+Derivation
+Function，KDF）与2.2.7节中用于高熵密钥派生的HKDF用途不同：前者要“慢”，后者要“快”。</p>
+</section>
+<section id="消息验证码" class="level3">
+<h3>2.2.4 消息验证码</h3>
+<p>前文介绍的散列函数能够检测数据是否被改动，但它要发挥作用有一个前提：散列值本身必须通过一条可信（已认证）的独立信道传递。如果消息与其散列在同一条不可信信道上传输，攻击者完全可以在篡改消息后重新计算并替换其散列—因为散列函数是公开、无密钥的，任何人都能计算。换言之，未加密钥的散列只能发现随机的传输错误，无法抵抗有意的主动篡改。</p>
+<p>为解决这一问题，引入了消息验证码（Message Authentication
+Code，MAC）：它是一个由密钥控制的函数，只有掌握共享密钥的一方才能为消息生成有效的标签（tag），也只有掌握同一密钥的一方才能验证。MAC的安全目标是“在选择消息攻击下不可伪造”（EUF-CMA）—即使攻击者观察到大量合法的“消息—MAC”对，也无法为任何一条新消息伪造出有效标签。由此MAC同时提供两项保障：完整性（消息未被篡改）与数据源认证（消息确实来自持有密钥的一方）。</p>
+<p>MAC的构造与验证流程如图2.5所示。发送方将消息M与共享密钥K一同输入MAC函数，生成标签后与消息一并发送；接收方用同样的密钥对收到的消息重新计算标签，并与收到的标签比对，一致则说明消息未被篡改且来源可信。需要注意，MAC与对称加密一样依赖事先共享的密钥，因此也继承了密钥分发问题；且应遵循“密钥分离”原则—用于MAC的密钥与用于加密的密钥必须相互独立，不可复用。</p>
+<figure class="book-figure"><img src="../media/image10.png" alt="图2.5 消息验证码构造及验证原理示意图" width="895" height="661" loading="lazy"><figcaption>图2.5 消息验证码构造及验证原理示意图</figcaption></figure><p>还需厘清MAC与数字签名的区别：二者都能提供完整性与来源认证，但MAC基于双方共享的对称密钥，任一方都能生成有效标签，因此无法向第三方证明究竟是谁产生了消息—MAC不提供不可否认性。需要对外举证（如电子合同、证书）的场景应改用数字签名（见2.2.5节）。</p>
+<p>最常用的MAC构造是基于散列函数的消息验证码（Hash-based MAC，HMAC，RFC
+2104）。值得特别强调的是，不能简单地用H(K‖M)或H(M‖K)自制MAC：对MD5、SHA-256等Merkle-Damgård构造的散列函数，H(K‖M)
+会受到长度扩展攻击。HMAC通过两层嵌套散列—HMAC(K，M) =
+H((K⊕opad)‖H((K⊕ipad)‖M))—规避了这一弱点，其安全性已被严格证明，因而成为TLS、IPsec、SSH等协议中使用最广的MAC。</p>
+<p>除HMAC外，常见的MAC还包括：基于分组密码的CMAC（由CBC-MAC改进而来）、基于SHA-3的KMAC，以及Poly1305、GMAC等“一次性”MAC—后两者分别是ChaCha20-Poly1305与AES-GCM这两种认证加密（AEAD）的内置认证部件（见2.2.6节）。现代协议越来越倾向于直接使用AEAD，把加密与认证合二为一，而不再手工组合加密与MAC。表2.4对几种常见MAC构造作了对比。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.4 常见MAC构造对比</caption><colgroup>
+<col style="width: 12%">
+<col style="width: 22%">
+<col style="width: 24%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>MAC构造</strong></th>
+<th><strong>底层原语</strong></th>
+<th><strong>典型应用</strong></th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HMAC</td>
+<td>散列函数（SHA-256等）</td>
+<td>TLS、IPsec、SSH、JWT</td>
+<td>嵌套结构，抗长度扩展；最通用</td>
+</tr>
+<tr>
+<td>CMAC</td>
+<td>分组密码（AES）</td>
+<td>受限设备、金融/国密场景</td>
+<td>由CBC-MAC改进（NIST SP 800-38B）</td>
+</tr>
+<tr>
+<td>GMAC</td>
+<td>AES-GCM的GHASH</td>
+<td>AES-GCM的认证部件</td>
+<td>nonce不可重用，否则伪造灾难</td>
+</tr>
+<tr>
+<td>Poly1305</td>
+<td>ChaCha20-Poly1305</td>
+<td>TLS 1.3、WireGuard</td>
+<td>一次性密钥，nonce不可重用</td>
+</tr>
+<tr>
+<td>KMAC</td>
+<td>SHA-3（Keccak）</td>
+<td>新标准、后量子相关</td>
+<td>海绵结构，天然抗长度扩展</td>
+</tr>
+</tbody>
+</table>
+</div><p>在工程实现上，MAC有几处极易出错、却又至关重要的细节。其一是认证范围：MAC必须覆盖所有会影响协议语义的字段，包括消息类型、版本号、序列号、方向标识、会话标识以及必要的明文头部；否则攻击者可能把一个上下文中的合法报文原封不动地“搬运”到另一个上下文中使用（反射攻击、跨上下文重用）。其二是比较方式：验证标签时必须采用常数时间比较，否则“逐字节比较、一旦不符即返回”造成的时间差异，会泄露已匹配前缀的长度，使攻击者得以逐字节猜出正确标签。其三是构造选择：绝不应自行用H(K‖M)、H(M‖K)
+拼凑MAC，而应使用经过严格分析的HMAC、CMAC，或直接采用AEAD的内置认证机制。</p>
+<p>最后需要指出，MAC只能保证“这条消息由合法一方产生且未被篡改”，却不能阻止攻击者录制一条合法消息后原样重放。抗重放需要额外的新鲜性机制（nonce、时间戳或单调递增的序列号），而这些字段本身也必须被纳入MAC的认证范围，方能真正生效（见2.2.7节）。</p>
+</section>
+<section id="数字签名" class="level3">
+<h3>2.2.5 数字签名</h3>
+<p>数字签名是非对称密码学最重要的应用之一，用于同时保障消息的完整性、来源真实性与不可否认性。其思想与公钥加密相反：签名方用仅自己持有的私钥对消息生成签名，任何持有对应公钥的一方都可验证。由于私钥唯一归属于签名方，验证通过即可确信消息确由该方产生且未被篡改，签名方事后也无法抵赖—这正是不可否认性的来源，也是仅靠对称密钥的消息验证码（MAC）所无法提供的：MAC的密钥由通信双方共享，任一方都能生成，因而无法向第三方证明究竟是谁所为。与MAC类似，数字签名的安全目标是“在选择消息攻击下不可伪造”（EUF-CMA）：攻击者即便见到大量合法的“消息—签名”对，也无法对任何一条新消息伪造出有效签名。</p>
+<p>这里需要澄清一个常见误解：数字签名的正确表述是“私钥签名、公钥验证”，而非“私钥加密、公钥解密”。后者只是针对教科书RSA的一种粗略类比，对DSA、ECDSA、EdDSA等主流方案并不成立—它们的签名与验证是专门设计的算法，并非加解密的逆运算。</p>
+<p>实际中并不直接对整条消息签名，而采用“先散列、后签名”（hash-then-sign）：先用抗碰撞散列函数（如SHA-256）将任意长度的消息压缩为固定长度的摘要，再对摘要施加签名。这既提升了效率，也使签名方案的安全性依赖于散列函数的抗碰撞性—一旦散列函数被攻破（如MD5、SHA-1），攻击者便可能构造两条摘要相同却含义不同的消息，使针对其一的签名对另一条同样有效。历史上正是利用MD5的碰撞，研究者伪造出了被浏览器信任的CA证书。数字签名的签名与验证流程如图2.6所示。</p>
+<figure class="book-figure"><img src="../media/image11.png" width="1326" height="465" loading="lazy" alt="图2.6 数字签名的“先散列、后签名”流程：签名方用私钥对消息摘要生成签名，验证方用公钥校验签名与摘要是否匹配，一致则确认来源真实与完整。"><figcaption>图2.6 数字签名的“先散列、后签名”流程：签名方用私钥对消息摘要生成签名，验证方用公钥校验签名与摘要是否匹配，一致则确认来源真实与完整。</figcaption></figure><p>常见的数字签名方案包括：RSA签名，验证快、签名较长，广泛用于证书，但其早期的PKCS#1
+v1.5填充存在隐患，现代实现推荐带随机盐的RSA-PSS；基于离散对数的DSA及其椭圆曲线版本ECDSA，签名短、适合证书与协议握手，但对随机数极度敏感（见2.2.7节）；以及EdDSA（如Ed25519），采用确定性签名以消除随机数风险，并具备更好的性能与抗侧信道能力，正被TLS
+1.3、SSH与各类区块链广泛采用。我国国密体系中的SM2签名（见2.2.2节）亦属此类。需要注意，上述方案的安全性都依赖于大整数分解或离散对数，可被量子计算机的Shor算法攻破，面向后量子时代的签名标准（如ML-DSA、SLH-DSA）见2.4.3节。</p>
+<p>最后需要厘清数字签名与MAC的分工：二者都能保护完整性与来源真实性，但MAC基于共享对称密钥、速度快、适合点对点的大流量场景（如TLS记录层）；数字签名基于公私钥、可被任意第三方验证、并提供不可否认性，适合证书、代码与文档签名、区块链交易等需要“对外举证”的场景。数字签名是PKI证书链、TLS身份认证、DNSSEC以及软件供应链签名等机制的密码学基石，将在后续多章反复出现。</p>
+</section>
+<section id="认证加密aead" class="level3">
+<h3>2.2.6 认证加密（AEAD）</h3>
+<p>前面分别介绍了实现机密性的加密与实现完整性的MAC，一个自然的问题是二者应如何组合。历史经验反复表明，“只加密、不校验完整性”是危险的：攻击者即便读不懂密文，仍可能翻转密文比特、截断或重排分组，诱使接收方解密出被悄然篡改的明文；CBC模式下的“填充提示攻击”（Padding
+Oracle，见2.3节）正是这种危险的典型后果。因此现代协议要求机密性与完整性保护必须同时具备，缺一不可。</p>
+<p>把加密与MAC组合存在三种次序，其安全性并不相同：先加密后认证（Encrypt-then-MAC）对密文计算MAC，被证明是通用安全的，也是IPsec与TLS
+1.3采用的方式；而先认证后加密（MAC-then-Encrypt，早期SSL/TLS采用）与加密并认证（Encrypt-and-MAC，SSH采用）在特定情形下会引入可被利用的缺陷（如Lucky13侧信道攻击、Padding
+Oracle）。其根本原因可用“密码学厄运原则”（Cryptographic Doom
+Principle）概括：在验证MAC之前对密文做任何处理（尤其是解密），都极易招致灾难；而Encrypt-then-MAC先验证密文上的MAC、通过后才解密，从设计上规避了这一风险。这一教训说明：即使加密与MAC各自安全，组合方式不当仍会破坏整体安全。</p>
+<p>为从根本上避免手工组合出错，现代密码学把“加密+完整性”封装为单一原语—认证加密（Authenticated
+Encryption with Associated
+Data，AEAD），将机密性、完整性和真实性作为一个整体提供，并允许对协议头部等关联数据进行认证，从而避免传统“加密+
+MAC”组合方式中因顺序、填充和实现细节引入的攻击面。AEAD在一次调用中同时产出密文与认证标签（tag），解密时若标签校验失败便直接拒绝、不返回任何明文。它还支持“关联数据”（Associated
+Data，AAD）：一部分无需保密、但需要完整性保护的数据（如报文头、序列号、IP与端口）可与密文一并被认证而不被加密，从而把协议元数据也纳入保护范围。三种组合次序与AEAD封装的对比如图2.7所示。</p>
+<figure class="book-figure"><img src="../media/image12.png" alt="图2.7 三种“加密—认证”组合次序与AEAD封装：MAC-then-Encrypt与Encrypt-and-MAC在特定情形下不安全（✗），Encrypt-then-MAC通用安全（✓）；AEAD把加密与认证封装为单一原语，并支持关联数据AAD（✓，现代推荐）。" width="1283" height="472" loading="lazy"><figcaption>图2.7 三种“加密—认证”组合次序与AEAD封装：MAC-then-Encrypt与Encrypt-and-MAC在特定情形下不安全（✗），Encrypt-then-MAC通用安全（✓）；AEAD把加密与认证封装为单一原语，并支持关联数据AAD（✓，现代推荐）。</figcaption></figure><p>当前主流的AEAD算法是AES-GCM（计数器模式加密叠加GHASH认证，可借助CPU指令硬件加速）与ChaCha20-Poly1305（纯软件实现高效、无定时侧信道，适合缺乏AES硬件加速的移动端）。使用AEAD有一条不可逾越的前提：同一密钥下的随机数/计数器（nonce）绝不能重复。以AES-GCM为例，一旦同密钥下nonce重用，不仅泄露明文间的异或关系，更会使攻击者恢复出认证子密钥、进而伪造任意消息—这是一种灾难性失败。因此nonce管理（单调递增计数器或足够长的随机值）是AEAD安全使用的关键。针对工程上难以确保nonce唯一的场景，近年还出现了抗nonce误用的AEAD（如AES-GCM-SIV）：即便nonce偶然重复，也只泄露“两条消息是否相同”这一最小信息，而不会导致认证密钥泄露，提供了更稳健的选择。AEAD已成为TLS
+1.3、QUIC、IPsec与WireGuard等现代协议的标配。</p>
+</section>
+<section id="密钥管理" class="level3">
+<h3>2.2.7 密钥管理</h3>
+<p>密码算法的安全性最终都依赖于密钥的保密。无论算法本身多么强健，一旦密钥泄露，所有保护都将完全失效。因此密钥管理是密码系统安全的核心环节，涵盖密钥的生成、分发、存储、使用、更新、撤销与销毁等全生命周期（如图2.8所示）。一个反复出现的经验是：现实系统被攻破，往往不是因为算法被破解，而是因为密钥管理的某个环节出了纰漏。</p>
+<figure class="book-figure"><img src="../media/image13.png" alt="图2.8 密钥生命周期中的关键环节：生成 → 存储 → 使用 → 更新（定期轮换）→ 撤销 → 销毁。" width="1166" height="169" loading="lazy"><figcaption>图2.8 密钥生命周期中的关键环节：生成 → 存储 → 使用 → 更新（定期轮换）→ 撤销 → 销毁。</figcaption></figure><p>下面依次说明生命周期中的关键环节。</p>
+<h4 class="book-minor-heading">1. <strong>生成</strong></h4><p>密钥及其相关随机参数—初始化向量（IV）、nonce、签名中的一次性随机数—都必须由密码学安全的伪随机数生成器（CSPRNG）产生，确保不可预测。随机性不足是密码工程中最隐蔽也最致命的缺陷：再强的算法也会因弱随机而崩溃。两个案例极具警示意义—2008年Debian版OpenSSL因误删一行代码导致熵源几乎失效，使此后约两年间生成的大量SSH/TLS密钥可被直接枚举；而DSA/ECDSA签名要求每次使用一次性随机数k，一旦k重复或可预测，攻击者仅凭两个签名即可反解出私钥—索尼PlayStation
+3的代码签名私钥正因固定k而被完整恢复（EdDSA改用确定性方式生成k正是为消除这一风险）。</p>
+<h4 class="book-minor-heading">2. <strong>分发</strong></h4><p>密钥生成后，必须安全地送达每一个通信方才能投入使用；而“如何在不安全的信道上把密钥交给对方、又不被第三方获取”，正是密码学中最根本、也最能体现对称与非对称密码分野的难题。对称密码要求双方事先共享同一密钥，一旦分发过程被窃听或遭中间人篡改，后续再强的加密都将形同虚设；非对称密码则把它转化为“如何分发可信公钥”的问题。由于分发环节尤为关键，本节稍后将结合三种典型的对称密钥分发方式（见表2.5）与公钥基础设施（PKI）对其作专门讨论。</p>
+<h4 class="book-minor-heading">3. <strong>存储</strong></h4><p>密钥不应以明文形式长期存储。常见方案是用硬件安全模块（HSM）或可信平台模块（TPM）把密钥隔离在专用硬件中，使其“可用但不可导出”，防止软件层面的窃取。</p>
+<p>现实中，密钥存储不当是常见的工程问题。例如，将API
+Key、云访问密钥、数据库口令或私钥直接写入源代码、配置文件、镜像、日志或备份中，都会使攻击者在获得代码仓库、服务器快照或日志权限后进一步扩大入侵范围。实践中应避免在代码中硬编码密钥，使用专门的密钥管理系统（如
+KMS、Vault、云厂商 Secrets
+Manager）集中托管，并配合访问控制、密钥轮换、审计日志和泄露扫描。历史上曾多次出现因云服务访问密钥被提交到代码仓库而导致服务器资源被滥用、数据被窃取的事件，这说明密钥保护不仅依赖加密算法，也依赖开发、部署和运维流程中的最小权限与持续审计。</p>
+<h4 class="book-minor-heading">4. <strong>使用</strong></h4><p>密钥在参与运算的整个使用期内同样需要保护。应遵循最小权限与职责分离，尽量让密钥只在受保护内存或安全硬件（HSM/TPM、可信执行环境）中参与运算、用后即从内存清除，并采用常数时间实现以防侧信道泄露；同时遵循“密钥专用”原则，加密、MAC、签名等不同用途使用相互独立的密钥。</p>
+<h4 class="book-minor-heading">5. <strong>更新</strong></h4><p>密钥应定期轮换，以限制单个密钥一旦被破解的影响范围；会话密钥通常一会话一换。更进一步，采用临时密钥协商（如ECDHE）可实现前向安全性（Forward
+Secrecy）—即使长期私钥日后泄露，过去已结束的会话也无法被解密，因为每次会话的临时密钥用完即弃。</p>
+<h4 class="book-minor-heading">6. <strong>撤销</strong></h4><p>当密钥泄露或持有者身份失效时需及时撤销。对称密钥的撤销依赖密钥管理系统的通知机制；非对称密钥/证书则通过证书吊销列表（CRL）或在线证书状态协议（OCSP）撤销（详见第六章）。</p>
+<h4 class="book-minor-heading">7. <strong>销毁</strong></h4><p>生命周期结束后密钥应被安全销毁，确保无法从存储介质恢复。简单删除文件并不足够，需对存储区域覆写或物理销毁。</p>
+<p><strong>在密钥管理的上述环节中，密钥分发尤为重要，</strong>它是密钥生命周期中最为关键、也最具挑战的环节，它集中体现了对称密码与非对称密码的分野。常见的对称密钥分发方式有三种，其对比见表2.5。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.5 三种对称密钥分发方式对比</caption><colgroup>
+<col style="width: 14%">
+<col style="width: 23%">
+<col style="width: 25%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>分发方式</strong></th>
+<th><strong>代表机制</strong></th>
+<th><strong>优点</strong></th>
+<th><strong>局限与适用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带外传递</td>
+<td>物理介质、加密邮件等</td>
+<td>简单直接，无需在线协商</td>
+<td>扩展性差；适合通信方固定、密钥更换少的场景</td>
+</tr>
+<tr>
+<td>动态协商（会话密钥）</td>
+<td>Diffie-Hellman / ECDHE</td>
+<td>无需预共享秘密，天然支持前向安全</td>
+<td>须配身份认证以防中间人；TLS等普遍采用</td>
+</tr>
+<tr>
+<td>集中管理</td>
+<td>密钥分发中心KDC（如Kerberos）</td>
+<td>大规模统一管理，便于审计</td>
+<td>KDC是单点信任与单点故障；适合企业内网</td>
+</tr>
+</tbody>
+</table>
+</div><p>需要特别强调，单纯的Diffie-Hellman密钥交换只能抵抗被动窃听，无法抵抗主动的中间人攻击：攻击者可分别与通信双方各完成一次DH交换，从而同时掌握两条“半边”密钥，透明地转发并解密全部流量。因此DH必须与身份认证结合，构成“认证密钥交换”（Authenticated
+Key
+Exchange）—例如TLS用服务器证书对DH公开值进行签名，确保协商对端的身份真实。这也解释了为什么密钥协商几乎总要与数字签名或证书配合使用。</p>
+<p>与密钥“新鲜性”相关的另一类需求是抗重放：即使消息被正确加密与认证，攻击者仍可能录制一条合法消息并在之后重放，造成重复转账、重复认证等危害。抗重放通常通过引入“新鲜性”标记来实现—一次性随机数（nonce）、时间戳或单调递增的序列号，使每条消息只被接受一次（且这些字段须被纳入MAC/AEAD的认证范围，见2.2.4节）。前述会话密钥的“一会话一换”，以及TLS握手中双方交换的随机数（用于防止旧会话被重放），都体现了这一思想。</p>
+<p>非对称加密的密钥分发则面临另一个问题：私钥由用户自行保管，公钥需要向外发布—如何确保收到的公钥确实属于声称的通信方，而非攻击者伪造的？这需要借助公钥基础设施（PKI），由受信任的认证中心（CA）对公钥签名背书、颁发数字证书；PKI的具体机制将在第六章详细介绍。可以看到，公钥密码把“分发对称密钥”的难题转化为“分发可信公钥”的难题，而后者通过PKI的信任链得以规模化解决。</p>
+<p>最后，密钥长度直接影响算法的安全强度。NIST SP
+800-57给出了不同算法在不同安全强度下的推荐密钥长度，表2.6列出了常用算法的当前推荐值及其对应的安全强度。随着算力提升与量子计算的发展，这些推荐值还会随时间调整，请以NIST与国密的最新标准为准。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.6常用密码算法的密钥长度推荐</caption><colgroup>
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 25%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>算法类型</strong></th>
+<th><strong>算法</strong></th>
+<th><strong>推荐密钥长度</strong></th>
+<th><strong>对应安全强度</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对称加密</td>
+<td>AES / SM4</td>
+<td>≥128位</td>
+<td>≈128位</td>
+</tr>
+<tr>
+<td>非对称（分解 / 离散对数）</td>
+<td>RSA / DH</td>
+<td>≥2048位（建议3072位）</td>
+<td>≈112位（3072位≈128位）</td>
+</tr>
+<tr>
+<td>非对称（椭圆曲线）</td>
+<td>ECC / SM2</td>
+<td>≥256位</td>
+<td>≈128位</td>
+</tr>
+<tr>
+<td>散列函数</td>
+<td>SHA-256 / SHA-3 / SM3</td>
+<td>≥256位</td>
+<td>≈128位（抗碰撞）</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+</section>
+<section id="密码学典型攻击" class="level2">
+<h2>2.3 密码学典型攻击</h2>
+<p>上节介绍了各类密码算法及其特定实现弱点（如ECB模式泄露明文结构）。本节从攻击者视角出发，系统梳理密码学攻击的通用模型与分类，帮助读者建立更宏观的威胁认知。这里先点明一个贯穿本书的观点：在真实网络协议中，密码算法很少被“正面破解”，真正得手的攻击往往绕过算法本身，转而利用协议实现与错误处理中的缝隙。</p>
+<p>按攻击者能力（即攻击者掌控的条件）由弱到强，经典的密码分析模型可分为四类（见表2.7）。这一分级回答的是“攻击者能接触到什么、能操纵什么”，是评估加密方案安全性的基本框架。</p>
+<h4 class="book-minor-heading des-demo-heading">1. <strong>唯密文攻击（Ciphertext-Only
+Attack，COA）</strong><button class="des-demo-trigger" type="button" data-coa-open="" aria-haspopup="dialog" aria-controls="coa-demo" aria-label="播放唯密文攻击的凯撒密码爆破与字母频率分析演示">播放 COA 演示</button></h4><p>攻击者只能获得密文，无法得知明文或密钥，目标是仅凭密文推断明文或密钥。这是最弱的攻击模型，但古典密码（如凯撒、维吉尼亚密码）常因明文的统计规律（字母频率）而被攻破。</p>
+<h4 class="book-minor-heading des-demo-heading">2. <strong>已知明文攻击（Known-Plaintext
+Attack，KPA）</strong><button class="des-demo-trigger" type="button" data-kpa-open="" aria-haspopup="dialog" aria-controls="kpa-demo" aria-label="播放旧式 ZIP 已知明文攻击演示">播放 ZIP 案例</button></h4><p>攻击者额外掌握了若干明文—密文对（例如已知明文报文的固定格式头部），据此推断密钥或算法弱点。它比COA容易得多；WEP是典型的已知明文攻击案例。无线数据帧中有许多格式固定或容易猜测的字段，攻击者监听无线信道后，往往可以同时获得这些字段的明文及其对应密文。由于WEP使用RC4流密码，并且IV较短、容易重复，攻击者可利用大量已知的“明文—密文”对分析密钥流，进而恢复WEP共享密钥或伪造合法数据帧。这个例子说明，流密码一旦出现密钥流重用，已知明文就会迅速转化为实际攻击能力。</p>
+<h4 class="book-minor-heading des-demo-heading">3. <strong>选择明文攻击（Chosen-Plaintext
+Attack，CPA）</strong><button class="des-demo-trigger" type="button" data-cpa-open="" aria-haspopup="dialog" aria-controls="cpa-demo" aria-label="播放维吉尼亚密码选择明文攻击演示">播放 CPA 演示</button></h4><p>攻击者可自行选择明文并获得对应密文，从而主动探测算法对不同输入的反应。在Web
+场景中，攻击者可诱导受害者访问恶意网页，并让页面中的JavaScript反复向银行等目标网站发起HTTPS请求。虽然攻击者不能直接读取HTTPS明文，但浏览器会自动携带用户的Cookie，而攻击者可以控制请求中的部分明文内容，并在链路上观察对应的密文长度、分组变化或其它侧信道信息。通过不断调整可控明文并比较密文变化，攻击者可能逐步推断出Cookie等敏感信息。这类攻击说明，协议实现中的分组模式、压缩机制或侧信道泄露，可能在不破解加密算法本身的情况下破坏机密性。现代加密的最低安全要求，就是即便在CPA下也不泄露明文的任何信息—这一性质被形式化为“语义安全/不可区分性”（IND-CPA）。</p>
+<h4 class="book-minor-heading des-demo-heading">4. <strong>选择密文攻击（Chosen-Ciphertext
+Attack，CCA）</strong><button class="des-demo-trigger" type="button" data-cca-open="" aria-haspopup="dialog" aria-controls="cca-demo" aria-label="播放 Bleichenbacher 选择密文攻击演示">播放 CCA 演示</button></h4><p>最强的经典模型—攻击者不仅能选择明文，还能选择密文并获得解密结果或某种反馈,它对应现实中的主动攻击者。Bleichenbacher攻击是选择密文攻击的经典实例，针对早期TLS中使用的RSA
+PKCS#1
+v1.5密钥交换。攻击者截获客户端发送给服务器的RSA加密会话密钥后，并不直接破解RSA，而是反复构造稍作修改的密文发送给服务器。服务器若对“填充格式正确”和“填充格式错误”给出不同错误信息或响应行为，就相当于泄露了一个解密提示。攻击者利用这些反馈不断缩小明文范围，最终可恢复会话密钥。这个例子说明，解密失败时的错误处理也可能成为攻击通道。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.7 四种经典密码攻击模型对比</caption><colgroup>
+<col style="width: 19%">
+<col style="width: 24%">
+<col style="width: 28%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>攻击模型</strong></th>
+<th><strong>攻击者能力</strong></th>
+<th><strong>现实情形举例</strong></th>
+<th><strong>安全要求 / 备注</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>唯密文攻击COA</td>
+<td>仅能获得密文</td>
+<td>被动窃听加密流量</td>
+<td>最弱；古典密码可被频率分析攻破</td>
+</tr>
+<tr>
+<td>已知明文攻击KPA</td>
+<td>获得若干明文—密文对</td>
+<td>已知固定报文头 / 标准格式</td>
+<td>比COA容易；WEP曾因此被攻破</td>
+</tr>
+<tr>
+<td>选择明文攻击CPA</td>
+<td>可自选明文、获取密文</td>
+<td>能促使系统加密指定数据</td>
+<td>现代加密的最低要求（IND-CPA）</td>
+</tr>
+<tr>
+<td>选择密文攻击CCA</td>
+<td>可自选密文、获取解密反馈</td>
+<td>主动篡改密文并观察服务器反应</td>
+<td>网络协议的现实模型；IND-CCA2为黄金标准</td>
+</tr>
+</tbody>
+</table>
+</div><p>对网络协议而言，仅在算法层面讨论CPA/CCA安全仍然不够。许多现实攻击并不直接破解AES或RSA，而是利用解密失败时的错误码、响应时间、连接是否关闭、重试次数乃至日志差异，把整个系统变成一个“预言机”（oracle）：攻击者反复投喂构造好的密文，根据系统返回的可区分反馈逐比特地推断出明文或密钥，如图2.9所示。Bleichenbacher（RSA
+PKCS#1）、填充提示攻击（Padding Oracle，Vaudenay
+2002）、Lucky13（基于时间差）等都说明：错误处理本身也是协议语义的一部分。安全实现应当统一失败路径、对所有错误返回相同且不可区分的响应，并坚持“先验证完整性、再解密”（参见2.2.7节AEAD与“密码学厄运原则”），避免向攻击者暴露任何可区分的中间状态。</p>
+<figure class="book-figure"><img src="../media/image14.png" alt="图2.9 预言机（oracle）攻击：攻击者反复发送构造的密文，借助服务器返回的可区分反馈（填充对错、响应时延、连接状态）逐比特恢复明文或密钥。" width="969" height="265" loading="lazy"><figcaption>图2.9 预言机（oracle）攻击：攻击者反复发送构造的密文，借助服务器返回的可区分反馈（填充对错、响应时延、连接状态）逐比特恢复明文或密钥。</figcaption></figure><p>实用的网络协议应达到“自适应选择密文攻击下的不可区分性”(Indistinguishability
+under Adaptive Chosen-Ciphertext
+Attack，IND-CCA2),它要求一个加密方案即使面对很强的攻击者也不能泄露明文信息。这个攻击者不仅可以自己选择明文并得到密文，还可以提交许多自己构造的密文，让系统帮它解密并观察结果。即便如此，当攻击者看到一个目标密文时，也仍然无法判断它加密的是哪一条明文消息。这里的“CCA2”强调攻击者是“自适应”的：它可以根据前一次解密反馈，继续构造下一次密文。现实中的网络攻击往往正是这样一步步试探系统反应的。TLS中的填充提示攻击、Bleichenbacher攻击等，都说明协议不仅要使用安全算法，还要避免通过错误信息、响应时间、连接状态等渠道泄露解密结果。</p>
+<p>除上述基于“明文/密文可见性”的经典模型外，现代密码系统还面临两类利用了传统分析未充分考虑之处的新型威胁：侧信道攻击与量子攻击。</p>
+<h4 class="book-minor-heading">5. <strong>侧信道攻击</strong></h4><p>侧信道（Side
+Channel）攻击不直接针对算法的数学结构，而是通过测量加密执行过程中泄露的物理信息—运算时间、功耗、电磁辐射、缓存访问模式甚至声音—来反推密钥。例如，通过差分功耗分析（DPA）可从设备的耗电曲线中提取密钥；通过缓存时序攻击（如Flush+Reload）可在共享CPU的云环境中窃取他人的AES/RSA密钥。主要防御是“常数时间实现”—使运算的时间与功耗不依赖于秘密数据，这与2.2.4节强调的MAC常数时间比较一脉相承。</p>
+<p>TLS中的Lucky13攻击是侧信道攻击与协议实现缺陷结合的典型案例。早期TLS使用
+CBC模式时采用“先MAC后加密”（MAC-then-Encrypt）的组合方式，接收方解密后需要检查填充和验证MAC。攻击者虽然不能直接看到明文，但可以反复发送经过修改的密文，并精确测量服务器响应时间的微小差异，从而判断填充或MAC处理过程中的不同路径，逐步推断出明文内容，例如会话Cookie。该攻击并没有破解AES或HMAC本身，而是利用了解密错误处理和时间差异泄露的信息。</p>
+<h4 class="book-minor-heading">6. <strong>量子攻击</strong></h4><p>量子计算对现有密码体系构成结构性威胁，但对公钥与对称密码的影响程度不同。对公钥密码，Shor算法能在量子计算机上高效求解大整数分解与离散对数，从而彻底攻破RSA、DH、ECC、SM2（见2.2.2节）。对对称密码与散列函数，Grover算法只带来平方级加速，相当于把有效安全强度减半，因此通过加倍密钥/输出长度即可缓解（如改用AES-256、SHA-384）。应对量子威胁有两条路线：基于物理原理的量子密钥分发（QKD），以及基于数学难题、可在经典设备上部署的后量子密码（PQC）—后者是当前主流的迁移方向，详见2.4.3节。</p>
+</section>
+<section id="密码学在网络安全协议中的应用" class="level2">
+<h2>2.4 密码学在网络安全协议中的应用</h2>
+<p>前几节介绍了密码学的基本算法与原理。本节从应用视角出发，说明这些密码技术如何在实际网络安全协议中发挥作用，包括机密性、完整性、身份认证与不可否认性等安全目标的具体实现方式，以及PKI、TLS、DNSSEC等典型协议中的密码学应用。</p>
+<section id="从密码算法到安全目标" class="level3">
+<h3>2.4.1 从密码算法到安全目标</h3>
+<p>前几节介绍的对称加密、非对称加密、散列函数、消息验证码与数字签名等，本身都只是“工具”，单独使用并不能直接保障通信安全。实际的网络安全协议需要把多种密码机制有机组合，才能同时满足机密性、完整性、认证与不可否认性等目标。表2.8先给出典型安全目标与密码机制之间的对应关系，作为后续协议分析的基础。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.8 安全目标与密码机制的对应关系</caption><colgroup>
+<col style="width: 15%">
+<col style="width: 23%">
+<col style="width: 26%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>安全目标</strong></th>
+<th><strong>主要密码机制</strong></th>
+<th><strong>典型实现 / 示例</strong></th>
+<th><strong>实现要点</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机密性</td>
+<td>对称加密（优先用AEAD）</td>
+<td>AES-GCM、ChaCha20-Poly1305</td>
+<td>非对称仅用于协商对称密钥，不直接加密数据</td>
+</tr>
+<tr>
+<td>完整性</td>
+<td>MAC或 数字签名</td>
+<td>HMAC、AEAD标签、RSA/ECDSA签名</td>
+<td>须与加密正确组合（Encrypt-then-MAC / AEAD）</td>
+</tr>
+<tr>
+<td>认证（身份）</td>
+<td>公钥密码 + 证书（PKI）</td>
+<td>TLS服务器证书、SSH公钥认证</td>
+<td>公钥真实性须由PKI背书</td>
+</tr>
+<tr>
+<td>不可否认性</td>
+<td>数字签名</td>
+<td>RSA-PSS、ECDSA、EdDSA、SM2</td>
+<td>私钥唯一归属签名方，第三方可验证</td>
+</tr>
+<tr>
+<td>新鲜性 / 抗重放</td>
+<td>nonce / 时间戳 / 序列号</td>
+<td>TLS随机数、记录序列号</td>
+<td>须纳入MAC/AEAD的认证范围才生效</td>
+</tr>
+</tbody>
+</table>
+</div><p>需要特别澄清一个初学者常见的误解：非对称加密通常并不直接用于加密大量业务数据，而是用于协商对称密钥；真正保护数据的是高效的对称加密。现代协议更普遍采用认证加密（AEAD，如AES-GCM），在提供机密性的同时一并保障完整性，避免“只加密、不校验完整性”的隐患（见2.2.6节）。在认证方面，通信方通过持有私钥证明身份，验证方用对应公钥验证，而公钥本身的真实性则由数字证书与公钥基础设施（PKI）背书；不可否认性则专门依赖数字签名。</p>
+<p>这些机制在实际协议中并非孤立使用，而是协同配合。以TLS协议为例（如图2.10所示）：握手阶段用非对称密码完成服务器身份认证（证书签名）与会话密钥协商（ECDHE），再经基于HMAC的密钥派生函数（HMAC-based
+Key Derivation
+Function，HKDF）派生出彼此独立的会话子密钥；数据传输（记录）阶段则切换为对称的AEAD（AES-GCM
+/
+ChaCha20-Poly1305）保护应用数据的机密性与完整性。这种“非对称负责认证与密钥交换、对称负责数据保护”的组合，是绝大多数现代安全协议的基本架构。</p>
+<figure class="book-figure"><img src="../media/image15.png" alt="图2.10 以TLS为例的“非对称 + 对称”混合架构：握手阶段用非对称密码完成认证与密钥协商，记录阶段用对称AEAD高效保护数据。" width="964" height="422" loading="lazy"><figcaption>图2.10 以TLS为例的“非对称 + 对称”混合架构：握手阶段用非对称密码完成认证与密钥协商，记录阶段用对称AEAD高效保护数据。</figcaption></figure><p>最后还需强调“上下文绑定”（context
+binding）这一协议设计原则：协议中的签名、MAC或AEAD标签不应只覆盖裸消息本身，还应绑定协议名称、版本、算法套件、通信方向、双方身份、会话记录（transcript）、序列号与用途标签。否则，同一段密码材料可能被跨协议、跨方向或跨会话重放，造成未知密钥共享、降级协商或身份混淆等攻击。TLS
+1.3在握手transcript哈希、密钥派生标签与Finished消息中的设计，正是把密码原语牢牢嵌入协议语境的典范。</p>
+</section>
+<section id="密码学在网络协议中的典型应用" class="level3">
+<h3>2.4.2 密码学在网络协议中的典型应用</h3>
+<p>本节选取若干典型应用场景—公钥基础设施、传输层安全协议、电子邮件加密与域名系统安全扩展—说明前述密码机制如何在具体协议中落地，各协议的对比汇总见表2.9。</p>
+<h4 class="book-minor-heading">1. <strong>公钥基础设施（PKI）</strong></h4><p>PKI是组织和管理公钥的框架，由认证中心（CA）验证用户身份并签发证书。数字证书通常遵循X.509标准，包含持有者公钥、身份信息、有效期以及CA的数字签名。验证一张证书需追溯其签发链直至受信任的根CA，这一机制称为信任链（Chain
+of Trust）；浏览器与操作系统内置的根CA证书是整个公钥信任体系的起点。</p>
+<h4 class="book-minor-heading">2. <strong>资源公钥基础设施（RPKI）</strong></h4><p>RPKI用公钥密码学增强互联网路由安全，针对IP地址与自治系统（AS）编号等号码资源。它使用基于X.509的资源证书与数字签名，对资源持有关系进行背书，验证方通过验证签名来确认路由声明的合法性，从而抑制前缀劫持与错误路由（详见第4章）。</p>
+<h4 class="book-minor-heading">3. <strong>传输层安全协议（SSL/TLS）</strong></h4><p>TLS用公钥密码完成密钥交换，使双方在不安全网络上建立安全会话，保护数据的机密性与完整性。TLS
+1.2及更早版本中，客户端常用服务器公钥加密一个随机对称密钥并回传（RSA密钥传输），但该方式不具备前向安全。TLS
+1.3（2018年发布）对握手做了重大简化与加固：废弃RSA密钥传输，强制使用基于椭圆曲线的ECDHE协商密钥以保证前向安全；废弃一批不安全的加密套件；握手往返从两次减为一次，在提升安全的同时降低了延迟。</p>
+<h4 class="book-minor-heading">4. <strong>QUIC与HTTP/3</strong></h4><p>QUIC由谷歌提出、后经IETF标准化，HTTP/3以其为底层传输。QUIC将TLS
+1.3直接集成进协议栈，在首次连接即可一并完成传输层与安全层握手，进一步降低连接建立延迟。面向后量子，TLS/QUIC正推进对NIST后量子标准（如ML-KEM）的混合支持（见2.4.3节）。</p>
+<h4 class="book-minor-heading">5. <strong>电子邮件加密（PGP / S/MIME）</strong></h4><p>二者都用公钥密码保障邮件机密性与发送者身份：发送方用接收方公钥加密、用自己私钥签名。区别在信任模型：PGP采用去中心化的“信任网络”（Web
+of
+Trust），用户相互签名背书公钥；S/MIME依赖PKI，由受信任CA集中签发证书，更适合企业部署。</p>
+<h4 class="book-minor-heading">6. <strong>域名系统安全扩展（DNSSEC）</strong></h4><p>DNSSEC通过对DNS资源记录数字签名（RSA或ECDSA），使解析方可沿签名链验证到信任锚点（Trust
+Anchor），从而防止缓存投毒、抵御假冒站点欺骗。但需注意：DNSSEC只保护DNS数据的完整性与真实性，并不加密查询内容，查询对网络观察者仍然可见。为此，DNS
+over TLS（DoT）与DNS over
+HTTPS（DoH）将查询封装进加密信道以隐藏内容。二者互补—DNSSEC保真实性、DoT/DoH保查询机密性，结合方能提供较完整的DNS安全。</p>
+<div class="book-table-scroll"><table>
+<caption>表2.9 典型协议中的密码学应用对比</caption><colgroup>
+<col style="width: 16%">
+<col style="width: 17%">
+<col style="width: 30%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr>
+<th><strong>协议 / 机制</strong></th>
+<th><strong>网络层次</strong></th>
+<th><strong>主要安全目标</strong></th>
+<th><strong>核心密码机制</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PKI / Web PKI</td>
+<td>信任基础设施</td>
+<td>公钥与身份的认证</td>
+<td>X.509证书、CA数字签名、证书透明度</td>
+</tr>
+<tr>
+<td>RPKI</td>
+<td>路由（网络层）</td>
+<td>IP/AS资源归属认证</td>
+<td>资源证书、数字签名</td>
+</tr>
+<tr>
+<td>TLS / SSL</td>
+<td>传输层</td>
+<td>机密性 + 完整性 + 服务器认证</td>
+<td>ECDHE、证书签名、AEAD、HKDF</td>
+</tr>
+<tr>
+<td>QUIC / HTTP/3</td>
+<td>传输层</td>
+<td>同TLS，并降低延迟</td>
+<td>内置TLS 1.3</td>
+</tr>
+<tr>
+<td>PGP / S/MIME</td>
+<td>应用层（邮件）</td>
+<td>机密性 + 来源认证</td>
+<td>公钥加密 + 数字签名（信任网 / PKI）</td>
+</tr>
+<tr>
+<td>DNSSEC</td>
+<td>应用层（DNS）</td>
+<td>DNS数据完整性 / 真实性</td>
+<td>RSA/ECDSA签名链、信任锚</td>
+</tr>
+<tr>
+<td>DoT / DoH</td>
+<td>应用层（DNS）</td>
+<td>查询机密性</td>
+<td>TLS / HTTPS封装</td>
+</tr>
+</tbody>
+</table>
+</div><p>纵观这些场景，密码学在网络协议中的作用可从两个维度理解。从目标维度看，不同协议针对机密性、完整性、认证与不可否认性等目标在不同网络层次的具体需求：PKI/RPKI解决公钥与资源归属的认证，TLS解决传输层的机密性与完整性，DNSSEC与DoT/DoH解决域名解析的完整性与查询隐私，邮件加密解决应用层的机密性与来源认证。从机制维度看，尽管这些协议所处层次各异，其底层依赖的密码机制—数字签名、公钥证书、对称加密、散列函数等—却高度一致。因此，深入理解这些基础密码机制，是分析与评估各类网络安全协议的重要前提。</p>
+</section>
+<section id="密码应用的新趋势" class="level3">
+<h3>2.4.3 密码应用的新趋势</h3>
+<p>随着计算技术的发展，密码学应用正面临新的挑战与变革。本节以后量子密码过渡，以及隐私保护密码技术的兴起为例，介绍密码应用的新趋势。</p>
+<p>量子计算对现有公钥密码体系构成实质性威胁。如2.3节所述，Shor算法能在量子计算机上高效破解基于大整数分解与离散对数的公钥算法，包括RSA、DH与ECC。尤其值得警惕的是“先存储、后解密”（Harvest
+Now，Decrypt
+Later）威胁：攻击者可以现在就截获并保存加密流量，待未来量子计算机成熟后再行解密—这意味着对长期保密数据而言，后量子迁移的紧迫性在量子计算机真正出现之前就已存在。为应对这一威胁，美国国家标准与技术研究院（NIST）于2024年正式发布首批后量子密码（Post-Quantum
+Cryptography，PQC）标准，包括用于密钥封装的ML-KEM（基于CRYSTALS-Kyber）、用于数字签名的ML-DSA（基于CRYSTALS-Dilithium）与SLH-DSA（基于SPHINCS+），其安全性建立在格密码学等量子计算机目前尚无法有效攻击的数学难题之上。</p>
+<p>然而，从现有算法向PQC的过渡并非一蹴而就。一方面，PQC算法的密钥与签名尺寸普遍大于现有算法，对协议与系统性能有一定影响；另一方面，这些较新的算法在实际部署中的安全性仍需时间检验。因此当前推荐的过渡策略是“混合模式”—经典算法与PQC算法并行运行、逐步迁移；例如TLS已开始部署X25519与ML-KEM结合的混合密钥交换，即便其中一种被攻破，另一种仍能保证安全。</p>
+<p>除后量子密码外，一类以保护数据隐私为核心目标的密码技术近年来受到越来越多关注,包括：</p>
+<h4 class="book-minor-heading">(1) <strong>零知识证明</strong></h4><p>零知识证明（Zero-Knowledge
+Proof，ZKP）允许一方在不泄露任何额外信息的前提下向另一方证明某命题为真，例如证明“我知道某口令”而无需透露口令本身，已在身份认证与区块链等领域得到应用。</p>
+<h4 class="book-minor-heading">(2) <strong>同态加密</strong></h4><p>同态加密（Homomorphic
+Encryption）允许直接对密文进行计算，解密后的结果与对明文计算一致，使数据在加密状态下仍可被处理，适用于云计算等需委托第三方处理数据的场景。</p>
+<h4 class="book-minor-heading">(3) <strong>安全多方计算</strong></h4><p>安全多方计算（Secure Multi-Party
+Computation，MPC）则允许多方在不向彼此透露各自输入的前提下共同计算某函数的输出，适用于多方数据联合分析与隐私保护机器学习等场景。</p>
+<p>这三类技术目前计算开销仍较高、距离大规模部署尚有距离，但代表了密码学应用的重要发展方向。</p>
+</section>
+</section>
+<section id="本章小结-1" class="level2">
+<h2>2.5 本章小结</h2>
+<p>本章从安全通信的基本目标出发，系统介绍了网络安全协议所依赖的密码技术基础。我们首先明确了机密性、完整性、认证与可用性等核心安全目标，介绍了“安全性应仅依赖于密钥保密，而非算法保密”这一现代密码学的基本准则。围绕上述目标，本章依次介绍了对称密钥算法、非对称密钥算法、单向散列函数、消息验证码、数字签名与认证加密等基本密码原语，并分析了各类原语的适用场景与固有局限：对称算法高效却面临密钥分发难题，非对称算法解决了事先未建立信任关系的双方之间的密钥协商问题，但运算相对缓慢；散列函数与消息验证码用于保障完整性，数字签名则进一步提供不可否认性。这些原语各有所长，任何单一机制都难以同时满足全部安全目标，唯有相互组合方能构成完整的安全方案。</p>
+<p>在此基础上，本章从攻击者视角梳理了从唯密文攻击到选择密文攻击的四类经典攻击模型，以及侧信道攻击、量子攻击等现代威胁，说明密码算法的安全性始终是相对的、动态演进的。MD5、SHA-1、DES等曾被广泛采用的算法均已因安全强度不足而逐步被撤销或淘汰。最后，本章将视角从单一算法拓展至实际协议，展示了PKI、TLS、DNSSEC等典型协议如何将同一套基础密码机制组合运用于不同的网络层次，并展望了后量子密码过渡与隐私保护密码技术等新趋势。</p>
+<p>由此可见，密码学并非一劳永逸的技术，而是在攻防对抗中持续演进的学科。深入理解本章所述的基础密码机制，是读者后续分析与评估各类网络安全协议的重要前提。</p>
+</section>
+<section id="思考题-1" class="level2">
+<h2>2.6 思考题</h2>
+<h4 class="book-minor-heading">1. <strong>为什么“只加密”并不能保证安全通信？</strong></h4><p>加密主要解决机密性问题，但无法单独保证完整性、身份认证和抗重放。请结合CBC模式篡改、MAC/HMAC、AEAD、数字签名或TLS设计，分析为什么现代网络安全协议通常必须组合使用多种密码机制。</p>
+<h4 class="book-minor-heading">2. <strong>柯克霍夫原则在现代网络安全中是否仍然充分？</strong></h4><p>柯克霍夫原则强调系统安全不应依赖算法保密，而应依赖密钥保密。但现代系统中，攻击者可能利用实现细节、错误提示、时间差异、硬件泄露和供应链漏洞。请讨论：公开算法是否足够？现代安全系统还需要公开和审查哪些内容？</p>
+<h4 class="book-minor-heading">3. <strong>对称密码与公钥密码的分工是否会长期保持稳定？</strong></h4><p>当前网络协议通常用公钥密码完成身份认证和密钥协商，用对称密码保护大量数据传输。请讨论这种混合架构的工程原因、安全优势和潜在风险，并结合后量子密码迁移分析未来是否会改变这种分工。</p>
+<h4 class="book-minor-heading">4. <strong>密钥管理是否比密码算法本身更重要？</strong></h4><p>一个强算法在弱随机数、私钥泄露、证书误签发、密钥长期不轮换或撤销失败的情况下仍可能失效。请从密钥生成、存储、分发、更新、撤销和销毁的全生命周期角度，讨论密钥管理为什么是网络协议安全的核心问题。</p>
+<h4 class="book-minor-heading">5. <strong>Web
+PKI当前的信任模型存在哪些问题，已经有哪些缓解机制？</strong></h4><p>Web
+PKI依赖根CA和证书链建立信任，但也带来CA误签发、根信任滥用、证书撤销困难和治理集中化等问题。请展开分析当前信任模型存在的问题，并分析DNSSEC/DANE、证书透明度等机制是如何缓解相关问题的。</p>
+<h4 class="book-minor-heading">6. <strong>当前后量子密码迁移采取的是什么过渡模式，原因是什么？</strong></h4><p>Shor算法威胁RSA、DH和ECC等公钥算法，但后量子算法的性能、实现安全性、协议适配和长期可信度仍需检验。请讨论为什么许多协议倾向采用经典算法与后量子算法并行的混合模式。</p>
+</section>
+</section>
+<div class="book-lesson-link"><a href="../../practice/crypto/index.html">进入配套练习 →</a><a href="../references.html#references-2">本章推荐阅读 →</a></div><nav class="book-pager" aria-label="相邻章节"><a href="01.html">← 上一部分</a><a href="03.html">下一部分 →</a></nav></article></div>
+</main>
+<dialog class="des-demo" id="des-demo" aria-labelledby="des-demo-title" aria-describedby="des-demo-description">
+  <div class="des-shell">
+    <header class="des-header">
+      <div>
+        <span>交互演示 · 2.2.1 对称密钥算法</span>
+        <h2 id="des-demo-title">DES · 从明文到密文</h2>
+        <p id="des-demo-description">沿着明文和密钥两条路线，逐位看清第一轮；其余十五轮保留计算轨迹。</p>
+      </div>
+      <button type="button" data-des-close aria-label="关闭演示">×</button>
+    </header>
+    <div class="des-body">
+      <div class="des-step" aria-live="polite">
+        <span id="des-step-index"></span>
+        <h3 id="des-step-title"></h3>
+        <p id="des-step-description"></p>
+      </div>
+      <div class="des-workspace">
+        <aside class="des-ledger" aria-label="已经得到的数值">
+          <h4>已经得到</h4>
+          <p>中间算出后，才记录在这里。</p>
+          <dl>
+            <div data-des-fact="m"><dt>明文 M</dt><dd>0123456789ABCDEF</dd></div>
+            <div data-des-fact="k"><dt>原始密钥 K</dt><dd>133457799BBCDFF1</dd></div>
+            <div data-des-fact="l0"><dt>明文左半边 L₀</dt><dd>CC00CCFF</dd></div>
+            <div data-des-fact="r0"><dt>明文右半边 R₀</dt><dd>F0AAF0AA</dd></div>
+            <div data-des-fact="c0"><dt>密钥左半边 C₀</dt><dd>F0CCAAF</dd></div>
+            <div data-des-fact="d0"><dt>密钥右半边 D₀</dt><dd>556678F</dd></div>
+            <div data-des-fact="k1"><dt>第 1 轮密钥 K₁</dt><dd>1B02EFFC7072</dd></div>
+            <div data-des-fact="f"><dt>轮函数 f(R₀,K₁)</dt><dd>234AA9BB</dd></div>
+            <div data-des-fact="l1"><dt>第 1 轮左半边 L₁</dt><dd>F0AAF0AA</dd></div>
+            <div data-des-fact="r1"><dt>第 1 轮右半边 R₁</dt><dd>EF4A6544</dd></div>
+          </dl>
+        </aside>
+        <main class="des-board" id="des-stage-content" aria-label="当前计算过程"></main>
+        <aside class="des-flow" aria-label="DES 加密流程图">
+          <h4>DES 加密流程</h4>
+          <p class="des-flow-caption" id="des-flow-caption">当前：输入</p>
+          <svg class="des-flow-svg" viewBox="0 0 300 660" role="img" aria-labelledby="des-flow-svg-title">
+            <title id="des-flow-svg-title">DES 加密的明文、密钥排程、Feistel 轮、交换与逆置换流程</title>
+            <defs><marker id="des-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+            <g class="des-flow-wires">
+              <path d="M70 37 V48" data-flow-edge="ip"></path>
+              <path d="M70 72 V83 H45 V100 M70 83 H130 V100" data-flow-edge="ip"></path>
+              <path d="M240 37 V48 M240 72 V85" data-flow-edge="pc1"></path>
+              <path d="M240 115 V125 M240 149 V160" data-flow-edge="shift"></path>
+              <path d="M240 190 V200 M240 224 V238" data-flow-edge="pc2"></path>
+              <path d="M130 130 V245" data-flow-edge="expand"></path>
+              <path d="M205 252 L180 279" data-flow-edge="keyxor"></path>
+              <path d="M45 130 V318 M100 320 L56 328" data-flow-edge="xor"></path>
+              <path d="M130 154 L88 185 V356 L45 390" data-flow-edge="copy"></path>
+              <path d="M45 342 L130 390" data-flow-edge="xor"></path>
+              <path d="M45 420 V432 L95 445 M130 420 V432 L95 445" data-flow-edge="repeat"></path>
+              <path d="M95 481 V505" data-flow-edge="repeat"></path>
+              <path d="M95 535 V550" data-flow-edge="swap"></path>
+              <path d="M95 576 V590" data-flow-edge="inverse"></path>
+              <path d="M95 616 V630" data-flow-edge="cipher"></path>
+            </g>
+            <g class="des-flow-node" data-flow-node="m"><rect x="20" y="12" width="100" height="25" rx="4"></rect><text x="70" y="29">明文 M</text></g>
+            <g class="des-flow-node" data-flow-node="k"><rect x="190" y="12" width="100" height="25" rx="4"></rect><text x="240" y="29">原始密钥 K</text></g>
+            <g class="des-flow-node" data-flow-node="ip"><rect x="45" y="48" width="50" height="24" rx="4"></rect><text x="70" y="65">IP</text></g>
+            <g class="des-flow-node" data-flow-node="pc1"><rect x="215" y="48" width="50" height="24" rx="4"></rect><text x="240" y="65">PC-1</text></g>
+            <g class="des-flow-node" data-flow-node="l0"><rect x="10" y="100" width="70" height="30" rx="4"></rect><text x="45" y="113">L₀</text><text class="des-flow-value" data-flow-value="l0" x="45" y="124">—</text></g>
+            <g class="des-flow-node" data-flow-node="r0"><rect x="95" y="100" width="70" height="30" rx="4"></rect><text x="130" y="113">R₀</text><text class="des-flow-value" data-flow-value="r0" x="130" y="124">—</text></g>
+            <g class="des-flow-node" data-flow-node="c0d0"><rect x="190" y="85" width="100" height="30" rx="4"></rect><text x="240" y="98">C₀｜D₀</text><text class="des-flow-value" data-flow-value="c0d0" x="240" y="109">密钥分半</text></g>
+            <g class="des-flow-node" data-flow-node="shift"><rect x="215" y="125" width="50" height="24" rx="4"></rect><text x="240" y="142">左移</text></g>
+            <g class="des-flow-node" data-flow-node="c1d1"><rect x="190" y="160" width="100" height="30" rx="4"></rect><text x="240" y="173">C₁｜D₁</text><text class="des-flow-value" data-flow-value="c1d1" x="240" y="184">轮密钥材料</text></g>
+            <g class="des-flow-node" data-flow-node="pc2"><rect x="215" y="200" width="50" height="24" rx="4"></rect><text x="240" y="217">PC-2</text></g>
+            <g class="des-flow-node" data-flow-node="k1"><rect x="200" y="238" width="80" height="28" rx="4"></rect><text x="240" y="250">K₁</text><text class="des-flow-value" data-flow-value="k1" x="240" y="261">—</text></g>
+            <text class="des-flow-round-label" x="10" y="181">第 1 轮</text>
+            <g class="des-flow-node" data-flow-node="f"><rect x="100" y="245" width="80" height="75" rx="5"></rect><text x="140" y="258">轮函数 f</text></g>
+            <text class="des-flow-unit" data-flow-node="expand" x="140" y="272">E 扩展</text>
+            <text class="des-flow-unit" data-flow-node="keyxor" x="140" y="287">⊕ Kᵢ</text>
+            <text class="des-flow-unit" data-flow-node="sbox" x="140" y="302">S 盒</text>
+            <text class="des-flow-unit" data-flow-node="pbox" x="140" y="316">P 置换</text>
+            <g class="des-flow-node" data-flow-node="xor"><circle cx="45" cy="330" r="12"></circle><text x="45" y="335">⊕</text></g>
+            <g class="des-flow-node" data-flow-node="l1"><rect x="10" y="390" width="70" height="30" rx="4"></rect><text x="45" y="403">L₁</text><text class="des-flow-value" data-flow-value="l1" x="45" y="414">—</text></g>
+            <g class="des-flow-node" data-flow-node="r1"><rect x="95" y="390" width="70" height="30" rx="4"></rect><text x="130" y="403">R₁</text><text class="des-flow-value" data-flow-value="r1" x="130" y="414">—</text></g>
+            <g class="des-flow-node" data-flow-node="repeat"><rect x="35" y="445" width="120" height="36" rx="4"></rect><text x="95" y="460">相同结构重复</text><text class="des-flow-value" data-flow-value="repeat" x="95" y="474">第 2—16 轮</text></g>
+            <g class="des-flow-node" data-flow-node="last"><rect x="35" y="505" width="120" height="30" rx="4"></rect><text x="95" y="518">L₁₆｜R₁₆</text><text class="des-flow-value" data-flow-value="last" x="95" y="529">—</text></g>
+            <g class="des-flow-node" data-flow-node="swap"><rect x="35" y="550" width="120" height="26" rx="4"></rect><text x="95" y="568">交换 R₁₆｜L₁₆</text></g>
+            <g class="des-flow-node" data-flow-node="inverse"><rect x="35" y="590" width="120" height="26" rx="4"></rect><text x="95" y="608">IP⁻¹</text></g>
+            <g class="des-flow-node" data-flow-node="cipher"><rect x="35" y="630" width="120" height="26" rx="4"></rect><text x="95" y="648">密文</text></g>
+          </svg>
+          <p class="des-flow-keynote">C、D 是<strong>原始密钥</strong>经 PC-1 分出的两半；L、R 是<strong>明文数据</strong>经 IP 分出的两半。</p>
+          <p class="des-flow-current" id="des-flow-current">当前位于输入。</p>
+        </aside>
+      </div>
+      <p class="des-source">DES 是历史算法，56 位有效密钥已不适合新系统。计算规则参照 <a href="https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf" target="_blank" rel="noopener noreferrer">NIST FIPS 46-3</a>；这组示例数值参照 <a href="https://www.eit.lth.se/fileadmin/eit/courses/edin01/project_des.pdf" target="_blank" rel="noopener noreferrer">Lund 大学 DES 教学材料</a>。</p>
+    </div>
+    <footer class="des-footer">
+      <div class="des-progress"><span id="des-time-now">00:00</span><input id="des-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="des-time-total">00:00</span></div>
+      <div class="des-controls">
+        <button type="button" data-des-restart>重播</button>
+        <button type="button" data-des-pause>暂停</button>
+        <button type="button" data-des-mode>自动播放</button>
+        <label>速度 <select id="des-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label>
+        <button type="button" data-des-prev>上一段</button>
+        <button type="button" data-des-next>下一段</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo aes-demo" id="aes-demo" aria-labelledby="aes-demo-title" aria-describedby="aes-demo-description">
+  <div class="des-shell">
+    <header class="des-header">
+      <div>
+        <span>交互演示 · 2.2.1 对称密钥算法</span>
+        <h2 id="aes-demo-title">AES-128 · 从状态矩阵到密文</h2>
+        <p id="aes-demo-description">沿着明文状态和轮密钥两条路线，看清第 1 轮；其余轮次保留运算顺序与结果。</p>
+      </div>
+      <button type="button" data-aes-close aria-label="关闭演示">×</button>
+    </header>
+    <div class="des-body">
+      <div class="des-step" aria-live="polite">
+        <span id="aes-step-index"></span>
+        <h3 id="aes-step-title"></h3>
+        <p id="aes-step-description"></p>
+      </div>
+      <div class="des-workspace">
+        <aside class="des-ledger" aria-label="已计算的 AES 状态">
+          <h4>已经得到</h4>
+          <p>中间算出后，才记录在这里；每项以 32 个十六进制字符表示 128 位。</p>
+          <dl>
+            <div data-aes-fact="m"><dt>明文 M</dt><dd>00112233445566778899AABBCCDDEEFF</dd></div>
+            <div data-aes-fact="k"><dt>原始密钥 K = K₀</dt><dd>000102030405060708090A0B0C0D0E0F</dd></div>
+            <div data-aes-fact="initial"><dt>初始轮密钥加后</dt><dd>00102030405060708090A0B0C0D0E0F0</dd></div>
+            <div data-aes-fact="k1"><dt>第 1 轮密钥 K₁</dt><dd>D6AA74FDD2AF72FADAA678F1D6AB76FE</dd></div>
+            <div data-aes-fact="sub"><dt>第 1 轮 · 字节代换后</dt><dd>63CAB7040953D051CD60E0E7BA70E18C</dd></div>
+            <div data-aes-fact="shift"><dt>第 1 轮 · 行移位后</dt><dd>6353E08C0960E104CD70B751BACAD0E7</dd></div>
+            <div data-aes-fact="mix"><dt>第 1 轮 · 列混合后</dt><dd>5F72641557F5BC92F7BE3B291DB9F91A</dd></div>
+            <div data-aes-fact="round1"><dt>第 1 轮 · 密钥加后</dt><dd>89D810E8855ACE682D1843D8CB128FE4</dd></div>
+            <div data-aes-fact="cipher"><dt>最终密文</dt><dd>69C4E0D86A7B0430D8CDB78070B4C55A</dd></div>
+          </dl>
+        </aside>
+        <main class="des-board aes-board" id="aes-stage-content" aria-label="当前 AES 计算过程"></main>
+        <aside class="des-flow aes-flow" aria-label="AES 加密流程图">
+          <h4>AES-128 加密流程</h4>
+          <p class="des-flow-caption">左路是 4×4 状态矩阵，右路按轮产生密钥；箭头表示数据流向。</p>
+          <svg class="aes-flow-diagram" viewBox="0 0 320 640" role="img" aria-labelledby="aes-flow-title">
+            <title id="aes-flow-title">AES-128 加密结构：初始轮密钥加，九轮包含字节代换、行移位、列混合和轮密钥加，最后一轮跳过列混合；右侧密钥扩展为各轮提供轮密钥</title>
+            <defs><marker id="aes-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+            <g class="aes-flow-wires">
+              <path data-aes-path="input" d="M88 40 V62"></path>
+              <path data-aes-path="initial" d="M249 40 V64 M216 78 H155 M88 94 V138"></path>
+              <path data-aes-path="schedule" d="M290 25 H308 V155 H300"></path>
+              <path data-aes-path="sub" d="M88 168 V184"></path>
+              <path data-aes-path="shift" d="M88 214 V230"></path>
+              <path data-aes-path="mix" d="M88 260 V276"></path>
+              <path data-aes-path="add" d="M250 172 V278 M216 292 H155 M88 306 V326"></path>
+              <path data-aes-path="repeat" d="M88 354 V374 M249 306 V388 M210 402 H155 M88 426 V452"></path>
+              <path data-aes-path="final-sub" d="M88 482 V498"></path>
+              <path data-aes-path="final-shift" d="M88 528 V546"></path>
+              <path data-aes-path="final-add" d="M249 416 V546 M216 560 H155 M88 576 V600"></path>
+            </g>
+            <g class="aes-flow-node" data-aes-flow="input"><rect x="20" y="10" width="135" height="30" rx="4"></rect><text x="88" y="29">明文 M · 128 位</text></g>
+            <g class="aes-flow-node" data-aes-flow="input"><rect x="208" y="10" width="82" height="30" rx="4"></rect><text x="249" y="29">密钥 K</text></g>
+            <g class="aes-flow-node" data-aes-flow="initial"><rect x="20" y="62" width="135" height="32" rx="4"></rect><text x="88" y="82">AddRoundKey · ⊕ K₀</text></g>
+            <g class="aes-flow-node aes-flow-key" data-aes-flow="initial"><rect x="216" y="64" width="66" height="28" rx="4"></rect><text x="249" y="82">K₀ = K</text></g>
+            <text class="aes-flow-state-label" x="99" y="115">状态 S₀</text>
+            <g class="aes-flow-node aes-flow-key" data-aes-flow="schedule"><rect x="200" y="138" width="100" height="34" rx="4"></rect><text x="250" y="152">KeyExpansion</text><text x="250" y="165">密钥扩展</text></g>
+            <text class="aes-flow-round-label" x="20" y="132">第 1 轮</text>
+            <g class="aes-flow-node" data-aes-flow="sub"><rect x="20" y="138" width="135" height="30" rx="4"></rect><text x="88" y="157">SubBytes · 字节代换</text></g>
+            <g class="aes-flow-node" data-aes-flow="shift"><rect x="20" y="184" width="135" height="30" rx="4"></rect><text x="88" y="203">ShiftRows · 行移位</text></g>
+            <g class="aes-flow-node" data-aes-flow="mix"><rect x="20" y="230" width="135" height="30" rx="4"></rect><text x="88" y="249">MixColumns · 列混合</text></g>
+            <g class="aes-flow-node" data-aes-flow="add"><rect x="20" y="276" width="135" height="30" rx="4"></rect><text x="88" y="295">AddRoundKey · ⊕ K₁</text></g>
+            <g class="aes-flow-node aes-flow-key" data-aes-flow="add"><rect x="216" y="278" width="66" height="28" rx="4"></rect><text x="249" y="296">K₁</text></g>
+            <g class="aes-flow-node aes-flow-state" data-aes-flow="add"><rect x="20" y="326" width="135" height="28" rx="4"></rect><text x="88" y="344">第 1 轮状态 S₁</text></g>
+            <g class="aes-flow-node aes-flow-repeat" data-aes-flow="repeat"><rect x="20" y="374" width="135" height="52" rx="4"></rect><text data-aes-round="" x="88" y="392">第 2—9 轮</text><text x="88" y="408">Sub → Shift → Mix</text><text x="88" y="420">→ AddRoundKey</text></g>
+            <g class="aes-flow-node aes-flow-key" data-aes-flow="repeat"><rect x="210" y="388" width="78" height="28" rx="4"></rect><text x="249" y="406">K₂…K₉</text></g>
+            <text class="aes-flow-round-label" x="20" y="446">第 10 轮 · 无列混合</text>
+            <g class="aes-flow-node" data-aes-flow="final-sub"><rect x="20" y="452" width="135" height="30" rx="4"></rect><text x="88" y="471">SubBytes · 字节代换</text></g>
+            <g class="aes-flow-node" data-aes-flow="final-shift"><rect x="20" y="498" width="135" height="30" rx="4"></rect><text x="88" y="517">ShiftRows · 行移位</text></g>
+            <g class="aes-flow-node" data-aes-flow="final-add"><rect x="20" y="546" width="135" height="30" rx="4"></rect><text x="88" y="565">AddRoundKey · ⊕ K₁₀</text></g>
+            <g class="aes-flow-node aes-flow-key" data-aes-flow="final-add"><rect x="216" y="546" width="66" height="28" rx="4"></rect><text x="249" y="564">K₁₀</text></g>
+            <g class="aes-flow-node" data-aes-flow="cipher"><rect x="20" y="600" width="135" height="30" rx="4"></rect><text x="88" y="619">密文 C · 128 位</text></g>
+          </svg>
+          <p class="des-flow-keynote">AES 的状态是一个<strong>按列填入</strong>的 4×4 字节矩阵。它在每一步原位更新；这里没有 DES 的 L/R 左右半边。</p>
+          <p class="des-flow-current" id="aes-flow-current">当前位置：输入。</p>
+        </aside>
+      </div>
+      <p class="des-source">运算顺序依据 <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf" target="_blank" rel="noopener noreferrer">NIST FIPS 197（2023 更新版）</a>；示例中间值对照 <a href="https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.197.pdf" target="_blank" rel="noopener noreferrer">原版附录 C.1</a>。此演示采用 AES-128；AES-192 和 AES-256 的密钥长度、轮数不同。</p>
+    </div>
+    <footer class="des-footer">
+      <div class="des-progress"><span id="aes-time-now">00:00</span><input id="aes-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="aes-time-total">00:00</span></div>
+      <div class="des-controls">
+        <button type="button" data-aes-restart>重播</button>
+        <button type="button" data-aes-pause>暂停</button>
+        <button type="button" data-aes-mode>自动播放</button>
+        <label>速度 <select id="aes-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label>
+        <button type="button" data-aes-prev>上一段</button>
+        <button type="button" data-aes-next>下一段</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo modes-demo" id="modes-demo" aria-labelledby="modes-demo-title" aria-describedby="modes-demo-description">
+  <div class="des-shell">
+    <header class="des-header">
+      <div>
+        <span>交互演示 · 2.2.1 分组密码模式</span>
+        <h2 id="modes-demo-title">分组密码模式</h2>
+        <p id="modes-demo-description">只用一块 8 位明文，逐步观察四种模式的输入、异或、反馈与解密。</p>
+      </div>
+      <button type="button" data-modes-close aria-label="关闭演示">×</button>
+    </header>
+    <div class="des-body">
+      <div class="des-step" aria-live="polite">
+        <span id="modes-step-index"></span>
+        <h3 id="modes-step-title"></h3>
+        <p id="modes-step-description"></p>
+        <p id="modes-formula"></p>
+      </div>
+      <div class="modes-fixed-rule" aria-label="8 位教学变换、示例密钥和初始条件">
+        <span>全程固定 K = <strong id="modes-fixed-key"></strong></span>
+        <span id="modes-fixed-initial"></span>
+        <span>方框 E：与 K 异或 → 循环左移 1 位</span>
+        <span id="modes-fixed-decrypt">方框 D：循环右移 1 位 → 与 K 异或</span>
+        <small>单行 8 格，每格 1 位，全部用二进制表示。E/D 使用可逆的 8 位教学变换，不是 AES，也不是安全的分组密码。</small>
+        <small id="modes-condition"></small>
+      </div>
+      <div class="modes-workspace">
+        <section class="modes-diagrams" aria-label="加密与解密结构图">
+          <figure class="modes-diagram" data-modes-branch="encrypt">
+            <figcaption>加密线路 <span>明文 P → 密文 C</span></figcaption>
+            <div id="modes-encrypt-diagram"></div>
+          </figure>
+          <figure class="modes-diagram" data-modes-branch="decrypt">
+            <figcaption>解密线路 <span>密文 C → 明文 P</span></figcaption>
+            <div id="modes-decrypt-diagram"></div>
+          </figure>
+        </section>
+        <section class="modes-calculation" aria-label="计算步骤">
+          <div class="modes-calc-head"><h4>逐步计算</h4><span id="modes-current-block"></span></div>
+          <p class="modes-calc-intro" id="modes-calc-intro"></p>
+          <div id="modes-calc-rows"></div>
+          <p class="modes-calc-note" id="modes-calc-note"></p>
+        </section>
+      </div>
+      <p class="des-source">模式公式依据 <a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-38a.pdf" target="_blank" rel="noopener noreferrer">NIST SP 800-38A §6</a>。8 位数据与 E/D 内的变换为自设教学例，不是标准测试向量；CFB 在本例中使用完整 8 位反馈。反馈线和计数器递增只说明如何衔接下一块，本例不再计算第二块。</p>
+    </div>
+    <footer class="des-footer">
+      <div class="des-progress"><span id="modes-time-now">00:00</span><input id="modes-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="modes-time-total">00:00</span></div>
+      <div class="des-controls">
+        <button type="button" data-modes-restart>重播</button>
+        <button type="button" data-modes-pause>暂停</button>
+        <button type="button" data-modes-mode>自动播放</button>
+        <label>速度 <select id="modes-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label>
+        <button type="button" data-modes-prev>上一段</button>
+        <button type="button" data-modes-next>下一段</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo dsa-demo" id="ecc-demo" aria-labelledby="ecc-demo-title"><div class="des-shell dsa-shell"><header class="des-header"><div><span>交互演示 · 2.2.2 非对称密钥算法</span><h2 id="ecc-demo-title">ECC：私钥如何变成公钥</h2><p>在小有限域曲线上，用倍点与加点计算 Q = kP。</p></div><button type="button" data-ecc-close>×</button></header><div class="des-body dsa-body"><section class="dsa-intro"><span id="ecc-i"></span><h3 id="ecc-t"></h3><p id="ecc-d"></p></section><section class="dsa-workspace"><aside class="dsa-ledger"><span>持续保留的条件</span><div class="dsa-values"><dl><dt>教学曲线</dt><dd>y²=x³+x+1 mod 23</dd></dl><dl><dt>基点</dt><dd>P=(3,10)</dd></dl><dl><dt>私钥</dt><dd>k=5</dd></dl><dl><dt>目标</dt><dd>Q=kP</dd></dl></div></aside><main class="dsa-board"><div class="dsa-stage" id="ecc-stage"></div><section class="dsa-explanation"><span>本步讲解</span><h4 id="ecc-et"></h4><dl id="ecc-e"></dl></section></main><aside class="dsa-flow"><h4>标量乘法</h4><p id="ecc-fc"></p><div class="dsa-flow-track"><div data-ecc="base">确定基点 P</div><div data-ecc="double">倍点得到 2P、4P</div><div data-ecc="add">加点得到 5P</div><div data-ecc="public">发布公钥 Q</div></div><p id="ecc-f"></p></aside></section></div><footer class="des-footer"><div class="des-progress"><span id="ecc-now">00:00</span><input id="ecc-s" type="range" min="0" max="1000" value="0"><span id="ecc-all">00:00</span></div><div class="des-controls"><button data-ecc-r>重播</button><button data-ecc-p>暂停</button><button data-ecc-m>自动播放</button><label>速度 <select id="ecc-v"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label><button data-ecc-b>上一段</button><button data-ecc-n>下一段</button></div></footer></div></dialog>
+<dialog class="des-demo dsa-demo" id="dsa-demo" aria-labelledby="dsa-demo-title">
+  <div class="des-shell dsa-shell">
+    <header class="des-header"><div><span>交互演示 · 2.2.2 非对称密钥算法</span><h2 id="dsa-demo-title">DSA：签名不是加密</h2><p>先生成签名 (r, s)，再由验证者用公钥核对；最后观察一次性随机数 k 重复的后果。</p></div><button type="button" data-dsa-close aria-label="关闭演示">×</button></header>
+    <div class="des-body dsa-body">
+      <section class="dsa-intro" aria-live="polite"><span id="dsa-step-index"></span><h3 id="dsa-step-title"></h3><p id="dsa-step-description"></p></section>
+      <section class="dsa-workspace">
+        <aside class="dsa-ledger"><span>持续保留的条件</span><div class="dsa-values"><dl><dt>公共参数</dt><dd>p = 23，q = 11，g = 2</dd></dl><dl><dt>签名私钥</dt><dd>x = 3</dd></dl><dl><dt>验证公钥</dt><dd>y = g<sup>x</sup> mod p = 8</dd></dl><dl><dt>消息摘要</dt><dd>H(m) = 9</dd></dl><dl><dt>一次性随机数</dt><dd>k = 7（不可复用）</dd></dl></div></aside>
+        <main class="dsa-board"><div class="dsa-stage" id="dsa-stage"></div><section class="dsa-explanation"><span>本步讲解</span><h4 id="dsa-explanation-title"></h4><dl id="dsa-explanation-content"></dl></section></main>
+        <aside class="dsa-flow"><h4>DSA 签名流程</h4><p id="dsa-flow-caption"></p><div class="dsa-flow-track"><div data-dsa-flow="hash">消息摘要 H(m)</div><div data-dsa-flow="r">生成 r</div><div data-dsa-flow="s">生成 s</div><div data-dsa-flow="verify">公钥验证</div><div data-dsa-flow="risk">k 不可复用</div></div><p id="dsa-flow-current"></p></aside>
+      </section>
+    </div>
+    <footer class="des-footer"><div class="des-progress"><span id="dsa-time-now">00:00</span><input id="dsa-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="dsa-time-total">00:00</span></div><div class="des-controls"><button type="button" data-dsa-restart>重播</button><button type="button" data-dsa-pause>暂停</button><button type="button" data-dsa-mode>自动播放</button><label>速度 <select id="dsa-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button type="button" data-dsa-prev>上一段</button><button type="button" data-dsa-next>下一段</button></div></footer>
+  </div>
+</dialog>
+<dialog class="des-demo stream-demo" id="stream-demo" aria-labelledby="stream-demo-title" aria-describedby="stream-demo-description">
+  <div class="des-shell">
+    <header class="des-header">
+      <div>
+        <span>交互演示 · 2.2.1 对称密钥算法</span>
+        <h2 id="stream-demo-title">流密码 · 逐位异或</h2>
+        <p id="stream-demo-description">沿教材示意图的三条线，观察密钥流与明文如何逐位汇合并形成密文。</p>
+      </div>
+      <button type="button" data-stream-close aria-label="关闭演示">×</button>
+    </header>
+    <div class="des-body">
+      <div class="des-step" aria-live="polite">
+        <span id="stream-step-index"></span>
+        <h3 id="stream-step-title"></h3>
+        <p id="stream-step-description"></p>
+        <p class="stream-equation" id="stream-equation" aria-live="polite"></p>
+      </div>
+      <figure class="stream-figure">
+        <figcaption>流密码模型 <span id="stream-direction">加密：明文位串 → 密文位串</span></figcaption>
+        <svg viewBox="0 0 900 355" role="img" aria-labelledby="stream-svg-title stream-svg-desc">
+          <title id="stream-svg-title">教材中的流密码示意图</title>
+          <desc id="stream-svg-desc">密钥从右侧进入左上方的密钥流生成器。密钥流由生成器下方折向右侧，与从左下方进入的明文比特在异或节点汇合，右侧输出密文比特。</desc>
+          <defs><marker id="stream-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+          <g class="stream-wire" data-stream-wire="seed"><path d="M430 100 H261" marker-end="url(#stream-arrow)"/></g>
+          <g class="stream-wire" data-stream-wire="key">
+            <path id="stream-key-path" d="M125 155 V212 H362 L480 264"/>
+            <path class="stream-arrowhead" d="M309 207 L324 212 L309 217 Z"/>
+          </g>
+          <g class="stream-wire" data-stream-wire="input">
+            <path id="stream-input-path" d="M88 307 H362 L480 292"/>
+            <path class="stream-arrowhead" d="M285 302 L300 307 L285 312 Z"/>
+          </g>
+          <g class="stream-wire" data-stream-wire="output">
+            <path id="stream-output-path" d="M524 278 H860"/>
+            <path class="stream-arrowhead" d="M746 273 L761 278 L746 283 Z"/>
+          </g>
+          <rect class="stream-generator" x="75" y="45" width="180" height="110"/>
+          <text class="stream-box-label" x="165" y="106" fill="#222" font-size="17">密钥流生成器</text>
+          <circle class="stream-xor" cx="502" cy="278" r="23"/>
+          <path class="stream-xor-mark" d="M487 278 H517 M502 263 V293"/>
+          <text class="stream-label" x="405" y="88">密钥</text>
+          <text class="stream-label" x="215" y="200">密钥流</text>
+          <text class="stream-label" x="425" y="207">k₁,k₂,…,k<tspan font-size="12" baseline-shift="sub">n</tspan></text>
+          <text class="stream-label" id="stream-input-caption" x="200" y="335">明文比特</text>
+          <text class="stream-label" id="stream-input-name" x="418" y="335">p₁,p₂,…,p<tspan font-size="12" baseline-shift="sub">n</tspan></text>
+          <text class="stream-label stream-equation-label" id="stream-output-name" x="695" y="261">p₁⊕k₁, p₂⊕k₂, …, p<tspan font-size="11" baseline-shift="sub">n</tspan>⊕k<tspan font-size="11" baseline-shift="sub">n</tspan></text>
+          <text class="stream-label" id="stream-output-caption" x="690" y="311">密文比特</text>
+          <text class="stream-accumulated" id="stream-accumulated" x="690" y="340"></text>
+          <g class="stream-token" id="stream-key-token" aria-hidden="true"><circle r="17"/><text y="7"></text></g>
+          <g class="stream-token" id="stream-input-token" aria-hidden="true"><circle r="17"/><text y="7"></text></g>
+          <g class="stream-token stream-result-token" id="stream-output-token" aria-hidden="true"><circle r="18"/><text y="7"></text></g>
+        </svg>
+      </figure>
+      <p class="des-source">图形结构参照所附教材图 4-2。0/1 是异或教学样例；显示的密钥流直接给定，不模拟真实流密码生成器。实际使用时生成器由密钥与 nonce 等参数驱动，同一密钥下不得重复使用相同 nonce。</p>
+    </div>
+    <footer class="des-footer">
+      <div class="des-progress"><span id="stream-time-now">00:00</span><input id="stream-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="stream-time-total">00:00</span></div>
+      <div class="des-controls">
+        <button type="button" data-stream-restart>重播</button>
+        <button type="button" data-stream-pause>暂停</button>
+        <button type="button" data-stream-mode>自动播放</button>
+        <label>速度 <select id="stream-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <button type="button" data-stream-prev>上一段</button>
+        <button type="button" data-stream-next>下一段</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo coa-demo" id="coa-demo" aria-labelledby="coa-demo-title" aria-describedby="coa-demo-description">
+  <div class="coa-shell">
+    <header class="coa-header">
+      <div><span class="coa-eyebrow">密码分析实验室 / COA</span><h2 id="coa-demo-title">只有密文，怎样读出原文？</h2></div>
+      <button class="coa-close" type="button" data-coa-close aria-label="关闭唯密文攻击演示">×</button>
+    </header>
+    <div class="coa-body">
+      <nav class="coa-cases" aria-label="选择案例"><button type="button" data-coa-case="0" aria-pressed="true"><span>01</span> 试完所有密钥</button><button type="button" data-coa-case="1" aria-pressed="false"><span>02</span> 找语言留下的规律</button></nav>
+      <p id="coa-demo-description" class="coa-premise">历史通信场景：旁听者截获英文电报，知道使用凯撒密码，却不知道位移和原文。</p>
+      <div class="coa-stage">
+        <svg id="coa-canvas" viewBox="0 0 1000 430" role="img" aria-labelledby="coa-visual-title coa-visual-desc">
+          <title id="coa-visual-title">从密文推断凯撒位移的连续演示</title><desc id="coa-visual-desc">先将密文字母按候选位移还原，再统计长密文字母频率，从最高频的 L 推测 E 并验证位移七。</desc>
+          <defs>
+            <clipPath id="coa-trial-clip"><rect x="490" y="120" width="455" height="237" rx="12"/></clipPath>
+            <clipPath id="coa-capture-clip"><rect x="65" y="55" width="870" height="90"/></clipPath>
+            <clipPath id="coa-follow-clip"><rect x="60" y="305" width="880" height="77"/></clipPath>
+            <clipPath id="coa-rail-clip"><rect x="136" y="185" width="728" height="102"/></clipPath>
+            <linearGradient id="coa-list-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbf9"/><stop offset=".22" stop-color="#fafbf9" stop-opacity="0"/><stop offset=".78" stop-color="#fafbf9" stop-opacity="0"/><stop offset="1" stop-color="#fafbf9"/></linearGradient>
+          </defs>
+          <g id="coa-brute-scene">
+            <text class="coa-label" x="65" y="36">截获的电报 · 唯一证据</text><text class="coa-cipher" x="65" y="80">PHHW DW QRRQ</text>
+            <text class="coa-label" x="650" y="36">可能的位移</text><text class="coa-number" x="650" y="80">26<tspan class="coa-small" dx="12">个（0—25）</tspan></text>
+            <line class="coa-rule" x1="65" y1="103" x2="935" y2="103"/>
+            <g id="coa-shift-machine">
+              <text class="coa-label" x="65" y="149">同一个位移，用在每一个字母上</text>
+              <g id="coa-letter-slots"></g>
+              <path class="coa-flow" d="M198 217 V252"/><path class="coa-flow" d="m193 247 5 6 5-6"/>
+              <text class="coa-blue-label" id="coa-shift-label" x="242" y="245">向左移 0 位</text>
+              <g id="coa-output-slots"></g>
+              <text class="coa-label" x="65" y="350">放大前四个字母，其余字母也同样移动。</text>
+            </g>
+            <g id="coa-trial-panel">
+              <rect class="coa-current-band" x="490" y="214" width="445" height="45" rx="7"/>
+              <g clip-path="url(#coa-trial-clip)"><g id="coa-trials"></g><rect x="490" y="120" width="455" height="237" fill="url(#coa-list-fade)" pointer-events="none"/></g>
+              <text class="coa-label" x="490" y="390" id="coa-trial-count">准备逐个尝试</text><text class="coa-blue-label" x="935" y="390" text-anchor="end" id="coa-readable"></text>
+            </g>
+            <g id="coa-brute-result"><rect x="65" y="365" width="390" height="43" rx="8" fill="#e9f2fb"/><text class="coa-result-text" x="83" y="393">k = 3 → MEET AT NOON</text></g>
+          </g>
+          <g id="coa-frequency-scene" opacity="0" visibility="hidden">
+            <g id="coa-capture-panel"><rect x="65" y="53" width="870" height="94" rx="8" fill="#192b3a"/><g clip-path="url(#coa-capture-clip)"><g id="coa-cipher-lines"></g></g><text class="coa-label" x="65" y="34">另一批电报 · 同一个未知位移加密</text><text class="coa-label" x="935" y="34" text-anchor="end" id="coa-captured-count">等待截获</text></g>
+            <g id="coa-chart"><text class="coa-label" x="65" y="181">密文字母出现次数</text><text class="coa-label" x="935" y="181" text-anchor="end" id="coa-letter-total">尚未统计</text><line class="coa-rule" x1="65" y1="350" x2="935" y2="350"/><g id="coa-bars"></g><text class="coa-note" x="65" y="407">凯撒替换改变了字母，却保留了每个字母出现的次数。</text></g>
+            <g id="coa-flying-letters" aria-hidden="true"></g>
+            <text id="coa-peak-flight" class="coa-number" x="453" y="374" opacity="0">L</text>
+            <g id="coa-align" opacity="0"><text class="coa-label" x="65" y="47">统计证据</text><text id="coa-statistical-peak" class="coa-number" x="65" y="83">L<tspan class="coa-small" dx="14">67 次 · 本样本最多</tspan></text><text class="coa-label" x="555" y="47">语言知识（不是已知明文）</text><text class="coa-number" x="555" y="83">E<tspan class="coa-small" dx="14">英语中通常较常见</tspan></text>
+              <text class="coa-label" x="65" y="161">试着让密文 L 对齐明文 E，看需要移动多少格。</text>
+              <rect x="248" y="184" width="28" height="104" rx="5" fill="#dcecfb"/>
+              <g clip-path="url(#coa-rail-clip)"><g id="coa-cipher-rail"></g><g id="coa-plain-rail"></g></g>
+              <text class="coa-small" x="65" y="214">密文</text><text class="coa-small" x="65" y="271">明文</text><text class="coa-blue-label" x="262" y="317" text-anchor="middle">E 的位置</text>
+              <g id="coa-shift-proof"><text class="coa-proof" x="500" y="366" text-anchor="middle">L(11) − E(4) = 7</text><text class="coa-note" x="500" y="402" text-anchor="middle">字母从 A = 0 编号。7 是候选，还需要用整段文字验证。</text></g>
+            </g>
+            <g id="coa-decode" opacity="0"><text class="coa-label" x="65" y="44">用刚推得的候选位移，检查是否真的读得通</text><text class="coa-number" x="65" y="87">k = 7<tspan class="coa-small" dx="20">密文字母逐个向左移 7 位</tspan></text><text class="coa-label" x="65" y="142">截获的第一行</text><g id="coa-decode-cipher"></g><path class="coa-flow" d="M499 195 V225 m-5-5 5 6 5-6"/><text class="coa-label" x="65" y="250">尝试还原</text><g id="coa-decode-plain"></g><g clip-path="url(#coa-follow-clip)"><g id="coa-follow-lines"></g></g><text class="coa-verdict" id="coa-verdict" x="65" y="407">16 行都能连贯阅读，支持位移 7；频率线索得到了检验。</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="coa-guidance"><span id="coa-step-index">观察目标</span><p id="coa-step-description" aria-live="polite">不知道原文也能尝试解密：看字母如何移动，再判断哪条结果读得通。</p></div>
+    </div>
+    <footer class="rsa-demo-footer">
+      <div class="rsa-timeline"><span id="coa-time-now">00:00</span><input id="coa-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="coa-time-total">00:00</span></div>
+      <div class="rsa-demo-controls"><button type="button" data-coa-restart>重播</button><button type="button" data-coa-pause>暂停</button><button class="rsa-mode-toggle" type="button" data-coa-mode aria-label="当前模式：自动播放；点击切换到手动逐段">自动播放</button><label class="rsa-speed-control">速度 <select id="coa-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label><button type="button" data-coa-prev>上一段</button><button type="button" data-coa-next>下一段</button></div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo kpa-demo" id="kpa-demo" aria-labelledby="kpa-demo-title" aria-describedby="kpa-demo-description">
+  <div class="kpa-shell">
+    <header class="kpa-header">
+      <div><span class="kpa-eyebrow">密码分析实验室 / 已知明文攻击</span><h2 id="kpa-demo-title">一张公开图片，怎样帮助打开加密备份？</h2></div>
+      <button type="button" data-kpa-close aria-label="关闭演示">×</button>
+    </header>
+    <nav class="kpa-chapters" aria-label="演示章节">
+      <button type="button" data-kpa-chapter="0">01 已有条件</button><button type="button" data-kpa-chapter="1">02 ZIP 目录</button><button type="button" data-kpa-chapter="2">03 公开图片</button><button type="button" data-kpa-chapter="3">04 明密文对</button><button type="button" data-kpa-chapter="4">05 局部密钥流</button><button type="button" data-kpa-chapter="5">06 算法缺陷</button><button type="button" data-kpa-chapter="6">07 读取源码</button>
+    </nav>
+    <div class="kpa-body">
+      <div class="kpa-heading"><div><span id="kpa-stage-kicker">目标 · 读取加密源码</span><h3 id="kpa-stage-title">攻击者拿到备份 ZIP，却不知道密码。</h3></div><span id="kpa-focus">先认清已有资产</span></div>
+      <div id="kpa-demo-description" class="kpa-assumptions"><span>旧式 ZipCrypto</span><span>文件目录未加密</span><span>图片与源码共用密码</span><span>教学假设：图片不再压缩</span></div>
+      <div class="kpa-stage">
+        <svg id="kpa-canvas" viewBox="0 0 1100 420" role="img" aria-label="从公开图片建立明密文对，再利用旧式 ZipCrypto 弱点读取源码的动画">
+          <defs><clipPath id="kpa-source-clip"><rect id="kpa-source-reveal" x="735" y="145" width="0" height="170"/></clipPath></defs>
+          <g id="kpa-overview">
+            <g id="kpa-archive"><rect class="kpa-box" x="35" y="25" width="420" height="335" rx="15"/><text class="kpa-big" x="60" y="65">backup.zip</text><text class="kpa-small" x="60" y="92">攻击者已有副本 · 密码未知</text><line class="kpa-line" x1="60" y1="110" x2="430" y2="110"/>
+              <g id="kpa-directory"><text class="kpa-label" x="60" y="143">目录可读</text><text class="kpa-small" x="260" y="143">内容仍然加密</text>
+              <rect class="kpa-file" x="60" y="158" width="370" height="70" rx="9"/><text class="kpa-medium" x="80" y="187">logo.tif</text><text class="kpa-small" x="80" y="210">TIFF 图片</text><text class="kpa-blue" x="285" y="198">CRC-32 可见</text>
+              <rect class="kpa-file" x="60" y="240" width="370" height="70" rx="9"/><text class="kpa-medium" x="80" y="271">源码文件</text><text class="kpa-small" x="80" y="294">从未公开 · 攻击目标</text><g id="kpa-source-lock" transform="translate(378 266)"><path class="kpa-lock" d="M-8 0v-7a8 8 0 0 1 16 0v7M-12 0h24v19h-24z"/></g></g>
+              <rect id="kpa-scan" x="55" y="154" width="380" height="3" rx="2" fill="#2287cf"/>
+            </g>
+            <g id="kpa-website"><rect class="kpa-box" x="650" y="25" width="410" height="220" rx="15"/><text class="kpa-big" x="675" y="65">公司官网</text><text class="kpa-small" x="675" y="92">公开下载 · 无需密码</text><g id="kpa-web-image" transform="translate(685 120)"><rect width="80" height="80" rx="10" fill="#e5f2fc" stroke="#8ebfe0"/><path d="M12 61l19-24 15 14 13-19 10 29z" fill="#58a1cb"/><circle cx="28" cy="23" r="8" fill="#92c6e2"/></g><text class="kpa-medium" x="790" y="145">logo.tif</text><text class="kpa-small" x="790" y="176">可下载的原始图片</text></g>
+            <path id="kpa-download-path" class="kpa-wire" d="M685 205 Q550 340 385 210"/>
+            <g id="kpa-image-flight"><rect x="-37" y="-26" width="74" height="52" rx="8" fill="#e5f2fc" stroke="#2182cf"/><text x="0" y="7" text-anchor="middle" class="kpa-blue">图片 P</text></g>
+            <g id="kpa-crc-match"><rect x="530" y="290" width="530" height="70" rx="12" fill="#eaf5ff"/><text class="kpa-medium" x="552" y="318">CRC-32 相符 → 找到候选图片</text><text class="kpa-small" x="552" y="344">教学假设：两份图片原始字节完全相同</text></g>
+            <text id="kpa-overview-note" class="kpa-note" x="550" y="402" text-anchor="middle">ZIP 是容器；能读目录，不等于能读里面的文件。</text>
+          </g>
+          <g id="kpa-pair-scene" visibility="hidden">
+            <text class="kpa-label" x="45" y="35">来自官网的图片 P</text><text class="kpa-label" x="45" y="126">来自 ZIP 的图片密文 C</text>
+            <g id="kpa-header-block"><rect class="kpa-file" x="45" y="150" width="135" height="49" rx="8"/><text class="kpa-small" x="112" y="179" text-anchor="middle">12 字节加密头</text></g>
+            <g id="kpa-byte-rows"></g>
+            <g id="kpa-align-guide"><path class="kpa-wire" d="M281 99v54M371 99v54M461 99v54M551 99v54"/><text class="kpa-small" x="660" y="184">跳过加密头，按相同位置对齐</text></g>
+            <g id="kpa-xor-node"><path class="kpa-wire" d="M583 77C650 77 650 180 650 244M583 175C610 175 610 235 628.08 253.08M681 275H978"/><circle id="kpa-xor-glow" cx="650" cy="275" r="45" fill="#53aaff" opacity="0"/><circle class="kpa-xor-circle" cx="650" cy="275" r="31"/><path d="M635 275h30M650 260v30" stroke="#2575af" stroke-width="3"/><text class="kpa-small" x="650" y="334" text-anchor="middle">逐字节 XOR</text></g>
+            <g id="kpa-output-row"></g><g id="kpa-byte-flights"></g>
+            <text id="kpa-pair-note" class="kpa-note" x="550" y="402" text-anchor="middle">Stored：图片不再压缩，原始字节才能直接对应密文。</text>
+          </g>
+          <g id="kpa-state-scene" visibility="hidden">
+            <text class="kpa-label" x="45" y="32">更多已知字节持续提供约束</text><g id="kpa-state-bytes"></g>
+            <path class="kpa-wire" d="M285 180H380M720 180H815"/>
+            <g id="kpa-state-machine"><rect class="kpa-box" x="380" y="80" width="340" height="245" rx="14"/><text class="kpa-medium" x="550" y="115" text-anchor="middle">ZipCrypto 的内部状态</text><text class="kpa-small" x="550" y="146" text-anchor="middle">3 × 32 位 · 随明文字节更新</text><g id="kpa-candidates"></g><text id="kpa-candidate-note" class="kpa-blue" x="550" y="298" text-anchor="middle">筛除与已知字节不相容的状态</text></g>
+            <g id="kpa-recovered"><rect x="815" y="125" width="235" height="130" rx="12" fill="#e5f2fc" stroke="#69a9d8"/><text class="kpa-medium" x="932" y="163" text-anchor="middle">恢复内部状态</text><text class="kpa-mono" x="932" y="200" text-anchor="middle">K₀  K₁  K₂</text><text class="kpa-small" x="932" y="231" text-anchor="middle">获得解密能力</text></g>
+            <g id="kpa-state-packet"><circle r="16" fill="#2182cf"/><text y="6" text-anchor="middle" fill="white">Sᵢ</text></g>
+            <text class="kpa-note" x="550" y="365" text-anchor="middle">Biham–Kocher 攻击利用旧算法的状态递推与输出弱点。</text><text class="kpa-small" x="550" y="399" text-anchor="middle">状态筛选为过程示意；bkcrack 需要至少 12 个已知字节，其中 8 个连续。</text>
+          </g>
+          <g id="kpa-unlock-scene" visibility="hidden">
+            <g id="kpa-key-origin"><rect class="kpa-box" x="45" y="85" width="310" height="230" rx="14"/><text class="kpa-medium" x="200" y="126" text-anchor="middle">从图片恢复的状态</text><text class="kpa-mono" x="200" y="180" text-anchor="middle">K₀  K₁  K₂</text><text class="kpa-small" x="200" y="227" text-anchor="middle">同一个 ZIP 密码</text><text class="kpa-small" x="200" y="264" text-anchor="middle">原始密码仍然未知</text></g>
+            <path class="kpa-wire" d="M355 200H685"/><g id="kpa-key-flight"><rect x="-60" y="-22" width="120" height="44" rx="9" fill="#2182cf"/><text y="7" text-anchor="middle" fill="white">内部状态</text></g>
+            <rect class="kpa-box" x="685" y="60" width="365" height="280" rx="14"/><text class="kpa-medium" x="710" y="100">此前未知的源码文件（示意）</text><g id="kpa-cipher-source"></g><g clip-path="url(#kpa-source-clip)" id="kpa-plain-source"></g><line id="kpa-decrypt-scan" x1="735" y1="140" x2="735" y2="315" stroke="#2182cf" stroke-width="3"/>
+            <text id="kpa-secret-status" class="kpa-blue" x="867" y="375" text-anchor="middle">源码仍加密</text><text class="kpa-note" x="550" y="411" text-anchor="middle">公开图片是线索；此前不知道的源码才是攻击目标。</text>
+          </g>
+          <g id="kpa-state-bridge" aria-hidden="true"></g>
+        </svg>
+      </div>
+      <div class="kpa-caption-bar"><span id="kpa-caption-index">01 / 07</span><p id="kpa-caption">攻击者此前取得加密备份的副本。目标是源码；他不知道密码，也没有源码明文。</p></div>
+      <p class="kpa-source">史实来自《The Art of Intrusion》；“图片不再压缩”等是教学假设。<a href="https://www.cs.columbia.edu/~suman/security_1/crypto_summary.pdf" target="_blank" rel="noopener noreferrer">案例讲义</a> · <a href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT" target="_blank" rel="noopener noreferrer">ZIP 格式规范</a> · <a href="https://github.com/kimci86/bkcrack" target="_blank" rel="noopener noreferrer">ZipCrypto 攻击说明</a></p>
+    </div>
+    <footer class="rsa-demo-footer">
+      <div class="rsa-timeline"><span id="kpa-time-now">00:00</span><input id="kpa-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="kpa-time-total">00:00</span></div>
+      <div class="rsa-demo-controls"><button type="button" data-kpa-restart>重播</button><button type="button" data-kpa-pause>暂停</button><button class="rsa-mode-toggle" type="button" data-kpa-mode aria-label="当前模式：自动播放；点击切换到手动逐段">自动播放</button><label class="rsa-speed-control">速度 <select id="kpa-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label><button type="button" data-kpa-prev>上一段</button><button type="button" data-kpa-next>下一段</button></div>
+    </footer>
+    <p class="kpa-visually-hidden" id="kpa-announcement" aria-live="polite"></p>
+  </div>
+</dialog>
+<dialog class="des-demo cpa-demo" id="cpa-demo" aria-labelledby="cpa-demo-title" aria-describedby="cpa-demo-description">
+  <div class="cpa-shell">
+    <header class="cpa-header">
+      <div><span class="cpa-eyebrow">密码分析实验室 / 选择明文攻击</span><h2 id="cpa-demo-title">为什么主动加密 AAAAA，就能恢复密钥？</h2></div>
+      <button type="button" data-cpa-close aria-label="关闭选择明文攻击演示">×</button>
+    </header>
+    <nav class="cpa-chapters" aria-label="演示步骤">
+      <button type="button" data-cpa-chapter="0">01 攻击条件</button><button type="button" data-cpa-chapter="1">02 加密规则</button><button type="button" data-cpa-chapter="2">03 选择输入</button><button type="button" data-cpa-chapter="3">04 获得密文</button><button type="button" data-cpa-chapter="4">05 恢复密钥</button><button type="button" data-cpa-chapter="5">06 解开消息</button><button type="button" data-cpa-chapter="6">07 回看定义</button>
+    </nav>
+    <div class="cpa-body">
+      <div class="cpa-heading"><span id="cpa-step-index">01 / 07</span><h3 id="cpa-stage-title">截获一条密文，目标是读出原文。</h3></div>
+      <p class="cpa-assumptions" id="cpa-demo-description">教学条件：维吉尼亚密码 · 密钥长度为 5 · 每条消息从密钥首位开始 · 查询与目标消息共用密钥</p>
+      <div class="cpa-evidence" aria-label="攻击者当前掌握的信息"><div><span>截获的目标密文</span><strong>LXFOPV EF RNHR</strong></div><div><span id="cpa-key-label">尚不知道的密钥</span><strong id="cpa-known-key">? ? ? ? ?</strong></div><p>攻击者可提交自选明文，<br>取得系统返回的密文。</p></div>
+      <div class="cpa-stage">
+        <svg id="cpa-canvas" viewBox="0 0 1100 350" role="img" aria-labelledby="cpa-visual-title cpa-visual-desc">
+          <title id="cpa-visual-title">用全 A 明文恢复维吉尼亚密钥</title><desc id="cpa-visual-desc">攻击者选择 AAAAA，系统返回 LEMON。由于 A 的数值为零，返回的五个密文字母就是密钥，再用密钥解开目标消息。</desc>
+          <defs><marker id="cpa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#80a6bf" stroke-width="1.5"/></marker></defs>
+          <g id="cpa-setup-scene">
+            <rect class="cpa-card" x="65" y="45" width="405" height="225" rx="14"/><text class="cpa-label" x="90" y="83">攻击者已经拿到</text><text class="cpa-large cpa-cipher" x="90" y="135">LXFOPV EF RNHR</text><text class="cpa-note" x="90" y="179">原文未知，密钥也未知。</text><text class="cpa-note" x="90" y="220">目标：读出这条消息。</text>
+            <path class="cpa-wire" d="M490 155H605"/>
+            <rect class="cpa-card" x="630" y="45" width="405" height="225" rx="14"/><text class="cpa-label" x="655" y="83">额外拥有的能力</text><text class="cpa-large" x="655" y="131">请求系统加密自选内容</text><text class="cpa-note" x="655" y="179">输入由攻击者决定。</text><text class="cpa-note" x="655" y="220">系统保管密钥，只返回密文。</text>
+            <text class="cpa-note" x="550" y="322" text-anchor="middle">接下来观察：怎样选输入，才能让输出暴露密钥？</text>
+          </g>
+          <g id="cpa-rule-scene" visibility="hidden">
+            <text class="cpa-label" x="65" y="43">先把字母编号</text><g id="cpa-alphabet"></g>
+            <g id="cpa-rule-equation"><rect class="cpa-card" x="145" y="139" width="810" height="96" rx="13"/><text class="cpa-equation" x="550" y="198" text-anchor="middle">Cᵢ = (Pᵢ + Kᵢ) mod 26</text><text class="cpa-note" x="550" y="273" text-anchor="middle">Pᵢ 是明文字母的数值；Kᵢ 是当前位置的密钥数值；Cᵢ 是密文数值。</text><text class="cpa-note" x="550" y="314" text-anchor="middle">mod 26 表示超过 Z 后，从 A 重新计数；五个密钥字母循环使用。</text></g>
+          </g>
+          <g id="cpa-query-scene" visibility="hidden">
+            <rect class="cpa-card" x="45" y="60" width="300" height="225" rx="13"/><text class="cpa-label" x="70" y="99">攻击者 · 自选明文</text><g id="cpa-input-cells"></g><text class="cpa-note" x="70" y="251">五个 A 的数值都是 0。</text>
+            <rect class="cpa-machine" x="420" y="60" width="260" height="225" rx="13"/><text class="cpa-label" x="550" y="100" text-anchor="middle">加密系统</text><text class="cpa-large" x="550" y="151" text-anchor="middle">维吉尼亚</text><text class="cpa-note" x="550" y="194" text-anchor="middle">密钥由系统保管</text><text class="cpa-mono" x="550" y="247" text-anchor="middle">? ? ? ? ?</text>
+            <rect class="cpa-card" x="755" y="60" width="300" height="225" rx="13"/><text class="cpa-label" x="780" y="99">攻击者 · 收到密文</text><g id="cpa-return-cells"></g><text class="cpa-note" id="cpa-return-note" x="780" y="251">等待提交请求。</text>
+            <path class="cpa-wire" d="M350 166H409"/><path class="cpa-wire" d="M689 166H746"/>
+            <path class="cpa-wire" id="cpa-request-route" d="M195 60V28H550V52"/><path class="cpa-wire" id="cpa-response-route" d="M550 60V28H905V52"/>
+            <g id="cpa-request-packet"><rect x="-73" y="-23" width="146" height="46" rx="8"/><text class="cpa-mono" y="8" text-anchor="middle">AAAAA</text></g>
+            <g id="cpa-response-packet"><rect x="-73" y="-23" width="146" height="46" rx="8"/><text class="cpa-mono" y="8" text-anchor="middle">LEMON</text></g>
+            <text class="cpa-note" x="550" y="327" text-anchor="middle" id="cpa-query-note">选择 A 的原因：在加密加法中，0 不改变密钥数值。</text>
+          </g>
+          <g id="cpa-recover-scene" visibility="hidden">
+            <text class="cpa-label" x="45" y="69">自选明文 P</text><text class="cpa-label" x="45" y="143">返回密文 C</text><text class="cpa-label cpa-key" x="45" y="234">推得密钥 K</text><g id="cpa-recovery-columns"></g>
+            <rect class="cpa-formula-bg" x="160" y="278" width="780" height="52" rx="10"/><text class="cpa-equation" id="cpa-recovery-formula" x="550" y="312" text-anchor="middle">Cᵢ = (0 + Kᵢ) mod 26 → Kᵢ = Cᵢ</text>
+          </g>
+          <g id="cpa-decrypt-scene" visibility="hidden">
+            <text class="cpa-label" x="25" y="62">目标密文 C</text><text class="cpa-label cpa-key" x="25" y="131">重复密钥 K</text><text class="cpa-label" x="25" y="200">恢复明文 P</text><g id="cpa-decrypt-columns"></g>
+            <text class="cpa-equation" id="cpa-decrypt-formula" x="550" y="267" text-anchor="middle">Pᵢ = (Cᵢ − Kᵢ + 26) mod 26</text><text class="cpa-large cpa-result" id="cpa-plaintext" x="550" y="322" text-anchor="middle">ATTACK AT DAWN</text>
+          </g>
+          <g id="cpa-summary-scene" visibility="hidden">
+            <g id="cpa-summary-items"></g><text class="cpa-equation" x="550" y="256" text-anchor="middle">主动选择明文 → 获得对应密文 → 推断秘密</text><text class="cpa-note" x="550" y="308" text-anchor="middle">CPA 描述攻击者的能力；本例的维吉尼亚密码在这种能力下泄露了密钥。</text>
+          </g>
+        </svg>
+      </div>
+      <div class="cpa-caption"><span id="cpa-caption-label">观察目标</span><p id="cpa-caption" aria-live="polite">先认清攻击者知道什么、能做什么，再决定如何选择明文。</p></div>
+      <p class="cpa-footnote">A = 0，B = 1，…，Z = 25；本演示只对英文字母加密，空格保留且不占密钥位置。示例密钥仅用于教学。</p>
+    </div>
+    <footer class="rsa-demo-footer">
+      <div class="rsa-timeline"><span id="cpa-time-now">00:00</span><input id="cpa-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="cpa-time-total">01:19</span></div>
+      <div class="rsa-demo-controls"><button type="button" data-cpa-restart>重播</button><button type="button" data-cpa-pause>暂停</button><button class="rsa-mode-toggle" type="button" data-cpa-mode>自动播放</button><label class="rsa-speed-control">速度 <select id="cpa-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label><button type="button" data-cpa-prev>上一段</button><button type="button" data-cpa-next>下一段</button></div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo cca-demo" id="cca-demo" aria-labelledby="cca-demo-title" aria-describedby="cca-description">
+  <div class="cca-shell">
+    <header class="cca-header"><div><span class="cca-eyebrow">密码分析实验室 / 选择密文攻击</span><h2 id="cca-demo-title">Bleichenbacher / ROBOT：从服务器反馈到解密</h2></div><button type="button" data-cca-close aria-label="关闭选择密文攻击演示">×</button></header>
+    <nav class="cca-chapters" aria-label="演示步骤"><button data-cca-chapter="0" type="button">01 银行登录</button><button data-cca-chapter="1" type="button">02 格式反馈</button><button data-cca-chapter="2" type="button">03 反复探测</button><button data-cca-chapter="3" type="button">04 为何有效</button><button data-cca-chapter="4" type="button">05 恢复秘密</button><button data-cca-chapter="5" type="button">06 真实漏洞</button><button data-cca-chapter="6" type="button">07 理解 CCA</button></nav>
+    <div class="cca-body">
+      <div class="cca-heading"><span id="cca-step">01 / 07</span><h3 id="cca-title">Alice 正在通过 HTTPS 登录银行网站。</h3></div>
+      <p class="cca-premises" id="cca-description">教学场景：银行使用旧式 TLS RSA 密钥交换，且填充检查会泄露可区分的反馈。Eve 能监听流量，也能主动连接同一服务器。</p>
+      <div class="cca-viewport"><svg id="cca-canvas" viewBox="0 0 1100 530" role="img" aria-label="攻击者构造密文，利用服务器的格式反馈，逐步恢复连接秘密" aria-describedby="cca-svg-desc">
+        <desc id="cca-svg-desc">Alice 用银行服务器的 RSA 公钥加密连接秘密。Eve 截获密文后，独立提交修改后的密文，根据填充检查的外部反馈调整下一次查询，最终可能恢复秘密并解密录下的通信。服务器没有返回明文，RSA 私钥也没有被取走。</desc>
+        <defs><marker id="cca-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#8cabc3"/></marker><marker id="cca-return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#b07b59"/></marker><clipPath id="cca-plaintext-clip"><rect id="cca-plaintext-reveal" x="757" y="390" width="0" height="45"/></clipPath><clipPath id="cca-cipher-clip"><rect id="cca-cipher-cover" x="757" y="390" width="264" height="45"/></clipPath></defs>
+        <g id="cca-topology">
+          <rect class="cca-card" x="30" y="22" width="240" height="190" rx="13"/><text class="cca-role" x="50" y="58">Alice · 用户浏览器</text><text class="cca-note" x="50" y="91">生成随机的连接秘密</text><rect class="cca-chip" x="50" y="110" width="200" height="42" rx="7"/><text class="cca-mono" x="150" y="137" text-anchor="middle">秘密 → RSA → C</text><text class="cca-small" x="50" y="185">用银行的公钥加密后发送</text>
+          <rect class="cca-attacker" x="355" y="22" width="310" height="190" rx="13"/><text class="cca-role" x="375" y="58">Eve · 攻击者</text><text class="cca-small" x="375" y="89">监听目标通信；另建自己的连接</text><rect class="cca-chip" x="375" y="110" width="270" height="42" rx="7"/><text class="cca-mono" id="cca-target" x="510" y="137" text-anchor="middle">等待截获 C</text><text class="cca-note" id="cca-secret-status" x="375" y="183">连接秘密：未知</text>
+          <rect class="cca-card" x="790" y="22" width="280" height="190" rx="13"/><text class="cca-role" x="810" y="58">Bob · 银行服务器</text><text class="cca-small" x="810" y="87">只有这里持有 RSA 私钥</text><rect class="cca-machine" x="810" y="105" width="240" height="43" rx="7"/><text class="cca-note" x="930" y="133" text-anchor="middle">私钥解密</text><path class="cca-wire" d="M930 148V166"/><rect class="cca-machine" id="cca-format-check" x="810" y="166" width="240" height="36" rx="7"/><text class="cca-small" x="930" y="190" text-anchor="middle">检查 PKCS#1 v1.5 格式</text>
+          <g id="cca-normal-flow"><path class="cca-route" id="cca-normal-route" d="M150 212V254H930V212"/><path class="cca-route cca-copy-route" id="cca-copy-route" d="M510 254V212"/><text class="cca-small" x="530" y="282" text-anchor="middle">Alice → Bob 的正常握手；Eve 只记录链路上的副本。</text></g>
+          <g id="cca-query-flow"><path class="cca-route" id="cca-request-route" d="M665 126H790"/><path class="cca-route" id="cca-response-route" d="M790 184H665"/><text class="cca-lane-label" x="727" y="101" text-anchor="middle">提交密文</text><text class="cca-lane-label cca-return-label" x="727" y="235" text-anchor="middle">观察反馈</text></g>
+          <g id="cca-normal-packet" class="cca-packet"><rect x="-28" y="-18" width="56" height="36" rx="7"/><text class="cca-mono" y="7" text-anchor="middle">C</text></g>
+          <g id="cca-copy-packet" class="cca-packet"><rect x="-28" y="-18" width="56" height="36" rx="7"/><text class="cca-mono" y="7" text-anchor="middle">C</text></g>
+          <g id="cca-request-packet" class="cca-packet"><rect x="-28" y="-18" width="56" height="36" rx="7"/><text class="cca-mono" id="cca-request-label" y="7" text-anchor="middle">C₁</text></g>
+          <g id="cca-response-packet" class="cca-packet"><rect id="cca-response-bg" x="-46" y="-18" width="92" height="36" rx="7"/><text class="cca-small" id="cca-response-label" y="6" text-anchor="middle">提前断开</text></g>
+        </g>
+        <g data-cca-panel="0"><text class="cca-panel-title" x="120" y="333">目标：读出 Alice 此前发出的登录信息</text><g id="cca-recorded"><rect class="cca-record" x="120" y="359" width="860" height="83" rx="12"/><text class="cca-note" x="145" y="389">Eve 录下的内容</text><text class="cca-mono" x="145" y="421">握手密文 C  +  ▒▒▒▒ ▒▒▒▒ ▒▒▒▒</text><text class="cca-note" x="120" y="486">有密文、有公钥，仍不能直接解密：Eve 没有银行的私钥。</text></g></g>
+        <g data-cca-panel="1" visibility="hidden"><text class="cca-panel-title" x="120" y="294">漏洞出在解密后的处理：不同情况留下不同表现</text><g id="cca-invalid"><rect class="cca-failure" x="120" y="319" width="410" height="105" rx="11"/><text class="cca-note" x="142" y="350">填充格式错误</text><text class="cca-large" x="142" y="388">提前断开 / 不同报错</text><text class="cca-small" x="142" y="411">Eve 可以从连接外部观察到</text></g><g id="cca-valid"><rect class="cca-highlight" x="550" y="319" width="430" height="105" rx="11"/><text class="cca-note" x="572" y="350">填充格式正确</text><text class="cca-large" x="572" y="388">继续处理，随后才失败</text><text class="cca-small" x="572" y="411">通过填充不等于整个握手成功</text></g><g id="cca-oracle"><text class="cca-note" x="550" y="464" text-anchor="middle">能区分两种表现，就能判断填充是否正确。</text><text class="cca-small" x="550" y="500" text-anchor="middle">这称为“填充预言机”：只提供判断，不直接返回明文。</text></g></g>
+        <g data-cca-panel="2" visibility="hidden"><text class="cca-panel-title" x="120" y="294">保留原始 C，反复构造新的密文</text><g id="cca-loop-steps"><rect class="cca-highlight" x="120" y="315" width="238" height="59" rx="9"/><text class="cca-note" x="239" y="351" text-anchor="middle">构造 C₁、C₂、…</text><path class="cca-wire" d="M358 344H427"/><rect class="cca-card" x="427" y="315" width="215" height="59" rx="9"/><text class="cca-note" x="534" y="351" text-anchor="middle">放入自己的握手</text><path class="cca-wire" d="M642 344H710"/><rect class="cca-card" x="710" y="315" width="270" height="59" rx="9"/><text class="cca-note" x="845" y="351" text-anchor="middle">观察 Bob 的响应</text><path class="cca-feedback-loop" id="cca-feedback-loop" d="M845 374V396H239V374"/><text class="cca-small" x="550" y="419" text-anchor="middle">根据上一次反馈，决定下一次提交什么。</text></g><rect class="cca-track" x="120" y="443" width="860" height="25" rx="7"/><rect id="cca-candidates" x="120" y="443" width="860" height="25" rx="7"/><text class="cca-small" id="cca-range-note" x="120" y="498">原始明文的可能范围；每个有效约束排除一部分可能。</text></g>
+        <g data-cca-panel="3" visibility="hidden"><text class="cca-panel-title" x="120" y="294">为什么修改密文，能得到关于原始秘密的线索？</text><g id="cca-equation-original"><text class="cca-small" x="120" y="337">原始密文</text><text class="cca-equation" x="345" y="339">C = Mᵉ mod N</text></g><g id="cca-equation-chosen"><text class="cca-small" x="120" y="390">Eve 选一个数 s</text><text class="cca-equation" x="345" y="392">C′ = C × sᵉ mod N</text></g><g id="cca-equation-related"><text class="cca-small" x="120" y="443">Bob 解密得到</text><text class="cca-equation" x="345" y="445">M′ = M × s mod N</text></g><text class="cca-small" x="120" y="484">M 是包含填充的原始秘密块；(N, e) 是公钥。mod N 表示取除以 N 的余数。</text><text class="cca-note" id="cca-math-result" x="120" y="518">Eve 不知道 M，却能让反馈对 M 施加约束。</text></g>
+        <g data-cca-panel="4" visibility="hidden"><text class="cca-panel-title" x="120" y="294">大量查询积累线索，最终可能恢复连接秘密</text><g id="cca-recovered"><rect class="cca-highlight" x="120" y="353" width="235" height="91" rx="11"/><text class="cca-note" x="237" y="388" text-anchor="middle">Alice 的连接秘密</text><text class="cca-small" x="237" y="422" text-anchor="middle">原本不知道的内容</text></g><path class="cca-wire" d="M355 399H415"/><path class="cca-wire" d="M675 399H735"/><g id="cca-session-key"><rect class="cca-card" x="415" y="353" width="260" height="91" rx="11"/><text class="cca-note" x="545" y="388" text-anchor="middle">生成本次通信的密钥</text><text class="cca-small" x="545" y="422" text-anchor="middle">协议内部细节从略</text></g><rect class="cca-record" x="735" y="353" width="285" height="91" rx="11"/><text class="cca-note" x="757" y="383">已录下的数据</text><text class="cca-mono" id="cca-record-cipher" clip-path="url(#cca-cipher-clip)" x="757" y="420">▒▒▒▒ ▒▒▒▒</text><text class="cca-note" clip-path="url(#cca-plaintext-clip)" x="757" y="414">登录请求（示意）</text><g id="cca-key-flight" class="cca-packet"><rect x="-31" y="-17" width="62" height="34" rx="7"/><text class="cca-small" y="6" text-anchor="middle">密钥</text></g><text class="cca-note" x="120" y="492">Bob 没有返回解密出的秘密，RSA 私钥也始终没有被取走。</text></g>
+        <g data-cca-panel="5" visibility="hidden"><text class="cca-panel-title" x="120" y="294">真实案例：漏洞在互联网服务中再次出现</text><path class="cca-history-line" id="cca-history-line" d="M185 350H930"/><g id="cca-history-1998"><circle cx="185" cy="350" r="8"/><text class="cca-mono" x="185" y="328" text-anchor="middle">1998</text><text class="cca-note" x="185" y="388" text-anchor="middle">Bleichenbacher</text></g><g id="cca-history-2017"><circle cx="550" cy="350" r="8"/><text class="cca-mono" x="550" y="328" text-anchor="middle">2017</text><text class="cca-note" x="550" y="388" text-anchor="middle">ROBOT 披露</text></g><g id="cca-history-2018"><circle cx="930" cy="350" r="8"/><text class="cca-mono" x="930" y="328" text-anchor="middle">2018</text><text class="cca-note" x="930" y="388" text-anchor="middle">USENIX Security</text></g><text class="cca-note" id="cca-history-signal" x="120" y="445">不同报错、TCP Reset、超时，都曾成为判断信号。</text><text class="cca-small" x="120" y="481">2017 年研究中，F5、Citrix、Cisco、IBM 等实现受影响。</text><text class="cca-small" x="120" y="513">研究者还用 facebook.com 服务器完成签名，未取得私钥。</text></g>
+        <g data-cca-panel="6" visibility="hidden"><text class="cca-panel-title" x="120" y="294">“选择密文”指的是攻击者多出的这种能力</text><g id="cca-summary-passive"><rect class="cca-record" x="120" y="317" width="345" height="121" rx="11"/><text class="cca-note" x="142" y="350">只有被动监听</text><text class="cca-large" x="142" y="388">取得密文 C</text><text class="cca-small" x="142" y="420">仅靠观察，不能直接解密</text></g><g id="cca-summary-active"><rect class="cca-highlight" x="485" y="317" width="495" height="121" rx="11"/><text class="cca-note" x="507" y="350">选择密文攻击</text><text class="cca-large" x="507" y="388">主动提交密文，利用解密反馈</text><text class="cca-small" x="507" y="420">再根据反馈调整下一次查询</text></g><text class="cca-note" id="cca-summary-takeaway" x="120" y="477">少量信息 × 大量自适应查询 → 可能恢复完整秘密。</text><text class="cca-small" x="120" y="513">防护：避免可区分的失败行为；TLS 1.3 已移除这里使用的 RSA 密钥交换。</text></g>
+      </svg></div>
+      <div class="cca-caption"><span id="cca-caption-label">场景</span><p id="cca-caption">先认清 Alice、Bob、Eve，以及 Eve 知道什么、能做什么。</p></div>
+      <p class="cca-sources">过程示意：省略真实大整数与大量查询，范围带不表示实际比例或查询次数。依据：<a href="https://robotattack.org/" target="_blank" rel="noopener">ROBOT 研究</a> · <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/bock" target="_blank" rel="noopener">USENIX Security 2018</a> · <a href="https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4.7.1" target="_blank" rel="noopener">TLS 规范</a></p>
+    </div>
+    <footer class="rsa-demo-footer"><div class="rsa-timeline"><span id="cca-time-now">00:00</span><input id="cca-scrubber" type="range" min="0" max="1000" value="0" aria-label="CCA 演示进度"><span id="cca-time-total">01:48</span></div><div class="rsa-demo-controls"><button type="button" data-cca-restart>重播</button><button type="button" data-cca-pause>暂停</button><button class="rsa-mode-toggle" type="button" data-cca-mode>自动播放</button><label class="rsa-speed-control">速度 <select id="cca-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label><button type="button" data-cca-prev>上一段</button><button type="button" data-cca-next>下一段</button></div></footer>
+  </div>
+</dialog>
+<dialog class="rsa-demo" id="rsa-demo" aria-labelledby="rsa-demo-title" aria-describedby="rsa-demo-description">
+  <div class="rsa-demo-shell">
+    <header class="rsa-demo-header">
+      <div>
+        <span class="rsa-demo-eyebrow">交互演示 · 2.2 密码技术基础</span>
+        <h2 id="rsa-demo-title">RSA：从密钥生成到“清华大学”的加密与解密</h2>
+        <p id="rsa-demo-description">沿着公式和字节的运动，完整看一遍明文如何变成密文，再被还原。</p>
+      </div>
+      <button class="rsa-demo-close" type="button" data-rsa-close aria-label="关闭演示">×</button>
+    </header>
+    <div class="rsa-demo-body">
+      <div class="rsa-demo-stage-copy" aria-live="polite">
+        <span class="rsa-demo-step-label" id="rsa-step-label"></span>
+        <h3 id="rsa-step-title"></h3>
+        <p id="rsa-step-description"></p>
+        <p class="rsa-symbol-legend" id="rsa-symbol-legend"><strong>m</strong> = 明文的 UTF-8 字节　<strong>c</strong> = 加密后的密文整数　<span>公钥：m → c　私钥：c → m</span></p>
+      </div>
+      <div class="rsa-animation-viewport">
+      <div class="rsa-animation" id="rsa-animation" role="img" aria-label="RSA 密钥推导、文字编码、加密传输和解密的连续动画">
+        <div class="rsa-animation-grid" aria-hidden="true"></div>
+        <div class="rsa-key-scene" id="rsa-key-scene" aria-hidden="true">
+          <div class="rsa-key-workspace">
+            <aside class="rsa-key-ledger" aria-label="已得到的参数">
+              <span class="rsa-key-ledger-label">已得到的参数</span>
+              <div class="rsa-key-ledger-row" data-key-ledger="p"><span>质数 p</span><strong>61</strong></div>
+              <div class="rsa-key-ledger-row" data-key-ledger="q"><span>质数 q</span><strong>53</strong></div>
+              <div class="rsa-key-ledger-row" data-key-ledger="n"><span>模数 n</span><strong>3233</strong></div>
+              <div class="rsa-key-ledger-row" data-key-ledger="phi"><span>R = φ(n)</span><strong>3120</strong></div>
+              <div class="rsa-key-ledger-row" data-key-ledger="e"><span>公钥指数 e</span><strong>17</strong></div>
+              <div class="rsa-key-ledger-row" data-key-ledger="d"><span>私钥指数 d</span><strong>2753</strong></div>
+              <div class="rsa-key-ledger-result" id="rsa-key-ledger-result"><span>最终得到</span><strong>公钥：n = 3233，e = 17</strong><strong>私钥：n = 3233，d = 2753</strong></div>
+            </aside>
+            <section class="rsa-key-work" aria-label="正在推导的步骤">
+              <span class="rsa-key-work-kicker" id="rsa-key-work-kicker"></span>
+              <h4 id="rsa-key-work-title"></h4>
+              <p id="rsa-key-work-lead"></p>
+              <div class="rsa-key-work-lines" id="rsa-key-work-lines"></div>
+              <p class="rsa-key-work-conclusion" id="rsa-key-work-conclusion"></p>
+            </section>
+            <aside class="rsa-key-flow" aria-label="RSA 密钥生成流程">
+              <h4>RSA 密钥生成</h4>
+              <p id="rsa-key-flow-caption">当前：选择两个不同质数</p>
+              <div class="rsa-key-flow-track">
+                <div data-rsa-key-flow="primes">选择质数 p、q</div>
+                <div data-rsa-key-flow="totient">计算 φ(n)</div>
+                <div data-rsa-key-flow="exponentChoice">确定公钥指数 e</div>
+                <div data-rsa-key-flow="privateInverse">求私钥指数 d</div>
+                <div data-rsa-key-flow="complete">得到公钥与私钥</div>
+              </div>
+              <p class="rsa-key-flow-current" id="rsa-key-flow-current">p、q 只用于生成密钥；公开的是 n、e，d 必须保密。</p>
+            </aside>
+          </div>
+        </div>
+        <div class="rsa-message-scene" id="rsa-message-scene" aria-hidden="true">
+          <svg class="rsa-message-paths" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <path d="M 275 145 L 705 145" />
+            <path d="M 805 235 L 805 335" />
+            <path d="M 705 390 L 275 390" />
+          </svg>
+          <div class="rsa-message-board rsa-board-plain" id="rsa-board-plain"><span>01 · 明文字节 m / UTF-8</span><strong>清华大学</strong><div class="rsa-byte-placeholders" id="rsa-plain-placeholders"></div></div>
+          <div class="rsa-message-board rsa-board-cipher" id="rsa-board-cipher"><span>02 · 密文整数 c</span><strong id="rsa-cipher-heading">等待加密</strong><div class="rsa-byte-placeholders" id="rsa-cipher-placeholders"></div></div>
+          <div class="rsa-message-board rsa-board-receiver" id="rsa-board-receiver"><span>03 · 接收密文 c</span><strong>收到密文</strong><div class="rsa-byte-placeholders" id="rsa-receiver-placeholders"></div></div>
+          <div class="rsa-message-board rsa-board-restored" id="rsa-board-restored"><span>04 · 恢复字节 m</span><strong id="rsa-restored-heading">等待解密</strong><div class="rsa-byte-placeholders" id="rsa-restored-placeholders"></div></div>
+          <div class="rsa-machine rsa-encrypt-machine" id="rsa-encrypt-machine"><span>公钥：n = 3233，e = 17</span><strong>c = m<sup>17</sup> mod 3233</strong><small>加密</small></div>
+          <div class="rsa-machine rsa-decrypt-machine" id="rsa-decrypt-machine"><span>私钥：n = 3233，d = 2753</span><strong>m = c<sup>2753</sup> mod 3233</strong><small>解密</small></div>
+          <div class="rsa-packet" id="rsa-packet"><span>网络传输</span><strong>12 个密文整数 ↓</strong></div>
+          <div class="rsa-letter-track rsa-letter-track-top" id="rsa-letter-track-top"></div>
+          <div class="rsa-letter-track rsa-letter-track-bottom" id="rsa-letter-track-bottom"></div>
+          <div class="rsa-floating-formula" id="rsa-floating-formula"></div>
+          <div class="rsa-byte-layer" id="rsa-byte-layer"></div>
+        </div>
+      </div>
+      </div>
+      <section class="rsa-demo-math" aria-labelledby="rsa-math-title">
+        <div class="rsa-demo-math-head"><span>同步计算</span><h4 id="rsa-math-title"></h4></div>
+        <div id="rsa-math-content"></div>
+      </section>
+      <p class="rsa-demo-note">为看清计算，演示采用小质数和逐字节、无填充的 RSA。真实系统使用足够大的密钥与 OAEP 等填充，通常通过 RSA 保护对称密钥。</p>
+    </div>
+    <footer class="rsa-demo-footer">
+      <div class="rsa-timeline"><span id="rsa-time-now">00:00</span><input id="rsa-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="rsa-time-total">00:00</span></div>
+      <div class="rsa-demo-controls">
+        <button type="button" data-rsa-restart>重播</button>
+        <button type="button" data-rsa-pause aria-label="暂停动画">暂停</button>
+        <button class="rsa-mode-toggle" type="button" data-rsa-mode aria-label="当前模式：自动播放；点击切换到手动逐段">自动播放</button>
+        <label class="rsa-speed-control">速度 <select id="rsa-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.25">2.25×</option></select></label>
+        <button type="button" data-rsa-prev>上一段</button>
+        <button type="button" data-rsa-next>下一段</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="des-demo dh-demo" id="dh-demo" aria-labelledby="dh-demo-title" aria-describedby="dh-demo-description">
+  <div class="des-shell dh-shell"><header class="des-header dh-header"><div><span>交互演示 · 2.2.2 非对称密钥算法</span><h2 id="dh-demo-title">DH：在公开信道上协商共享秘密</h2><p id="dh-demo-description">公开信道上的密钥协商与中间人攻击，揭示保密与身份认证的不同边界。</p></div><button type="button" data-dh-close aria-label="关闭演示">×</button></header>
+    <div class="des-body dh-body"><section class="des-intro dh-intro" aria-live="polite"><span id="dh-step-index">动画 01 / 07 · 自动播放</span><h3 id="dh-step-title"></h3><p id="dh-step-description"></p><div class="dh-intro-meta" id="dh-intro-meta" aria-label="本段关注点"></div></section><div class="dh-stage" id="dh-stage" role="img" aria-label="DH 密钥协商的角色、公开值和计算过程"></div>
+      <section class="dh-explanation" aria-labelledby="dh-explanation-title"><div><span>本步讲解</span><h4 id="dh-explanation-title"></h4></div><dl id="dh-explanation-content"></dl></section>
+      <section class="des-ledger dh-ledger" aria-label="持续保留的教学参数"><div class="dh-ledger-heading"><span>持续保留的条件</span><button type="button" data-dh-attack aria-pressed="false">查看中间人攻击</button></div><div class="dh-parameters"><label>公共素数 p<input id="dh-p" type="number" value="23" min="5" max="97" step="1"></label><label>生成元 g<input id="dh-g" type="number" value="5" min="2" max="96" step="1"></label><label>Alice 私钥 a<input id="dh-a" type="number" value="6" min="1" max="96" step="1"></label><label>Bob 私钥 b<input id="dh-b" type="number" value="15" min="1" max="96" step="1"></label></div><p class="dh-parameter-note" id="dh-parameter-note">这是小参数手算示例，不具备真实安全性。可修改 p、g、a、b；p 需为素数，g 需为该模数的生成元。</p><div class="dh-facts"><dl><dt>公开参数</dt><dd id="dh-fact-public">p = 23，g = 5</dd></dl><dl><dt>Alice 公开值</dt><dd id="dh-fact-alice">等待生成</dd></dl><dl><dt>Bob 公开值</dt><dd id="dh-fact-bob">等待生成</dd></dl><dl><dt>共享秘密</dt><dd id="dh-fact-secret">等待协商</dd></dl></div></section>
+      </div>
+    <footer class="des-footer dh-footer"><div class="des-progress"><span id="dh-time-now">00:00</span><input id="dh-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="dh-time-total">00:00</span></div><div class="des-controls"><button type="button" data-dh-restart>重播</button><button type="button" data-dh-pause>暂停</button><button type="button" data-dh-mode aria-label="当前模式：自动播放；点击切换到手动逐段">自动播放</button><label>速度 <select id="dh-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button type="button" data-dh-prev>上一段</button><button type="button" data-dh-next>下一段</button></div></footer>
+  </div>
+</dialog>
+
+<dialog class="des-demo dsa-demo" id="sm2-demo" aria-labelledby="sm2-demo-title">
+  <div class="des-shell dsa-shell">
+    <header class="des-header"><div><span>交互演示 · 2.2.2 非对称密钥算法</span><h2 id="sm2-demo-title">SM2：把身份、消息与签名绑定起来</h2><p>沿着 ZA、摘要 e、签名 (r, s) 与验证等式，理解 SM2 签名的核心流程。</p></div><button type="button" data-sm2-close aria-label="关闭演示">×</button></header>
+    <div class="des-body dsa-body">
+      <section class="dsa-intro" aria-live="polite"><span id="sm2-index"></span><h3 id="sm2-title"></h3><p id="sm2-description"></p></section>
+      <section class="dsa-workspace">
+        <aside class="dsa-ledger"><span>持续保留的条件</span><div class="dsa-values"><dl><dt>签名者身份</dt><dd>ID<sub>A</sub> = Alice@example</dd></dl><dl><dt>私钥 / 公钥</dt><dd>d<sub>A</sub> / P<sub>A</sub> = [d<sub>A</sub>]G</dd></dl><dl><dt>推荐散列</dt><dd>SM3</dd></dl><dl><dt>待签名消息</dt><dd>“确认设备配置”</dd></dl></div></aside>
+        <main class="dsa-board"><div class="dsa-stage sm2-stage" id="sm2-stage"></div><section class="dsa-explanation"><span>本步讲解</span><h4 id="sm2-explanation-title"></h4><dl id="sm2-explanation"></dl></section></main>
+        <aside class="dsa-flow"><h4>SM2 签名与验证</h4><p id="sm2-flow-caption"></p><div class="dsa-flow-track"><div data-sm2-flow="za">身份摘要 Z<sub>A</sub></div><div data-sm2-flow="hash">消息摘要 e</div><div data-sm2-flow="sign">生成签名 (r, s)</div><div data-sm2-flow="send">发送消息与签名</div><div data-sm2-flow="verify">公钥验证</div><div data-sm2-flow="result">比较验证结果</div></div><p id="sm2-flow-note"></p></aside>
+      </section>
+    </div>
+    <footer class="des-footer"><div class="des-progress"><span id="sm2-now">00:00</span><input id="sm2-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="sm2-total">00:00</span></div><div class="des-controls"><button type="button" data-sm2-restart>重播</button><button type="button" data-sm2-pause>暂停</button><button type="button" data-sm2-mode>自动播放</button><label>速度 <select id="sm2-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label><button type="button" data-sm2-prev>上一段</button><button type="button" data-sm2-next>下一段</button></div></footer>
+  </div>
+</dialog>
+<dialog class="des-demo dsa-demo hash-demo" id="hash-demo" aria-labelledby="hash-demo-title">
+  <div class="des-shell dsa-shell">
+    <header class="des-header"><div><span>交互演示 · 2.2.3 单向散列函数</span><h2 id="hash-demo-title">Hash：从数据指纹到密码学安全</h2><p>通过真实 SHA-256 计算，理解摘要、完整性、雪崩效应与 Hash 的安全边界。</p></div><button type="button" data-hash-close aria-label="关闭演示">×</button></header>
+    <div class="des-body dsa-body">
+      <section class="dsa-intro" aria-live="polite"><span id="hash-index"></span><h3 id="hash-title"></h3><p id="hash-description"></p></section>
+      <section class="dsa-workspace">
+        <aside class="dsa-ledger"><span>持续保留的条件</span><div class="dsa-values"><dl><dt>示例算法</dt><dd>SHA-256</dd></dl><dl><dt>摘要长度</dt><dd>256 bit / 64 hex</dd></dl><dl><dt>发送文件</dt><dd>document.txt</dd></dl><dl><dt>安全提醒</dt><dd>无密钥 Hash 不认证来源</dd></dl></div></aside>
+        <main class="dsa-board"><div class="dsa-stage hash-stage" id="hash-stage"></div><section class="dsa-explanation"><span>本步讲解</span><h4 id="hash-explanation-title"></h4><dl id="hash-explanation"></dl></section></main>
+        <aside class="dsa-flow"><h4>Hash 知识链</h4><p id="hash-flow-caption"></p><div class="dsa-flow-track"><div data-hash-flow="purpose">数据指纹</div><div data-hash-flow="fixed">固定输出</div><div data-hash-flow="integrity">完整性与雪崩</div><div data-hash-flow="properties">三种安全性质</div><div data-hash-flow="birthday">生日界</div><div data-hash-flow="landscape">算法与结构</div><div data-hash-flow="hmac">长度扩展与 HMAC</div><div data-hash-flow="types">应用边界</div></div><p id="hash-flow-note"></p></aside>
+      </section>
+    </div>
+    <footer class="des-footer"><div class="des-progress"><span id="hash-now">00:00</span><input id="hash-scrubber" type="range" min="0" max="1000" value="0" aria-label="演示进度"><span id="hash-total">00:00</span></div><div class="des-controls"><button type="button" data-hash-restart>重播</button><button type="button" data-hash-pause>暂停</button><button type="button" data-hash-mode>自动播放</button><label>速度 <select id="hash-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button type="button" data-hash-prev>上一段</button><button type="button" data-hash-next>下一段</button></div></footer>
+  </div>
+</dialog>
+<footer class="footer"><div class="page-shell">网络协议安全分析 · 教材电子版</div></footer>
+<script src="../../assets/navigation.js"></script>
+<script src="../reader.js"></script>
+<link rel="stylesheet" href="../crypto-auth-demo.css?v=2"><script src="../des-demo.js"></script><script src="../aes-demo.js?v=e56f1b760aaf"></script><script src="../modes-demo.js?v=5b22b7b6d214"></script><script src="../rsa-demo.js?v=c0ddd9c7522c"></script><script src="../dh-demo.js?v=73bd321b2536"></script><script src="../dsa-demo.js?v=ffc412ed0142"></script><script src="../ecc-demo.js?v=c8b973ad17c8"></script><script src="../sm2-demo.js?v=51f87e649a02"></script><script src="../hash-demo.js?v=d46bba067e3a"></script><script src="../crypto-auth-demo.js?v=1"></script><script src="../demo-launchers.js"></script>
+<script src="../step-explanation.js?v=1"></script>
+<script src="../stream-demo.js?v=48e1f77fea1e"></script><script src="../coa-demo.js?v=4404f27e040a"></script><script src="../kpa-demo.js?v=3075251ec4ee"></script><script src="../cpa-demo.js?v=df58e27e1c22"></script><script src="../cca-demo.js?v=66fa5391458f"></script>
+</body></html>

@@ -1,0 +1,35 @@
+.sql-portal{overflow:hidden;margin-top:18px;border:1px solid #dce6ef;border-radius:12px;background:#f7f9fc;color:#28435b}
+.sql-portal-browser{display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid #e2e8ee;background:#edf1f5;color:#8394a3;font:11px ui-monospace,Consolas,monospace}.sql-portal-lights{display:flex;gap:5px}.sql-portal-lights i{width:7px;height:7px;border-radius:50%;background:#c5d1dc}.sql-portal-lights i:first-child{background:#e5b2ac}.sql-portal-lights i:nth-child(2){background:#e5d1a2}.sql-portal-lights i:nth-child(3){background:#b5d7bd}
+.sql-portal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #e7edf3;background:white;font-size:12px}.sql-portal-bar b{display:flex;align-items:center;gap:8px;color:#28455f}.sql-portal-bar>span{color:#8b9aa8;font-size:11px}.sql-portal-logo{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#e8f3ff;color:#1a71bc;font-weight:700}
+.sql-portal-main{padding:19px 20px 20px}.sql-portal-breadcrumb{color:#95a4b1;font-size:11px}.sql-portal-main h4{margin:8px 0 4px;color:#203b54;font-size:18px}.sql-portal-intro{margin:0;color:#8394a2;font-size:12px;line-height:1.6}.sql-portal .payload-label{margin:16px 0 7px;color:#4e687c;font-size:12px}.sql-portal #payload-input{display:block;min-height:48px;padding:12px;border-color:#d4e2ec;border-radius:8px;background:white;font-size:12px}.sql-portal .run-row{margin-top:12px}.sql-portal .run-button{min-height:36px;padding:0 17px;font-size:12px}.sql-portal-extra{margin-top:9px;padding:10px 12px;border:1px solid #dce7ef;border-radius:7px;background:#f2f6f9;color:#8092a0;font-size:11px}.sql-portal-extra[hidden]{display:none}
+.sql-portal-result{margin-top:20px;padding-top:15px;border-top:1px solid #e4ebf1}.sql-portal-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#38566d;font-size:12px}.sql-portal-result-head span{color:#96a5b0;font-size:10px}.sql-portal-result-body{display:grid;gap:8px;margin-top:9px;color:#93a2ae;font-size:11px;line-height:1.6}.sql-portal-empty{padding:13px;border:1px dashed #dce7ef;border-radius:7px;background:#fff;color:#91a2ae}.sql-portal-card{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border:1px solid #e0eaf2;border-radius:8px;background:#fff;color:#416077}.sql-portal-card.risk::after{position:absolute;inset:-2px;content:'';border:1.5px solid #d35b53;border-radius:9px;pointer-events:none}.sql-portal-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:7px;background:#e8f3fb;color:#5089ae;font-size:15px}.sql-portal-card-info{min-width:0;flex:1}.sql-portal-card-info strong{display:block;overflow-wrap:anywhere;color:#34536a;font-size:12px}.sql-portal-card-info small{display:block;margin-top:3px;overflow-wrap:anywhere;color:#8a9ca9;font-size:10px}.sql-portal-card-detail{color:#7a9caf;font-size:10px;white-space:nowrap}.sql-portal-notice{padding:12px;border-radius:7px;background:#eef6fc;color:#4f708a}.sql-portal-notice.error{background:#fff5f3;color:#9b554e}.query-panel>.query-box{margin-top:18px}.query-panel>.input-help{margin-top:10px}@media(max-width:600px){.sql-portal-bar>span{display:none}.sql-portal-main{padding:16px}.sql-portal-card-detail{display:none}}
+.learn-column { display: flex; flex-direction: column; }
+.sql-code-card { padding: 0; overflow: hidden; }
+.sql-code-header { min-height: 54px; padding: 0 19px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; }
+.sql-code-header h3 { margin: 0; color: #1d1d1f; font-size: 14px; }
+.sql-code-header h3 span { margin-right: 8px; color: #0071e3; font: 700 13px ui-monospace, Consolas, monospace; }
+.sql-copy { padding: 6px 9px; border: 0; border-radius: 8px; background: transparent; color: #0071e3; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.sql-copy:hover { background: #edf5ff; }
+.sql-code-toolbar { display: flex; justify-content: space-between; gap: 12px; padding: 9px 20px; border-top: 1px solid #e8edf2; border-bottom: 1px solid #e4edf5; background: #f2f7fb; color: #7891a4; font-size: 10px; letter-spacing: .03em; }
+.sql-code-toolbar span:first-child { color: #477493; font-weight: 700; }
+.sql-code-view, .sql-code-card #query-preview { min-height: 0; max-height: 320px; margin: 0; padding: 19px 20px; overflow: auto; background: #f6f9fc; color: #354f63; font: 12.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-syntax-comment { color: #778d98; }.sql-syntax-keyword { color: #176aab; font-weight: 650; }.sql-syntax-string { color: #a05740; }
+.sql-learning-card { padding: 6px 18px; }
+.sql-learning-disclosure + .sql-learning-disclosure { border-top: 1px solid rgba(0,0,0,.07); }
+.sql-learning-disclosure > summary { min-height: 74px; display: grid; grid-template-columns: 32px minmax(0,1fr) auto; align-items: center; gap: 11px; list-style: none; cursor: pointer; color: #1d1d1f; }
+.sql-learning-disclosure > summary::-webkit-details-marker { display: none; }
+.sql-learning-disclosure > summary::after { content: '+'; color: #86868b; font-size: 20px; font-weight: 300; }
+.sql-learning-disclosure[open] > summary::after { content: '−'; }
+.sql-disclosure-step { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #eaf3ff; color: #0068d1; font: 700 10px ui-monospace,Consolas,monospace; }
+.sql-answer-disclosure .sql-disclosure-step { color: #6f3c00; background: #fff2df; }
+.sql-learning-disclosure summary strong,.sql-learning-disclosure summary small { display: block; }
+.sql-learning-disclosure summary strong { font-size: 14px; }.sql-learning-disclosure summary small { margin-top: 4px; color: #86868b; font-size: 11px; font-weight: 400; line-height: 1.4; }
+.sql-learning-content { padding: 0 0 20px 43px; color: #5f5f63; font-size: 13px; line-height: 1.7; }
+.sql-learning-content h4 { margin: 16px 0 7px; color: #1d1d1f; font-size: 12px; }.sql-learning-content h4:first-child { margin-top: 0; }
+.sql-learning-content p { margin: 0; }.sql-learning-content .contract-list { margin: 0 0 16px; }
+.sql-learning-content .solution-payload { overflow-wrap: anywhere; white-space: pre-wrap; }
+.sql-answer-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.sql-answer-heading:first-child { margin-top: 0; }
+.sql-answer-heading h4 { margin: 0; }
+.sql-answer-heading + .solution-payload { margin-top: 6px; }
+@media(max-width:600px) { .sql-learning-content { padding-left: 0; } }

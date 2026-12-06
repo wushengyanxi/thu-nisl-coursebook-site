@@ -1,0 +1,123 @@
+.rsa-demo-trigger{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin:0 0 3px 16px;padding:6px 12px 6px 9px;border:1px solid #a8c8e8;border-radius:999px;background:#edf5fd;color:#0868bf;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.rsa-demo-trigger::before{content:"";width:0;height:0;margin-left:3px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor}
+.rsa-demo-trigger:hover{background:#deedfc;border-color:#68a6df;transform:translateY(-1px)}
+body.rsa-demo-open{overflow:hidden}
+.rsa-demo{width:min(1400px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px));max-width:none;max-height:none;padding:0;border:1px solid #d9d9d9;border-radius:12px;background:#fff;color:#151515;box-shadow:none;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.rsa-demo[open]{display:flex;animation:rsa-dialog-in .3s cubic-bezier(.2,.7,.2,1) both}
+.rsa-demo::backdrop{background:#0008;animation:rsa-backdrop-in .3s ease-out both}
+.rsa-demo.is-closing{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .2s ease,transform .2s ease}
+.rsa-demo.is-closing::backdrop{opacity:0;transition:opacity .2s ease}
+.rsa-demo-shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
+.rsa-demo-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 30px 17px;border-bottom:1px solid #e3e3e3}
+.rsa-demo-eyebrow{color:#666;font-size:11px;font-weight:650;letter-spacing:.05em}
+.rsa-demo-header h2{margin:4px 0 2px;font-size:27px;line-height:1.25;letter-spacing:-.03em}
+.rsa-demo-header p{margin:0;color:#666;font-size:12px;line-height:1.5}
+.rsa-demo-close{flex:none;width:31px;height:31px;border:0;border-radius:50%;background:#f3f3f3;color:#333;font-size:22px;line-height:1;cursor:pointer}
+.rsa-demo-close:hover{background:#e9e9e9;color:#111}
+.rsa-demo-body{flex:1;min-height:0;overflow-y:auto;padding:20px 30px 18px}
+.rsa-demo-stage-copy{min-height:0;margin-bottom:14px;padding:15px 18px 14px;border-left:3px solid #2e7dc4;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#f4f9ff 0%,#fbfdff 64%,#fff 100%);box-shadow:inset 0 0 0 1px #e5eff8}
+.rsa-demo-step-label{color:#1766a5;font-size:12px;font-weight:800;letter-spacing:.06em}
+.rsa-demo-stage-copy h3{margin:5px 0 4px;color:#132c45;font-size:23px;line-height:1.25;letter-spacing:-.025em}
+.rsa-demo-stage-copy p{margin:0;color:#466078;font-size:14px;line-height:1.65}
+.rsa-demo-stage-copy .rsa-symbol-legend{display:none;align-items:center;gap:5px;margin:9px 0 0;padding:7px 10px;border:1px solid #d7e7f5;border-radius:7px;background:#f3f8fd;color:#315a78;font-size:12px;line-height:1.5}
+.rsa-demo.is-message-stage .rsa-symbol-legend{display:flex;flex-wrap:wrap}
+.rsa-symbol-legend strong{color:#0869af;font:750 13px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
+.rsa-symbol-legend span{margin-left:auto;color:#4e7593}
+.rsa-animation-viewport{overflow-x:auto;overflow-y:hidden;border:1px solid #dce3eb;border-radius:12px;background:#f8fbff}
+.rsa-animation{position:relative;min-width:760px;height:400px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#f8fbff,#fff)}
+.rsa-demo.is-key-stage .rsa-animation{height:500px}
+.rsa-animation-grid{display:none}
+.rsa-key-scene,.rsa-message-scene{position:absolute;inset:0;will-change:opacity,transform}
+.rsa-message-paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rsa-message-paths path{fill:none;stroke:#accbe8;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:10 10}
+.rsa-message-paths path:first-child{transition:transform .5s ease}
+.rsa-message-scene.is-encryption-stage .rsa-message-paths path:first-child{transform:translateY(84px)}
+.rsa-message-scene.is-encryption-stage .rsa-message-paths path:nth-child(n+2){opacity:0}
+.rsa-key-workspace{position:absolute;inset:0;box-sizing:border-box;display:grid;grid-template-columns:220px minmax(0,1fr) 230px;gap:22px;align-items:stretch;padding:20px 28px}
+.rsa-key-ledger{box-sizing:border-box;min-width:0;height:100%;padding:8px 18px 8px 0;border-right:1px solid #e2e7ed;overflow:hidden;opacity:1}
+.rsa-key-ledger-label{display:block;margin-bottom:10px;color:#738396;font-size:11px;font-weight:800;letter-spacing:.1em}
+.rsa-key-ledger-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:32px;padding:6px 8px;border-top:2px solid #b9c9d9;background:#fafcff;white-space:nowrap;will-change:opacity,transform}
+.rsa-key-ledger-row span{color:#6e7e8d;font-size:11px}
+.rsa-key-ledger-row strong{color:#233b53;font:700 14px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+.rsa-key-ledger-result{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding:10px 11px;border-left:3px solid #2e7dc4;background:#f3f9ff;will-change:opacity,transform}
+.rsa-key-ledger-result span{color:#66798d;font-size:10px;font-weight:800;letter-spacing:.06em}
+.rsa-key-ledger-result strong{color:#294965;font-size:11px;line-height:1.45;white-space:nowrap}
+.rsa-key-work{box-sizing:border-box;align-self:start;min-width:0;width:100%;max-width:none;margin:8px 0 0;padding:4px 0 0;border:0;border-radius:0;background:transparent;will-change:opacity}
+.rsa-key-work-kicker{color:#1766a5;font-size:11px;font-weight:800;letter-spacing:.08em}
+.rsa-key-work h4{margin:5px 0 8px;color:#162c44;font-size:21px;line-height:1.3}
+.rsa-key-work>p{margin:0;color:#526b82;font-size:13px;line-height:1.6}
+.rsa-key-work-lines{display:grid;gap:0;margin-top:14px;border-top:1px solid #dce3eb}
+.rsa-key-work-line{box-sizing:border-box;width:100%;max-height:0;min-height:0;padding:0 12px;color:#536d84;font:600 14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;transition:max-height .32s ease,min-height .32s ease,padding .32s ease;will-change:opacity,transform,background}
+.rsa-key-work-line.is-visible{max-height:52px;min-height:36px;padding:8px 12px;border-bottom:1px solid #dce3eb}
+.rsa-key-work-line.is-current{border-left:3px solid #2e7dc4;background:#f1f8ff;color:#143d61;font-weight:800}
+.rsa-key-work .rsa-key-work-conclusion{max-height:0;margin-top:0;color:#2d5c43;font-size:13px;font-weight:650;overflow:hidden;transition:max-height .32s ease,margin-top .32s ease;will-change:opacity,transform}
+.rsa-key-work .rsa-key-work-conclusion.is-visible{max-height:54px;margin-top:12px}
+.rsa-key-flow{display:flex;flex-direction:column;min-width:0;padding:8px 0 8px 18px;border-left:1px solid #e2e7ed}.rsa-key-flow h4{margin:0;color:#26394e;font-size:15px}.rsa-key-flow>p:not(.rsa-key-flow-current){margin:5px 0 14px;color:#52677d;font-size:13px;line-height:1.5}.rsa-key-flow-track{display:grid;gap:0}.rsa-key-flow-track div{position:relative;padding:9px 8px 9px 26px;border-left:2px solid #d3dce6;color:#778697;font-size:13px;line-height:1.35}.rsa-key-flow-track div::before{content:"";position:absolute;left:-6px;top:12px;width:8px;height:8px;border:2px solid #aebdcb;border-radius:50%;background:#fff}.rsa-key-flow-track div.is-complete{border-color:#607b96;color:#4e647a}.rsa-key-flow-track div.is-complete::before{border-color:#607b96;background:#607b96}.rsa-key-flow-track div.is-active{border-color:#176db0;color:#143d61;font-weight:800;background:#f1f8ff}.rsa-key-flow-track div.is-active::before{border-color:#176db0;background:#fff;box-shadow:0 0 0 3px #d8edff}.rsa-key-flow-current{margin:16px 0 0;padding-top:10px;border-top:1px solid #e5eaf0;color:#4e6275;font-size:12px;line-height:1.65}
+.rsa-message-board{position:absolute;box-sizing:border-box;width:29%;height:43%;padding:12px 13px;border:1px solid #d7e0ea;border-radius:10px;background:#fff;box-shadow:none}
+.rsa-message-board>span{display:block;color:#6e7e8d;font-size:11px;font-weight:800;letter-spacing:.06em}
+.rsa-message-board>strong{display:block;margin:4px 0 7px;color:#1d344b;font-size:17px;line-height:1.25;white-space:nowrap}
+.rsa-board-plain{left:2.5%;top:5%}
+.rsa-board-cipher{right:2.5%;top:5%}
+.rsa-board-plain,.rsa-board-cipher,.rsa-encrypt-machine{transition:top .5s ease}
+.rsa-message-scene.is-encryption-stage .rsa-board-plain,.rsa-message-scene.is-encryption-stage .rsa-board-cipher{top:27%}
+.rsa-message-scene.is-encryption-stage .rsa-encrypt-machine{top:38%}
+.rsa-message-scene.is-encryption-stage .rsa-letter-track-top{top:15%}
+.rsa-message-scene.is-encryption-stage .rsa-floating-formula{top:78%}
+.rsa-message-scene.is-encryption-stage .rsa-board-receiver,.rsa-message-scene.is-encryption-stage .rsa-board-restored,.rsa-message-scene.is-encryption-stage .rsa-decrypt-machine{display:none}
+.rsa-message-scene.is-transmitting .rsa-board-restored,.rsa-message-scene.is-transmitting .rsa-decrypt-machine{display:none}
+.rsa-message-scene.is-transmitting .rsa-message-paths path:nth-child(3){opacity:0}
+.rsa-board-receiver{right:2.5%;top:52%;height:45%;border-color:#d7e0ea;background:#fff}
+.rsa-board-restored{left:2.5%;top:52%;height:45%;border-color:#d7e0ea;background:#fff}
+.rsa-byte-placeholders{display:grid;gap:4px}
+.rsa-byte-placeholder-row{position:relative;display:grid;grid-template-columns:17px repeat(3,minmax(0,1fr));gap:3px;align-items:center}
+.rsa-byte-placeholder-row span{font-size:10px;color:#7e92a4;font-weight:700;text-align:center}
+.rsa-byte-placeholder-row i{height:25px;border:1px dashed #dce7f0;border-radius:5px;background:#f6f9fc}
+.rsa-decoded-letter{position:absolute;top:0;right:0;left:20px;height:25px;display:grid;place-items:center;border:1px solid #a4cfb6;border-radius:6px;background:#e4f5e9;color:#25744b;font-size:13px;font-weight:750;box-shadow:0 3px 10px #2b885323;opacity:0;will-change:opacity,transform}
+.rsa-machine{position:absolute;left:39%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;width:22%;height:24%;border:1px solid #8eb7e8;border-radius:8px;background:#f3f9ff;box-shadow:none;text-align:center;will-change:transform}
+.rsa-machine span{color:#667789;font-size:10px;font-weight:800}
+.rsa-machine strong{color:#1766a5;font:700 13px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.rsa-machine small{margin-top:3px;color:#59748b;font-size:10px}
+.rsa-machine sup{font-size:9px}
+.rsa-encrypt-machine{top:17%}
+.rsa-decrypt-machine{top:65%;border-color:#8eb7e8;background:#f3f9ff;box-shadow:none}
+.rsa-decrypt-machine strong{color:#1766a5}
+.rsa-packet{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:150px;padding:10px 15px;border:1px solid #8fbde2;border-radius:11px;background:#e7f4ff;box-shadow:0 8px 28px #257aba36;white-space:nowrap;will-change:transform,opacity}
+.rsa-packet span{font-size:10px;color:#477ba0;font-weight:700}
+.rsa-packet strong{font-size:14px;color:#1669a6}
+.rsa-letter-track{position:absolute;left:50%;width:max-content;max-width:40%;padding:5px 10px;border-radius:999px;background:#e7f3fd;color:#1d6ba5;font-size:11px;font-weight:700;transform:translateX(-50%);opacity:0}
+.rsa-letter-track-top{top:2%}
+.rsa-letter-track-bottom{top:57%;background:#e8f6ee;color:#29744f}
+.rsa-floating-formula{position:absolute;left:50%;top:49%;min-width:180px;padding:7px 12px;border:1px solid #b5d2e8;border-radius:8px;background:#ffffffeb;color:#205c88;font:750 13px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;transform:translate(-50%,-50%);box-shadow:0 7px 18px #1b6fa222;opacity:0;will-change:opacity,transform}
+.rsa-byte-layer{position:absolute;inset:0}
+.rsa-byte-chip{position:absolute;box-sizing:border-box;display:grid;place-items:center;min-height:20px;border:1px solid #a5c7e2;border-radius:5px;background:#fff;color:#356887;font:750 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:0 3px 10px #2b76a21c;white-space:nowrap;will-change:transform,opacity,background}
+.rsa-byte-chip.is-cipher{border-color:#70aee0;background:#dceeff;color:#075f9e;box-shadow:0 0 15px #2587d67a}
+.rsa-byte-chip.is-restored{border-color:#8dcbab;background:#e1f5e9;color:#247349;box-shadow:0 0 15px #40a87470}
+
+.rsa-demo-math{min-height:120px;margin-top:12px;padding:12px 15px;border:1px solid #dfe7ee;border-radius:11px;background:#f6f8fb}
+.rsa-demo.is-key-stage .rsa-demo-math{display:none}
+.rsa-demo-math-head{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.rsa-demo-math-head>span{color:#0872be;font-size:11px;font-weight:700;white-space:nowrap}
+.rsa-demo-math-head h4{margin:0;color:#263e53;font-size:14px}
+.rsa-math-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+.rsa-math-row{color:#3d4e5c;font-size:12px;line-height:1.55}
+.rsa-math-row code{color:#1f547c;font:600 12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.rsa-math-detail{margin:8px 0 0;padding:7px 10px;border-left:3px solid #84bce8;border-radius:0 6px 6px 0;background:#eaf3fc;color:#38556c;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+.rsa-demo-note{margin:10px 0 0;color:#687786;font-size:11px;line-height:1.55}
+.rsa-demo-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 30px;border-top:1px solid #e5e5e5;background:#fff}
+.rsa-timeline{display:flex;align-items:center;gap:8px;flex:1;min-width:145px}
+.rsa-timeline span{color:#666;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.rsa-timeline input{flex:1;min-width:50px;accent-color:#111;cursor:pointer}
+.rsa-demo-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.rsa-demo-controls button,.rsa-speed-control select{padding:6px 9px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222;font:600 11px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;cursor:pointer;white-space:nowrap}
+.rsa-demo-controls button:hover:not(:disabled){background:#f3f3f3}
+.rsa-demo-controls button:disabled{color:#aaa;border-color:#ddd;cursor:default}
+.rsa-demo-controls .rsa-mode-toggle{border-color:#bbb;background:#fff;color:#222;box-shadow:none}
+.rsa-demo-controls .rsa-mode-toggle:hover:not(:disabled){background:#f3f3f3;color:#222}
+.rsa-speed-control{display:flex;align-items:center;gap:5px;padding:0;color:#666;font-size:11px;white-space:nowrap}
+@keyframes rsa-dialog-in{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rsa-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes rsa-flow-line{to{stroke-dashoffset:-20}}
+@media(max-width:760px){.rsa-demo-header{padding:16px 18px 13px}.rsa-demo-body{padding:13px 18px}.rsa-demo-footer{padding:11px 18px;flex-direction:column;align-items:stretch}.rsa-demo-controls{justify-content:flex-end}.rsa-demo-math{min-height:0}.rsa-math-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.rsa-demo{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}.rsa-demo-header h2{font-size:18px}.rsa-demo-stage-copy h3{font-size:17px}.rsa-demo-controls button{padding:6px 8px;font-size:11px}.rsa-animation{min-width:760px}}
+@media(prefers-reduced-motion:reduce){.rsa-demo,.rsa-demo::backdrop,.rsa-demo *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
